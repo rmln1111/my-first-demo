@@ -52,12 +52,12 @@ body.window-maximized{position:fixed;inset:0;min-height:100vh;z-index:25}
 
 /* 服务器ㄩ€夋嫨鍗＄墖锛堝弬鑰冨浘椋庢牸锛?*/
 .srvCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.srvCard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.srvCard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;text-align:left}
 .srvCard.picked{border-color:var(--p);box-shadow:0 0 0 3px #1677ff1a}
-.srvCard .nm{display:flex;align-items:center;gap:10px}
+.srvCard .nm{display:flex;align-items:center;justify-content:center;gap:10px}
 .srvCard .nm b{font-size:16px}
 .srvCard .meta{color:var(--sub);font-size:13px;line-height:1.7}
-.srvCard .ops{display:flex;align-items:center;margin-top:8px}
+.srvCard .ops{display:flex;align-items:center;justify-content:center;margin-top:8px}
 .srvCard .ops .btn{}
 
 /* 琛ㄥ崟涓庢寜閽?*/
@@ -72,7 +72,7 @@ body.window-maximized{position:fixed;inset:0;min-height:100vh;z-index:25}
 .btn.block{width:100%}
 
 /* 涓诲簲鐢ㄦ鏋?*/
-.app{flex:1;min-width:0;display:flex}
+.app{flex:1;min-width:0;min-height:0;display:flex}
 .side{flex:0 0 auto;background:#fff;border-right:1px solid var(--line);padding:15px 14px;display:flex;flex-direction:column;gap:14px}
 .nav{display:flex;flex-direction:column;gap:8px}
 .nav button{height:40px;padding:0 16px;border:0;background:transparent;border-radius:9px;color:#667085;cursor:pointer;white-space:nowrap}
@@ -91,17 +91,17 @@ body.window-maximized{position:fixed;inset:0;min-height:100vh;z-index:25}
 .subtab{height:38px;padding:0 16px;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;color:#667085;cursor:pointer;font-size:13px;margin-bottom:-1px}
 .subtab:hover{color:var(--p)}
 .subtab.active{color:var(--p);font-weight:700;border-bottom-color:var(--p)}
-.main{position:relative;flex:1;display:flex;flex-direction:column;min-width:0}
+.main{position:relative;flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px}
 .top h3{margin:0}
 .top small{display:block;color:#98a2b3;margin-top:3px}
 .topright{margin-left:auto;display:flex;align-items:center;gap:10px}
 .status{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px}
 .status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
-.content{padding:20px 22px 30px;overflow:auto}
+.content{flex:1;min-height:0;padding:20px 22px 30px;overflow:auto}
 .side-toggle{position:absolute;left:22px;bottom:18px;z-index:5;width:34px;height:34px;padding:0;display:grid;place-items:center}
 .side-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.page{display:none}.page.active{display:block}
+.page{display:none}.page.active{display:block}.file-management-only.page.active{display:flex;flex-direction:column;height:100%;min-height:0}
 .page .panelhead,.page .panelbody{padding-left:0;padding-right:0}
 .head{display:flex;align-items:flex-start;margin-bottom:15px}
 .page > .head{min-height:72px;align-items:flex-start;justify-content:flex-start;text-align:left;padding:0 0 14px;border-bottom:1px solid var(--line)}
@@ -179,23 +179,18 @@ td{height:47px;padding:7px 10px;border-bottom:1px solid #edf0f3;font-size:12px}
 .account-inline{display:flex;gap:12px}.account-inline input:first-child{flex:1}
 @media(max-width:720px){.account-modal .modalBody{grid-template-columns:1fr}.account-nav{border-right:0;border-bottom:1px solid #3a3a3a;padding:0 0 12px;display:flex;gap:8px}.account-nav button{height:40px;font-size:13px}.account-row{grid-template-columns:1fr;gap:8px}}
 @media(max-width:1000px){.summary{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.selWrap.withLogin{grid-template-columns:1fr}.loginPanel{border-left:0;border-top:1px solid var(--line)}}
+.file-explorer{display:grid;grid-template-columns:230px minmax(0,1fr);height:clamp(440px,calc(100vh - 220px),680px);min-height:320px;margin-bottom:20px;overflow:hidden;align-items:stretch}
+.file-explorer>.file-tree{grid-column:1;grid-row:1;position:relative;inset:auto;width:auto;height:100%;min-height:0;overflow-y:auto}
+.file-explorer>.explorer-main{grid-column:2;grid-row:1;position:relative;inset:auto;width:auto;height:100%;min-width:0;min-height:0;padding:0 16px;overflow:hidden;display:flex;flex-direction:column}
+.file-explorer .tree-folder-children.is-collapsed{display:none}
 </style>
 <style>
 .nav-legacy{display:none}.nav-new{display:flex;flex-direction:column;gap:4px}
 .file-path{font-size:12px;color:#667085;display:block;margin-top:3px}
 .file-manager-divider{display:none;height:1px;background:var(--line);margin:-15px 0 14px}
-.file-explorer{height:clamp(440px,calc(100vh - 220px),680px);min-height:0;margin-bottom:20px}
-.file-explorer .file-tree{height:100%;min-height:0}
-.explorer-main,.file-view,.explorer-terminal{height:100%;min-height:0}
-.file-view{display:grid;grid-template-rows:minmax(0,1fr)}
-.explorer-terminal{height:100%;min-height:0;align-self:stretch}
-.explorer-terminal .panelbody{height:100%;min-height:0;display:flex;flex-direction:column}
-.explorer-terminal .terminal{height:100%;min-height:0}
-.explorer-terminal .terminal{flex:1;height:auto!important}
-.file-management-only .subtabs,.file-management-only #svc-accounts,.file-management-only #svc-backup,.file-management-only #svc-terminal,.file-management-only #svc-logs{display:none!important}.file-management-only #svc-upload{display:block!important}
-.file-explorer{position:relative;height:680px;min-height:320px;background:#fff;overflow:hidden}.file-explorer .file-tree{box-sizing:border-box;position:absolute;top:0;bottom:0;left:0;width:230px;height:100%;min-height:0;overflow-y:auto}.explorer-main{box-sizing:border-box;position:absolute;top:0;right:0;bottom:0;left:230px;width:auto;height:100%;min-width:0;min-height:0;padding:0 16px;background:#fff;overflow:hidden}.file-view{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}.file-view-head{display:none}.file-content{display:none;flex:0 0 120px;background:#f8fafc;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;padding:14px 0;overflow:auto;color:#334155;font:13px/1.7 Consolas,monospace;white-space:pre-wrap}.file-content.show{display:block}.explorer-terminal{min-height:0;height:100%;flex:1;border:0;border-radius:0;box-shadow:none}.explorer-terminal .panelhead{display:none}.explorer-terminal .panelbody{padding:0}.explorer-terminal .terminal{height:100%;min-height:0;border-radius:8px;padding:14px;outline:0}.explorer-terminal .terminal-form{display:block}.tree-item.file{padding-left:30px}.tree-item.file .file-icon{color:#64748b}.tree-icon{width:16px;height:16px;display:block;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.folder-icon{width:17px;height:17px;color:#eab308}.tree-item.file .tree-icon{color:#64748b}
+.file-management-only .subtabs,.file-management-only #svc-accounts,.file-management-only #svc-backup,.file-management-only #svc-terminal,.file-management-only #svc-logs{display:none!important}.file-management-only #svc-upload{display:flex!important;flex:1 1 auto;min-height:0}.file-management-only #svc-upload .file-explorer{flex:1 1 auto;height:auto;min-height:0;margin-bottom:0}
+.file-view{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;min-height:0}.file-view-head{display:none}.file-content{display:none;flex:0 0 120px;background:#f8fafc;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;padding:14px 0;overflow:auto;color:#334155;font:13px/1.7 Consolas,monospace;white-space:pre-wrap}.file-content.show{display:block}.explorer-terminal{display:flex;flex:1;min-height:0;height:auto;border:0;border-radius:0;box-shadow:none}.explorer-terminal .panelhead{display:none}.explorer-terminal .panelbody{padding:0;display:flex;flex:1;min-height:0}.explorer-terminal .terminal{height:auto;min-height:0;flex:1;border-radius:8px;padding:14px;outline:0}.explorer-terminal .terminal-form{display:block}.tree-item.file{padding-left:30px}.tree-item.file .file-icon{color:#64748b}.tree-icon{width:16px;height:16px;display:block;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.folder-icon{width:17px;height:17px;color:#eab308}.tree-item.file .tree-icon{color:#64748b}
 .tree-folder-toggle{width:16px;height:16px;padding:0;border:0;background:transparent;color:#667085;font-size:14px;line-height:16px;cursor:pointer}.tree-folder-toggle:focus-visible{outline:2px solid #1677ff;outline-offset:1px}.tree-folder-children.is-collapsed{display:none}
-.file-management-only #svc-upload .file-explorer{position:relative!important;height:680px!important;min-height:680px!important}.file-management-only #svc-upload .file-explorer>.file-tree{position:absolute!important;top:0!important;right:auto!important;bottom:0!important;left:0!important;width:230px!important;height:100%!important}.file-management-only #svc-upload .file-explorer>.explorer-main{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:230px!important;width:auto!important;height:100%!important;margin:0!important}
 #svcActions button[onclick*="startUpgrade"]{display:none}
 /* 缁堢杈撳叆鍖猴細鍙傝€?SSH 终端的深色提示符布局 */
 .terminal{background:#0d1117;color:#d1d5db}
@@ -204,13 +199,9 @@ td{height:47px;padding:7px 10px;border-bottom:1px solid #edf0f3;font-size:12px}
 .terminal-form input{box-sizing:border-box;flex:1;min-width:0;background:transparent;color:#f8fafc;border:0;border-radius:0;padding:0;outline:0;font:inherit}
 .terminal-hint{display:none}
 .explorer-terminal .terminal-form{display:none}
-.explorer-terminal .panelbody{position:relative;height:100%;min-height:220px}
-.explorer-terminal .terminal{height:100%;min-height:0;padding-bottom:42px}
+.explorer-terminal .panelbody{position:relative;height:100%;min-height:0}
+.explorer-terminal .terminal{height:auto;min-height:0;padding-bottom:42px}
 .explorer-terminal .terminal{cursor:text;caret-color:#54d68b}
-.file-explorer{display:grid;grid-template-columns:230px minmax(0,1fr);height:clamp(440px,calc(100vh - 220px),680px);min-height:320px;margin-bottom:20px;overflow:hidden}
-.file-explorer>.file-tree{position:relative;inset:auto;width:auto;height:100%;min-height:0;overflow-y:auto}
-.file-explorer>.explorer-main{position:relative;inset:auto;width:auto;height:100%;min-width:0;min-height:0;padding:0 16px;overflow:hidden}
-.file-explorer .tree-folder-children.is-collapsed{display:none}
 </style>
 </head>
 <body>
@@ -675,6 +666,9 @@ function renderFileExplorer(){
   const folderIcon='<svg class="tree-icon folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2h9v9.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9.5a2 2 0 0 1 2-2Z"/><path d="M1.5 10.5h20"/></svg>';
   const fileIcon='<svg class="tree-icon file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z"/><path d="M14 2.5v5h4M8 12h8M8 16h6"/></svg>';
   host.innerHTML=`<div class="file-explorer"><aside class="file-tree"><div class="file-tree-title">服务器文件</div><div class="tree-item active tree-folder" data-tree-folder="root"><button class="tree-folder-toggle" type="button" aria-label="收起根目录" aria-expanded="true">⌄</button><span class="folder">${folderIcon}</span><span>/</span></div><div class="tree-folder-children" data-tree-children="root"><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 afs" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>afs</span></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 bin" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>bin</span></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 etc" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>etc</span></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 home" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>home</span></div><div class="tree-item tree-folder" data-tree-folder="opt"><button class="tree-folder-toggle" type="button" aria-label="收起 opt" aria-expanded="true">⌄</button><span class="folder">${folderIcon}</span><span>opt</span></div><div class="tree-folder-children" data-tree-children="opt"><div class="tree-item file" data-file="install.sh"><span>${fileIcon}</span><span>install.sh</span></div><div class="tree-item file" data-file="config.yaml"><span>${fileIcon}</span><span>config.yaml</span></div><div class="tree-item file" data-file="package.json"><span>${fileIcon}</span><span>package.json</span></div><div class="tree-item file" data-file="README.md"><span>${fileIcon}</span><span>README.md</span></div><div class="tree-item file" data-file="gateway.conf"><span>${fileIcon}</span><span>gateway.conf</span></div></div></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 root" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>root</span></div></div></aside><section class="explorer-main"><div class="file-view"><div class="file-view-head"><b id="fileViewTitle">命令窗口</b><span id="fileViewPath">/opt/gongcheng</span></div><pre id="fileContent" class="file-content"></pre><div class="panel explorer-terminal"><div class="panelhead"><b>命令窗口</b><button class="btn sm" style="margin-left:auto" onclick="clearTerminal()">清屏</button></div><div class="panelbody"><div class="terminal" id="terminalOutput"></div><div class="terminal-form"><input id="commandInput" placeholder="输入命令" onkeydown="if(event.key==='Enter')runCommand()"><div class="terminal-hint" id="terminalHint">可用命令：help / status / ls / restart / clear，输入后按回车执行</div></div></div></div></div></section></div>`;
+  const explorer=host.querySelector('.file-explorer');
+  const explorerMain=Array.from(host.children).find(item=>item.classList.contains('explorer-main'));
+  if(explorer&&explorerMain)explorer.appendChild(explorerMain);
   host.querySelectorAll('.tree-folder-toggle').forEach(toggle=>toggle.addEventListener('click',event=>{event.stopPropagation();toggleTreeFolder(toggle)}));
   host.querySelectorAll('[data-file]').forEach(item=>item.addEventListener('click',()=>selectDemoFile(item.dataset.file,item)));
   initTerminal();
