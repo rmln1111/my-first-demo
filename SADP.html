@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SADP</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf2;--brand:#6366f1;--soft:#eef2ff;--green:#16a34a;--greenbg:#f0fdf4;--orange:#d97706;--orangebg:#fff7ed;--red:#dc2626;--redbg:#fef2f2;--shadow:0 8px 24px #1e293b10}*{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--ink);font:14px "Segoe UI","Microsoft YaHei",sans-serif}.bar{height:36px;flex:0 0 36px;background:#f5f7fb;border-bottom:1px solid #e5eaf2;display:flex;align-items:center;padding:0 12px;gap:10px;color:#334155}.logo{width:28px;height:28px;border-radius:7px;font-size:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;font-weight:800;box-shadow:0 3px 8px #6366f133}.app-title b{font-size:13px;font-weight:600}.window-controls{margin-left:auto;display:flex;align-items:center;height:100%}.window-control{width:42px;height:100%;border:0;background:transparent;color:#47758d;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center}.window-control:hover{background:#d9edf6;color:#0f4c6c}.window-control.close:hover{background:#ef4444;color:#fff}.shell{display:flex;flex:1;min-height:0;background:#fff}.main{flex:1;width:100%;padding:28px 34px;max-width:none;margin:0;background:#fff}.head,.section-title{display:flex;justify-content:space-between;align-items:flex-start}.head{margin:0 0 22px}.head h1{margin:0 0 7px;font-size:26px}.table-total{color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap;margin-bottom:10px}.table-total b{color:var(--brand);font-size:15px;margin:0 2px}.head p,.statusline{margin:0;color:var(--muted)}button,input{font:inherit}.btn{padding:10px 15px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#64748b;font-weight:700;cursor:pointer}.btn:hover{background:#eef2f7;border-color:#94a3b8;color:#475569}.primary{background:linear-gradient(135deg,#5865f2,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(88,101,242,.22)}.primary:hover{background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;filter:brightness(1.04);transform:translateY(-1px)}.subtle{color:var(--brand);background:var(--soft);border:0}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{padding:10px 18px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-weight:700}.tab.active{background:var(--brand);border-color:var(--brand);color:#fff}.toolbar,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.toolbar{padding:16px;display:flex;gap:10px;align-items:center;margin-bottom:16px}.input{padding:10px 12px;border:1px solid var(--line);border-radius:7px;outline:0}.query{min-width:260px}.card{padding:20px 0;border:0;box-shadow:none}.card h3{margin:0 0 15px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #eef1f5}th{background:#f8fafc;color:var(--muted);font-weight:600}.tag{padding:4px 8px;border-radius:20px;font-size:12px}.ok{background:var(--greenbg);color:var(--green)}.wait{background:var(--orangebg);color:var(--orange)}.off{background:#f0f2f5;color:#7f8998}.split{display:grid;grid-template-columns:1.25fr .9fr;gap:16px}.field{margin:13px 0}.field label{display:block;color:var(--muted);margin-bottom:7px}.field .input{width:100%}select.input{width:100%;appearance:none;-moz-appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;color:var(--ink);background-color:#fff}.network-panel .field input[readonly]{background:#f5f6f8;color:#5b6678}.note{background:#eef2ff;color:#49698f;padding:13px;border-radius:9px;line-height:1.7}.form-actions{display:flex;gap:10px;margin-top:18px}.row-action{border:0;background:transparent;color:var(--brand);font-weight:700;cursor:pointer;padding:4px 6px;border-radius:5px;font-size:13px}.row-action:hover{background:var(--soft)}.row-action.wired-device{color:#16a34a}.row-action.log-device{color:#94a3b8}.log-list{display:grid;gap:10px}.log-item{padding:14px;border:1px solid var(--line);border-radius:9px;display:flex;justify-content:space-between}.empty{text-align:center;color:var(--muted);padding:24px}[hidden]{display:none!important}@media(max-width:1050px){.main{padding:22px 18px}.split{grid-template-columns:1fr}.wired-layout{grid-template-columns:1fr}}
+</style><style id="om-collapse-style">body{display:flex;flex-direction:column;min-height:100vh}.shell{display:flex;flex:1;min-height:0}.version-bar{height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;padding:0 24px;border-top:1px solid var(--line);background:#fff;color:#718096;font-size:12px}body.window-minimized .shell,body.window-minimized .version-bar{display:none}body.window-minimized{min-height:36px;height:36px}body.window-maximized{position:fixed;inset:0;min-height:100vh;z-index:25}.network-modal{position:fixed;inset:0;background:rgba(15,23,42,.38);display:grid;place-items:center;z-index:5;padding:16px}.network-panel{width:min(520px,calc(100vw - 32px));padding:22px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 46px #253b6630}.network-panel h2{margin:0;font-size:18px}.network-panel .field{margin:16px 0}.network-panel .add-segment{width:100%;border-style:solid;color:var(--brand);background:#fff}.network-panel .form-actions{justify-content:flex-end}.network-panel .primary{min-width:150px}
+.wired-panel{width:min(860px,calc(100vw - 32px));min-height:min(620px,calc(100vh - 32px));display:flex;flex-direction:column}
+.wired-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin-top:14px;flex:1;min-height:0}
+.wired-left{background:#f8faff;border:1px solid var(--line);border-radius:9px;padding:14px;height:100%;}
+.wired-info-title{font-weight:700;margin-bottom:6px}
+.wired-info-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.wired-info-row:last-child{border-bottom:0}
+.wired-info-row b{color:var(--ink);font-weight:600;text-align:right;word-break:break-all}
+.wired-right{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wired-self{background:#f8faff;border:1px solid var(--line);border-radius:9px;padding:14px;flex:none}
+.wired-right .wired-self{padding:8px 12px}
+.wired-right .wired-info-title{margin-bottom:4px}
+.wired-right .wired-info-row{padding:5px 0}
+.wired-right .wired-seg-row{margin-top:6px}
+.wired-right .wired-seg-row .input{height:32px;padding:5px 8px;font-size:13px}
+.wired-left .wired-self{background:#fff;margin-top:16px}
+.wired-seg-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.wired-seg-row .input{flex:1;min-width:0;text-align:center}
+.wired-seg-sep{color:#94a3b8}
+.network-panel .field input:disabled{background:#f5f6f8;color:#94a3b8;cursor:not-allowed}
+.wired-form-row{display:flex;align-items:center;gap:12px;margin:13px 0}.wired-form-label{flex:0 0 82px;text-align:right;color:var(--ink);font-size:13px;white-space:nowrap}.wired-form-label em{color:#dc2626;font-style:normal;margin-right:3px}.wired-form-row .input{flex:1;min-width:0}.wired-mode-group{display:flex;align-items:center;gap:28px;flex:1}.wired-mode-option{display:inline-flex;align-items:center;gap:7px;color:var(--ink);cursor:pointer;font-size:13px}.wired-mode-option input{width:15px;height:15px;accent-color:#2563eb;margin:0;cursor:pointer;flex:none}.wired-mac-value{flex:1;color:var(--ink);font-weight:600;word-break:break-all}
+.wired-panel .statusline{margin:14px 0 0}
+.wired-panel .form-actions button{min-width:96px;height:34px;padding:0 16px;font-size:13px;border-radius:7px}
+.wired-free{border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column;flex:1}
+.wired-free-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f8faff;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.wired-free .free-ip-panel{margin-top:0;border:0;border-radius:0;flex:1;position:relative;min-height:180px}
+.wired-free .free-ip-list{position:absolute;inset:0;max-height:none}
+.scan-ip-btn{flex:none;padding:0 14px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--brand);font-weight:700;cursor:pointer;white-space:nowrap;font-size:13px}
+.scan-ip-btn:hover{background:var(--soft);border-color:var(--brand)}
+.free-ip-panel{margin-top:10px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.wired-free-head #freeIpSummary{color:var(--muted);font-weight:600}
+.wired-free-head #freeIpSummary b{color:var(--green)}
+.free-ip-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;max-height:none;overflow-y:auto}
+.free-ip-chip{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 4px;font-size:12px;cursor:pointer;transition:border-color .15s,background .15s,color .15s;white-space:nowrap}
+.free-ip-chip:hover{border-color:var(--brand);color:var(--brand);background:var(--soft)}
+.free-ip-chip.selected{border-color:var(--brand);background:var(--brand);color:#fff}
+.free-ip-empty{color:var(--muted);font-size:13px;align-self:center;padding:4px 2px}
+.free-ip-scanning{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px;padding:4px 2px}
+.free-ip-scanning::before{content:"";width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:ipspin .7s linear infinite}
+@keyframes ipspin{to{transform:rotate(360deg)}}
+.toast{display:none;position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:20;background:#172033;color:#fff;padding:10px 15px;border-radius:8px;box-shadow:0 7px 22px #10234a33}
+.toast.show{display:block}
+#headAction{height:36px;padding:0 18px;border:1px solid #cbd5e1;background:#f8fafc;color:#64748b;font-weight:600;transition:background .18s ease,border-color .18s ease,color .18s ease}#headAction:hover{background:#eef2f7;border-color:#94a3b8;color:#475569;transform:none;filter:none}.head-scan-status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#5865f2;white-space:nowrap}.head-scan-status.active{background:transparent}.head-scan-status .scan-spinner{width:14px;height:14px;border:2px solid #c7d2fe;border-top-color:#5865f2;border-radius:50%;animation:headScanSpin .8s linear infinite}@keyframes headScanSpin{to{transform:rotate(360deg)}}.head-scan-status[hidden]{display:none}
+.head-total{margin-left:8px;color:inherit;font-size:inherit;font-weight:700;white-space:nowrap}.head-total b{font-size:inherit;font-weight:800}
+@media(max-width:720px){.head-total{margin-left:6px}}
+.search-field{display:flex;align-items:center;gap:6px;color:#64748b;font-size:12px;white-space:nowrap}
+.search-field input{height:34px;width:180px;min-width:0;border:1px solid var(--line);border-radius:7px;padding:0 10px;outline:0;background:#fff;color:var(--ink);font-size:13px}
+.search-field input:focus{border-color:#7aa7f8;box-shadow:0 0 0 2px rgba(122,167,248,.18)}
+.toolbar-search{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0 4px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.toolbar-search .btn{height:34px;padding:0 14px;border-radius:6px;font-size:13px;background:#f8fafc;border:1px solid #cbd5e1;color:#64748b;box-shadow:0 4px 10px rgba(100,116,139,.12)}
+.toolbar-search .btn:hover{background:#eef2f7;border-color:#94a3b8;color:#475569;transform:none;filter:none}
+#searchBtn{background:linear-gradient(135deg,#a5b4fc,#c4b5fd);border:1px solid #a5b4fc;color:#312e81;box-shadow:0 6px 14px rgba(165,180,252,.22);font-weight:600}
+#searchBtn::before{content:"⌕";font-size:18px;line-height:1;margin-right:6px}
+#searchBtn:hover{background:linear-gradient(135deg,#94a3f5,#b9a7f5);border-color:#94a3f5;color:#2e2a78}
+#resetFilters::before{content:"↻";font-size:18px;line-height:1;margin-right:6px}
+@media(max-width:720px){.toolbar-search .search-field{width:100%;justify-content:space-between}.toolbar-search .search-field input{flex:1;width:auto}}</style></head><body>
+<header class="bar"><div class="logo" aria-label="SADP"><span>S</span></div><div class="app-title"><b>SADP</b></div><div class="window-controls" aria-label="窗口控制"><button class="window-control" id="minimizeWindow" type="button" aria-label="缩小" title="缩小">−</button><button class="window-control" id="maximizeWindow" type="button" aria-label="扩大" title="扩大">□</button><button class="window-control close" id="closeWindow" type="button" aria-label="关闭" title="关闭">×</button></div></header>
+<div class="shell"><main class="main"><div class="head"><div><h1 id="pageTitle">入网配置<span class="head-total">· 总数（<b id="deviceCount">6</b>）</span></h1><p id="pageSubtitle">发现本地网络中的 V4 设备，验证访问权限并配置接入</p></div><div style="display:flex;gap:10px;align-items:center;flex:none"><span class="head-scan-status" id="headScanStatus" hidden></span><button class="btn" id="headAction" type="button">跨网段配置</button></div></div>
+<div class="toolbar-search"><label class="search-field">设备 SN：<input id="querySn" placeholder="请输入设备 SN"></label><label class="search-field">IP 地址：<input id="queryIp" placeholder="请输入 IP 地址"></label><label class="search-field">CPUID：<input id="queryCpuid" placeholder="请输入 CPUID"></label><button class="btn" id="searchBtn" type="button">搜索</button><button class="btn" id="resetFilters" type="button">重置</button></div>
+<section id="devices"><div class="card"><div class="tablewrap"><table><thead><tr><th>IP 地址</th><th>设备 SN</th><th>设备名称</th><th>业务序列号</th><th>型号名称</th><th>型号编码</th><th>CPUID</th><th>应用版本</th><th>系统版本</th><th>屏幕分辨率</th><th>尺寸</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+</main></div><footer class="version-bar">版本号：v1.2.0</footer><div class="network-modal" id="networkModal" hidden><div class="network-panel" role="dialog" aria-modal="true" aria-labelledby="networkModalTitle"></div></div><div class="network-modal" id="wiredModal" hidden><div class="network-panel wired-panel" role="dialog" aria-modal="true" aria-labelledby="wiredModalTitle"><div class="section-title"><h2 id="wiredModalTitle">入网配置</h2><button class="window-control" id="closeWiredModal" type="button" aria-label="关闭">×</button></div><div class="wired-layout"><div class="wired-left"><div class="wired-info-title">设备参数信息</div><div class="wired-form-row"><span class="wired-form-label"><em>*</em>入网方式：</span><div class="wired-mode-group"><label class="wired-mode-option"><input type="radio" name="wiredMode" value="auto">自动</label><label class="wired-mode-option"><input type="radio" name="wiredMode" value="manual" checked>手动</label></div></div><div class="wired-form-row"><span class="wired-form-label"><em>*</em>IP地址：</span><input id="wiredIp" class="input" placeholder="请输入 IP 地址"></div><div class="wired-form-row"><span class="wired-form-label"><em>*</em>网关：</span><input id="curGateway" class="input" placeholder="如 192.168.1.1"></div><div class="wired-form-row"><span class="wired-form-label"><em>*</em>子网掩码：</span><input id="curMask" class="input" placeholder="如 255.255.255.0"></div><div class="wired-form-row"><span class="wired-form-label">DNS地址：</span><input id="wiredDns" class="input" placeholder="如 192.168.1.1"></div><div class="wired-form-row"><span class="wired-form-label">MAC地址：</span><b id="wiredMac" class="wired-mac-value">0A:0C:E8:67:34:0D</b></div></div><div class="wired-right"><div class="wired-self"><div class="wired-info-title">本机参数</div><div class="wired-info-row"><span>本机 IP</span><b>192.168.10.66</b></div><div class="wired-info-row"><span>网关</span><b>192.168.10.1</b></div><div class="wired-info-row"><span>子网掩码</span><b>255.255.255.0</b></div></div><div class="wired-self"><div class="wired-info-title">网段区间</div><div class="wired-seg-row"><input id="segStart" class="input" aria-label="网段起始IP" placeholder="起始 IP"><span class="wired-seg-sep">~</span><input id="segEnd" class="input" aria-label="网段结束IP" placeholder="结束 IP"></div></div><div class="wired-free"><div class="wired-free-head"><span id="freeIpSummary"></span><button class="scan-ip-btn" id="scanFreeIp" type="button">扫描检测</button></div><div class="free-ip-panel" id="freeIpPanel" hidden><div class="free-ip-list" id="freeIpList"></div></div></div></div></div><p class="statusline" id="wiredStatus"></p><div class="form-actions"><button class="btn" id="cancelWired" type="button">取消</button><button class="btn primary" id="saveWired" type="button">确定</button></div></div></div><div class="network-modal" id="editModal" hidden><div class="network-panel" role="dialog" aria-modal="true" aria-labelledby="editModalTitle"><div class="section-title"><h2 id="editModalTitle">修改设备基础信息</h2><button class="window-control" id="closeEditModal" type="button" aria-label="关闭">×</button></div><div class="field"><label for="editSn">设备 SN</label><input id="editSn" class="input" readonly></div><div class="field"><label for="editName">设备名称</label><input id="editName" class="input" placeholder="请输入设备名称"></div><div class="field"><label for="editLocation">安装位置</label><input id="editLocation" class="input" placeholder="如：1F 大门"></div><div class="form-actions"><button class="btn primary" id="saveEdit" type="button">保存</button></div><p class="statusline" id="editStatus">等待修改</p></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let sadpToastTimer;
+function showToast(message){const el=document.getElementById('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(sadpToastTimer);sadpToastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+// 头部扫描状态：仅在添加网段触发扫描后显示“扫描中/扫描完成”，不弹任何提示
+var sadpScanState='idle';
+function applySadpScanState(){var el=document.getElementById('headScanStatus');if(!el)return;if(sadpScanState==='idle'){el.hidden=true;return}el.hidden=false;el.classList.add('active');el.innerHTML='<span class="scan-spinner"></span>扫描中…'}
+const devices=[{sn:'V4A2608310001',name:'装配线终端01',bizSn:'YW2026090001',modelName:'V4 工业触控终端',modelCode:'V4-T101',ip:'192.168.10.101',mac:'A8:5E:45:20:8C:01',cpuid:'CPUID-7A31F001',app:'v4.2.1',firmware:'V4OS 3.8.0',resolution:'1280×800',size:'10.1 英寸',online:true,joined:true,location:'1F 大门'},{sn:'V4A2608310002',name:'装配线终端02',bizSn:'YW2026090002',modelName:'V4 工业触控终端',modelCode:'V4-T101',ip:'192.168.10.102',mac:'A8:5E:45:20:8C:02',cpuid:'CPUID-7A31F002',app:'v4.2.1',firmware:'V4OS 3.8.0',resolution:'1280×800',size:'10.1 英寸',online:true,joined:true,location:'仓库入口'},{sn:'V4A2608310003',name:'老化台终端01',bizSn:'YW2026090003',modelName:'V4 工业触控终端',modelCode:'V4-T070',ip:'192.168.10.103',mac:'A8:5E:45:20:8C:03',cpuid:'CPUID-7A31F003',app:'v4.2.0',firmware:'V4OS 3.7.2',resolution:'1024×600',size:'7 英寸',online:true,joined:false,location:'二号线体'},{sn:'V4A2608310004',name:'测试终端-04',bizSn:'YW2026090004',modelName:'V4 工业触控终端',modelCode:'V4-T101',ip:'192.168.10.104',mac:'A8:5E:45:20:8C:04',cpuid:'CPUID-7A31F004',app:'v4.2.0',firmware:'V4OS 3.7.2',resolution:'1280×800',size:'10.1 英寸',online:true,joined:true,location:'测试台'},{sn:'V4A2608310005',name:'包装区',bizSn:'YW2026090005',modelName:'V4 工业触控终端',modelCode:'V4-T070',ip:'192.168.10.105',mac:'A8:5E:45:20:8C:05',cpuid:'CPUID-7A31F005',app:'v4.1.9',firmware:'V4OS 3.6.5',resolution:'1024×600',size:'7 英寸',online:true,joined:true,location:'包装区'},{sn:'V4A2608310006',name:'备用终端',bizSn:'YW2026090006',modelName:'V4 工业触控终端',modelCode:'V4-T101',ip:'192.168.10.106',mac:'A8:5E:45:20:8C:06',cpuid:'CPUID-7A31F006',app:'v4.1.9',firmware:'V4OS 3.6.5',resolution:'1280×800',size:'10.1 英寸',online:false,joined:false,location:'备用' }];const sadpLogs=[];function recordLog(type,target,result){sadpLogs.unshift({time:new Date().toLocaleString('zh-CN'),type:type,target:target,result:result})}function downloadConfigLog(){const csv='time,type,target,result'+String.fromCharCode(10)+sadpLogs.map(function(log){return [log.time,log.type,log.target,log.result].map(function(value){return JSON.stringify(String(value))}).join(',')}).join(String.fromCharCode(10));const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='SADP-device-log-'+Date.now()+'.csv';link.click();URL.revokeObjectURL(url)}const rows=document.getElementById('rows');const legacySegments=document.createElement('div');legacySegments.id='networkSegments';legacySegments.hidden=true;document.body.appendChild(legacySegments);const legacyAddSegment=document.createElement('button');legacyAddSegment.id='addNetworkSegment';legacyAddSegment.hidden=true;document.body.appendChild(legacyAddSegment);function renderRows(){const snQuery=(document.getElementById('querySn')?.value||'').trim().toLowerCase();const ipQuery=(document.getElementById('queryIp')?.value||'').trim().toLowerCase();const cpuidQuery=(document.getElementById('queryCpuid')?.value||'').trim().toLowerCase();const list=devices.filter(function(device){return device.sn.toLowerCase().includes(snQuery)&&device.ip.toLowerCase().includes(ipQuery)&&device.cpuid.toLowerCase().includes(cpuidQuery)});rows.innerHTML=list.map(function(device,index){return '<tr><td>'+device.ip+'</td><td><b>'+device.sn+'</b></td><td>'+device.name+'</td><td>'+device.bizSn+'</td><td>'+device.modelName+'</td><td>'+device.modelCode+'</td><td>'+device.cpuid+'</td><td>'+device.app+'</td><td>'+device.firmware+'</td><td>'+device.resolution+'</td><td>'+device.size+'</td><td><div style="display:flex;gap:6px"><button class="row-action wired-device" data-index='+devices.indexOf(device)+'>入网配置</button><button class="row-action log-device" data-index='+devices.indexOf(device)+'>日志下载</button></div></td></tr>'}).join('') || '<tr><td colspan=12 class=empty>没有匹配的设备</td></tr>';document.getElementById('deviceCount').textContent=devices.length;document.querySelectorAll('.wired-device').forEach(function(button){button.onclick=function(){var device=devices[Number(button.dataset.index)];currentDevice=device;openWiredModal()}});document.querySelectorAll('.log-device').forEach(function(button){button.onclick=function(){downloadDeviceLog(devices[Number(button.dataset.index)])}})}document.getElementById('headAction').onclick=function(){document.getElementById('networkModal').hidden=false;rangesReset()};var currentDevice=null,lastScanText='--';var editModal=document.getElementById('editModal');function openEditModal(){if(!currentDevice){alert('请先在设备列表中选择设备');return}document.getElementById('editSn').value=currentDevice.sn;document.getElementById('editName').value=currentDevice.name||'';document.getElementById('editLocation').value=currentDevice.location||'';document.getElementById('editStatus').textContent='等待修改';editModal.hidden=false;document.getElementById('editName').focus()}document.getElementById('closeEditModal').onclick=function(){editModal.hidden=true};document.getElementById('saveEdit').onclick=function(){var name=document.getElementById('editName').value.trim(),location=document.getElementById('editLocation').value.trim(),status=document.getElementById('editStatus'),sn=document.getElementById('editSn').value;if(!name){status.textContent='保存失败：设备名称为必填项';return}var dev=devices.find(function(d){return d.sn===sn});if(dev){dev.name=name;dev.location=location}status.textContent='设备 '+sn+' 基础信息已更新';recordLog('修改信息',sn,'成功');editModal.hidden=true;renderRows()};editModal.addEventListener('click',function(event){if(event.target===editModal)editModal.hidden=true});
+function downloadDeviceLog(device){if(!device)return;var logs=sadpLogs.filter(function(log){return log.target===device.sn});var csv='\ufeff时间,操作类型,目标设备,结果'+String.fromCharCode(10)+(logs.length?logs.map(function(log){return [log.time,log.type,log.target,log.result].map(function(v){return '"'+String(v).replaceAll('"','""')+'"'}).join(',')}).join(String.fromCharCode(10)):'');var url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));var link=document.createElement('a');link.href=url;link.download='设备日志-'+device.sn+'-'+Date.now()+'.csv';link.click();URL.revokeObjectURL(url);recordLog('日志下载',device.sn,'成功')}var wiredModal=document.getElementById('wiredModal');
+function sadpValidIp(ip){return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)&&ip.split('.').every(function(p){return Number(p)<=255})}
+function sadpIpToNum(ip){return ip.split('.').reduce(function(t,p){return t*256+Number(p)},0)>>>0}
+function sadpNumToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function sadpMaskPrefix(mask){var m=sadpIpToNum(mask),p=0;while(m&0x80000000){p++;m=(m<<1)>>>0}return p}
+var LOCAL_NIC={adapter:'以太网（Realtek PCIe GbE）',ip:'192.168.10.66',gateway:'192.168.10.1',mask:'255.255.255.0'};
+var freeIpPanel=document.getElementById('freeIpPanel'),freeIpList=document.getElementById('freeIpList'),freeIpSummary=document.getElementById('freeIpSummary');
+function hideFreeIpPanel(){freeIpPanel.hidden=true;freeIpList.innerHTML='';freeIpSummary.textContent=''}
+function scanFreeIps(){
+  var status=document.getElementById('wiredStatus'),mask=LOCAL_NIC.mask,gateway=LOCAL_NIC.gateway,refIp=LOCAL_NIC.ip;
+  if(!sadpValidIp(mask)||!sadpValidIp(refIp)){status.textContent='检测失败：本机网络参数无效';return}
+  var prefix=sadpMaskPrefix(mask);
+  if(prefix<16){status.textContent='检测失败：网段过大（/'+prefix+'），请检查子网掩码';return}
+  var maskNum=sadpIpToNum(mask),refNum=sadpIpToNum(refIp),network=(refNum&maskNum)>>>0,hostBits=(~maskNum)>>>0,broadcast=(network|hostBits)>>>0,used={},lo=network+1,hi=broadcast-1;
+  devices.forEach(function(d){if(d.ip&&sadpValidIp(d.ip))used[sadpIpToNum(d.ip)]=d.sn});
+  if(sadpValidIp(gateway))used[sadpIpToNum(gateway)]='网关';
+  used[refNum]='本机';
+  freeIpPanel.hidden=false;
+  var free=[];
+  for(var n=lo;n<=hi;n++){if(!used[n])free.push(n)}
+  freeIpSummary.textContent='正在检测…';
+  freeIpList.innerHTML='<div class="free-ip-scanning">正在扫描 '+sadpNumToIp(lo)+' ~ '+sadpNumToIp(hi)+' …</div>';
+  setTimeout(function(){
+    freeIpSummary.innerHTML='可用IP <b>'+free.length+'</b> 个';
+    if(!free.length){freeIpList.innerHTML='<div class="free-ip-empty">未检测到可用 IP，请检查本机网络</div>';return}
+    var first2=sadpNumToIp(free[0]);
+    freeIpList.innerHTML=free.map(function(n){var ip=sadpNumToIp(n);return '<button type="button" class="free-ip-chip'+(ip===first2?' selected':'')+'" data-ip="'+ip+'">'+ip+'</button>'}).join('');
+    recordLog('可用IP检测',currentDevice?currentDevice.sn:'-',first2);
+  },600);
+}
+document.getElementById('scanFreeIp').onclick=function(){scanFreeIps()};
+freeIpList.addEventListener('click',function(e){var chip=e.target.closest?e.target.closest('.free-ip-chip'):null;if(!chip)return;document.getElementById('wiredIp').value=chip.dataset.ip;freeIpList.querySelectorAll('.free-ip-chip').forEach(function(c){c.classList.remove('selected')});chip.classList.add('selected');updateSegment()});
+document.getElementById('wiredIp').addEventListener('input',function(){var v=this.value.trim();freeIpList.querySelectorAll('.free-ip-chip').forEach(function(c){c.classList.toggle('selected',c.dataset.ip===v)});updateSegment()});
+document.getElementById('curMask').addEventListener('input',updateSegment);
+function sadpSegmentRange(ip,mask){if(!sadpValidIp(ip)||!sadpValidIp(mask))return null;var maskNum=sadpIpToNum(mask),network=(sadpIpToNum(ip)&maskNum)>>>0,broadcast=(network|(~maskNum>>>0))>>>0;return{start:sadpNumToIp(network+1),end:sadpNumToIp(broadcast-1)}}
+var segManual=false;
+function updateSegment(){var startInput=document.getElementById('segStart'),endInput=document.getElementById('segEnd');if(!startInput||!endInput)return;var ip=document.getElementById('wiredIp').value.trim(),mask=document.getElementById('curMask').value.trim(),seg=sadpSegmentRange(ip,mask);if(segManual)return;startInput.value=seg?seg.start:'';endInput.value=seg?seg.end:''}
+['segStart','segEnd'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){segManual=true})});
+function applyModeState(){var auto=((document.querySelector('input[name="wiredMode"]:checked')||{}).value||'manual')==='auto';var hints={wiredIp:'请输入 IP 地址',curGateway:'如 192.168.1.1',curMask:'如 255.255.255.0',wiredDns:'如 192.168.1.1'};['wiredIp','curGateway','curMask','wiredDns'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.disabled=auto;el.placeholder=auto?'自动获取（DHCP）':hints[id]});updateSegment()}
+document.querySelectorAll('input[name="wiredMode"]').forEach(function(r){r.addEventListener('change',applyModeState)});
+function closeWiredModal(){wiredModal.hidden=true;hideFreeIpPanel()}
+function openWiredModal(){
+  if(!currentDevice){alert('请先在设备列表中选择设备');return}
+  var w=currentDevice.wired||{mode:'manual',ip:'192.168.1.89',mask:'255.255.255.0',gateway:'192.168.1.1',dns:'192.168.1.1',mac:'0A:0C:E8:67:34:0D'};
+  document.getElementById('wiredIp').value=w.ip||'';
+  document.getElementById('curMask').value=w.mask||'255.255.255.0';
+  document.getElementById('curGateway').value=w.gateway||'192.168.1.1';
+  document.getElementById('wiredDns').value=w.dns||'';
+  document.getElementById('wiredMac').textContent=w.mac||currentDevice.mac||'0A:0C:E8:67:34:0D';
+  document.querySelectorAll('input[name="wiredMode"]').forEach(function(r){r.checked=r.value===(w.mode||'manual')});
+  segManual=false;
+  applyModeState();
+  document.getElementById('wiredStatus').textContent='';
+  hideFreeIpPanel();
+  wiredModal.hidden=false;
+  scanFreeIps();
+}
+document.getElementById('closeWiredModal').onclick=closeWiredModal;
+document.getElementById('cancelWired').onclick=closeWiredModal;
+document.getElementById('saveWired').onclick=function(){
+  var status=document.getElementById('wiredStatus'),
+      mode=((document.querySelector('input[name="wiredMode"]:checked')||{}).value||'manual'),
+      ip=document.getElementById('wiredIp').value.trim(),
+      mask=document.getElementById('curMask').value.trim(),
+      gateway=document.getElementById('curGateway').value.trim(),
+      dns=document.getElementById('wiredDns').value.trim(),
+      mac=document.getElementById('wiredMac').textContent.trim();
+  if(!ip){status.textContent='保存失败：请填写IP地址';return}
+  if(!sadpValidIp(ip)){status.textContent='保存失败：请输入有效的 IP 地址';return}
+  if(mask&&!sadpValidIp(mask)){status.textContent='保存失败：请输入有效的子网掩码';return}
+  if(gateway&&!sadpValidIp(gateway)){status.textContent='保存失败：请输入有效的网关地址';return}
+  if(dns&&!sadpValidIp(dns)){status.textContent='保存失败：请输入有效的 DNS 地址';return}
+  var segStartVal=document.getElementById('segStart').value.trim(),segEndVal=document.getElementById('segEnd').value.trim();
+  if(!sadpValidIp(segStartVal)||!sadpValidIp(segEndVal)){status.textContent='保存失败：请输入有效的网段区间';return}
+  if(sadpIpToNum(segStartVal)>sadpIpToNum(segEndVal)){status.textContent='保存失败：网段区间起始 IP 不能大于结束 IP';return}
+  var seg={start:segStartVal,end:segEndVal};
+  var dev=devices.find(function(d){return d.sn===currentDevice.sn});
+  if(dev){dev.wired={mode:mode,ip:ip,mask:mask||LOCAL_NIC.mask,gateway:gateway||LOCAL_NIC.gateway,dns:dns,segStart:seg.start,segEnd:seg.end,mac:mac};dev.ip=ip}
+  status.textContent='设备 '+currentDevice.sn+' 入网配置已保存';
+  recordLog('入网配置',currentDevice.sn,'成功');
+  wiredModal.hidden=true;hideFreeIpPanel();renderRows()
+};
+wiredModal.addEventListener('click',function(event){if(event.target===wiredModal)closeWiredModal()});['querySn','queryIp','queryCpuid'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener('input',renderRows);el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();renderRows()}})});
+document.getElementById('searchBtn').onclick=renderRows;
+document.getElementById('resetFilters').onclick=function(){['querySn','queryIp','queryCpuid'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=''});renderRows()};renderRows();</script></body></html>
+
+
+
+
+
+
+
+
+
+<style>
+.network-settings-card{width:min(560px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow:auto;padding:0;background:#fff;border:1px solid #d9e1ec;border-radius:8px;box-shadow:0 12px 32px #1e293b22}
+.network-settings-title{position:relative;padding:18px 24px;background:#f8fafc;border-bottom:1px solid #eef1f5;color:#17364a;font-size:22px;font-weight:700}
+.network-settings-close{position:absolute;top:14px;right:16px;width:28px;height:28px;padding:0;border:0;background:transparent;color:#94a3b8;font-size:26px;line-height:1;cursor:pointer;border-radius:4px}
+.network-settings-close:hover{background:#e2e8f0;color:#475569}
+.network-settings-body{padding:24px}
+.network-form-label{display:block;margin-bottom:7px;color:#718096;font-size:18px}
+.network-form-label em{font-style:normal;color:#ef4444}
+.network-ip-list{max-height:132px;overflow:auto}
+.network-ip-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.network-ip-row input{width:0;flex:1;height:48px;border:1px solid #b9c3d0;border-radius:3px;padding:0 8px;outline:0;text-align:center;font-size:16px;color:var(--ink);background:#fff}
+.network-ip-row input:focus{border-color:#7aa7f8}
+.network-ip-row span{color:#94a3b8}
+.network-ip-remove{width:22px;height:22px;flex:0 0 22px;padding:0;border:0;background:none;color:#94a3b8;cursor:pointer;font-size:17px}
+.network-ip-remove:hover{color:var(--brand)}
+.network-add-range{width:100%;height:48px;margin-top:4px;border:1px solid #cbd5e1;background:#fff;color:#5865a8;cursor:pointer;border-radius:3px;font-size:18px}
+.network-add-range:hover{border-color:#7aa7f8;color:var(--brand)}
+.network-divider{border:0;border-top:2px dotted #cbd5e1;margin:24px 0}
+.network-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+.network-form-actions button{flex:0 0 auto;min-width:96px;height:48px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.network-form-actions .primary{background:linear-gradient(135deg,#5865f2,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(88,101,242,.22)}
+.network-form-actions .primary:hover{background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;filter:brightness(1.04);transform:translateY(-1px)}
+.network-form-actions button:not(.primary):hover{background:#eef2f7;border-color:#94a3b8;color:#475569}
+</style>
+<script>
+(function(){
+  var modal=document.getElementById('networkModal');
+  var panel=modal&&modal.querySelector('.network-panel');
+  if(!modal||!panel)return;
+  panel.classList.remove('network-ranges-panel');
+  panel.classList.add('network-settings-card');
+  panel.innerHTML=
+    '<div class="network-settings-title" id="networkModalTitle">跨网段配置'+
+    '<button class="network-settings-close" id="closeNetworkModal" type="button" aria-label="关闭" title="关闭">×</button></div>'+
+    '<div class="network-settings-body">'+
+    '<label class="network-form-label">网段1 起始IP <em>*</em></label>'+
+    '<div class="network-ip-list" id="networkRangesWrap"></div>'+
+    '<button class="network-add-range" id="addNetworkRange" type="button">＋ 添加IP段</button>'+
+    '<hr class="network-divider">'+
+    '<div class="network-form-actions">'+
+    '<button class="btn" id="cancelNetworkRange" type="button">取消</button>'+
+    '<button class="btn primary" id="confirmNetworkRange" type="button">确定</button></div>'+
+    '</div>';
+
+  var rangesWrap=document.getElementById('networkRangesWrap');
+
+  function setItemStatus(item,state,added){
+    item.dataset.state=state||'';
+    item.dataset.added=added||0;
+  }
+  function addRange(start,end){
+    var item=document.createElement('div');
+    item.className='network-ip-row';
+    item.innerHTML=
+      '<input class="network-start" placeholder="例如 192.168.20.1" aria-label="起始IP">'+
+      '<span>-</span>'+
+      '<input class="network-end" placeholder="例如 192.168.20.254" aria-label="结束IP">'+
+      '<button class="network-ip-remove" type="button" aria-label="删除IP段" title="删除IP段">×</button>';
+    item.querySelector('.network-start').value=start||'';
+    item.querySelector('.network-end').value=end||'';
+    item.querySelector('.network-ip-remove').onclick=function(){
+      if(rangesWrap.children.length>1){item.remove();}
+    };
+    ['.network-start','.network-end'].forEach(function(sel){
+      var input=item.querySelector(sel);
+      input.addEventListener('input',function(){if(item.dataset.state==='done'){item.dataset.key='';setItemStatus(item,'')}});
+    });
+    rangesWrap.appendChild(item);
+    setItemStatus(item,'');
+    if(!start&&!end)item.querySelector('.network-start').focus();
+  }
+  function validIp(ip){
+    return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)&&ip.split('.').every(function(p){return Number(p)<=255});
+  }
+  function ipNumber(ip){
+    return ip.split('.').reduce(function(t,p){return t*256+Number(p)},0)>>>0;
+  }
+  function numToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+  // 在指定网段内模拟扫描并自动添加发现的设备，返回新增设备列表
+  function addMockDevices(start,end){
+    var lo=ipNumber(start),hi=ipNumber(end),used={},free=[];
+    devices.forEach(function(d){if(d.ip)used[d.ip]=1});
+    for(var n=lo;n<=hi&&free.length<80;n++){
+      var last=n&255,ip=numToIp(n);
+      if(last>=10&&last<=250&&!used[ip])free.push(ip);
+    }
+    var count=Math.min(free.length,1+Math.floor(Math.random()*3)),
+        apps=['v4.2.1','v4.2.0','v4.1.9'],fws=['V4OS 3.8.0','V4OS 3.7.2','V4OS 3.6.5'],added=[];
+    for(var i=0;i<count;i++){
+      var ip=free.splice(Math.floor(Math.random()*free.length),1)[0];
+      var seq=devices.length+1,wide=seq%2===0;
+      var dev={
+        sn:'V4A260831'+String(seq).padStart(4,'0'),
+        name:'跨网段终端'+String(seq).padStart(2,'0'),
+        bizSn:'YW202609'+String(seq).padStart(4,'0'),
+        modelName:wide?'V4 工业触控终端':'V4 工业触控终端',
+        modelCode:wide?'V4-T101':'V4-T070',
+        ip:ip,
+        mac:[0xA8,0x5E,0x45,Math.floor(Math.random()*256),Math.floor(Math.random()*256),Math.floor(Math.random()*256)].map(function(b){return b.toString(16).padStart(2,'0').toUpperCase()}).join(':'),
+        cpuid:'CPUID-7A31F'+String(seq).padStart(3,'0'),
+        app:apps[seq%3],firmware:fws[seq%3],
+        resolution:wide?'1280×800':'1024×600',size:wide?'10.1 英寸':'7 英寸',
+        online:Math.random()>0.15,joined:false,location:'跨网段'
+      };
+      devices.push(dev);
+      added.push(dev);
+    }
+    if(added.length)renderRows();
+    return added;
+  }
+  // 跨网段扫描：仅在头部状态框展示“扫描中/扫描完成”，不弹任何提示信息
+  function scanRange(item,force){
+    var s=item.querySelector('.network-start').value.trim(),
+        e=item.querySelector('.network-end').value.trim();
+    if(!validIp(s)||!validIp(e)||ipNumber(s)>ipNumber(e)){
+      return;
+    }
+    var key=s+'~'+e;
+    if(item.dataset.state==='searching')return;
+    if(!force&&item.dataset.key===key)return;
+    item.dataset.key=key;
+    setItemStatus(item,'searching');
+    sadpScanState='scanning';applySadpScanState();
+    setTimeout(function(){
+      var found=addMockDevices(s,e);
+      setItemStatus(item,'done',found.length);
+      recordLog('跨网段配置',s+' ~ '+e,'新增设备 '+found.length+' 台');
+    },600);
+  }
+  function rangesReset(){
+    rangesWrap.innerHTML='';
+    addRange('192.168.10.1','192.168.10.254');
+  }
+  function close(){modal.hidden=true}
+  window.rangesReset=rangesReset;
+
+  rangesReset();
+  document.getElementById('closeNetworkModal').onclick=close;
+  document.getElementById('addNetworkRange').onclick=function(){addRange('','');var lastRow=rangesWrap.lastElementChild;if(lastRow)lastRow.dataset.userAdded='1'};
+  document.getElementById('cancelNetworkRange').onclick=close;
+  document.getElementById('confirmNetworkRange').onclick=function(){
+    var items=[].slice.call(rangesWrap.children),
+      ok=items.length&&items.every(function(item){
+        var s=item.querySelector('.network-start').value.trim(),
+            e=item.querySelector('.network-end').value.trim();
+        return validIp(s)&&validIp(e)&&ipNumber(s)<=ipNumber(e);
+      });
+    if(!ok){alert('确定失败：请输入有效的 IP 起止范围');return}
+    items.forEach(function(item){if(item.dataset.state!=='done'&&item.dataset.state!=='searching')scanRange(item)});
+    recordLog('跨网段配置',items.length+' 个 IP 段','成功');
+    close();
+  };
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+})();
+</script>

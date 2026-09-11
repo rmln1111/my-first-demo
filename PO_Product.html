@@ -1,0 +1,1763 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PO 生产 · V4 终端授权</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px "Microsoft YaHei",Arial,sans-serif;color:#172033;background:#f5f7fb}button,input,select{font:inherit}.hidden{display:none!important}:root{--blue:#2563eb;--blue2:#eff6ff;--line:#e5eaf2;--muted:#718096;--green:#16a34a;--orange:#d97706;--red:#dc2626}
+.login{min-height:100vh;display:block;background:#f8fafc;color:#25324a;position:relative;overflow:hidden}.login:before{content:"";position:absolute;width:740px;height:740px;left:-180px;top:-250px;border:1px solid #8b9cf355;border-radius:50%;box-shadow:0 0 0 70px #eef1ff,0 0 0 71px #8b9cf322,0 0 0 140px #f6f7ff,0 0 0 141px #8b9cf315;pointer-events:none}.intro{position:relative;z-index:1;max-width:560px;padding:9vw 0 0 7vw;display:flex;flex-direction:column;justify-content:center}.mark{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,#5865f2,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 12px 25px #6366f144}.intro h1{font-size:38px;letter-spacing:1px;margin:26px 0 10px;color:#172554}.intro p{max-width:610px;color:#64748b;line-height:1.9}.livebar{display:flex;gap:10px;margin-top:35px}.liveitem{padding:10px 14px;border:1px solid #dbe3f2;background:#fff;border-radius:8px;color:#64748b;font-size:12px;box-shadow:0 5px 18px #64748b12}.liveitem b{display:block;color:#4f46e5;margin-top:4px;font-size:14px}.formwrap{position:absolute;left:56%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;justify-content:center;align-items:center;background:rgba(255,255,255,.12);padding:0;width:min(520px,calc(100% - 90px));border-left:0}.loginbox{width:100%;max-width:520px;padding:46px 30px 40px;background:#fff;border:1px solid #e3e8f1;border-radius:18px;box-shadow:0 24px 80px #64748b22}.loginbox h2{margin:0 0 8px;font-size:27px;color:#172033}.loginbox>p{color:#718096;margin:0 0 26px}.loginbox .field label{color:#475569}.field{margin-bottom:16px}.field label{display:block;margin-bottom:7px;color:#475569;font-size:13px}.field input,.field select{height:42px;width:100%;border:1px solid #d7deea;border-radius:8px;padding:0 12px;outline:0;background:#fbfcfe;color:#172033}.field input:focus,.field select:focus{border-color:#818cf8;box-shadow:0 0 0 3px #818cf822}.btn{height:38px;padding:0 16px;border:1px solid #cfe0ff;border-radius:8px;background:#edf6ff;color:#1d4f9f;cursor:pointer;transition:all .2s ease}.btn:hover{border-color:#9ec0ff;background:#dfeeff;color:#123d7a}.btn.primary{background:linear-gradient(135deg,#7bb6ff,#3a8af5);border-color:#5fa2ff;color:#fff;font-weight:700}.btn.primary:hover{background:linear-gradient(135deg,#65a9ff,#2c7ae6);color:#fff}.btn.sm{height:30px;padding:0 10px;font-size:12px}.btn.block{width:100%}.secure{display:flex;align-items:center;gap:7px;margin-top:16px;color:#94a3b8;font-size:11px}.secure i{width:7px;height:7px;border-radius:50%;background:#5fa2ff;box-shadow:0 0 9px rgba(95,162,255,.45)}
+.app{height:100vh;display:flex}.side{width:218px;background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;transition:width .2s ease,padding .2s ease}.sidehead{display:flex;align-items:center;justify-content:space-between;margin:0 0 26px 8px}.brand{width:42px;height:42px;border-radius:11px;font-size:16px;margin:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;font-weight:800;box-shadow:0 7px 16px #6366f133}.sidebar-toggle{width:28px;height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#64748b;display:grid;place-items:center;cursor:pointer;transition:color .2s ease,background .2s ease}.sidebar-toggle:hover{color:var(--blue);background:var(--blue2)}.sidebar-toggle svg{width:15px;height:15px;transition:transform .2s ease}.product{margin:0 8px 23px}.product b{display:block;font-size:16px}.product small{display:block;color:#94a3b8;margin-top:4px}.nav-title{font-size:11px;color:#94a3b8;margin:0 8px 8px}.nav button{width:100%;height:42px;border:0;background:transparent;border-radius:8px;text-align:left;padding:0 12px;margin-bottom:5px;color:#64748b;cursor:pointer}.nav button.active{background:var(--blue2);color:var(--blue);font-weight:700}.nav button span{display:inline-block;width:22px}.sidefoot{margin-top:auto;padding:14px 8px;border-top:1px solid var(--line);color:#94a3b8;font-size:12px}.side.collapsed{width:72px;padding-left:10px;padding-right:10px}.side.collapsed .sidehead{margin-left:0}.side.collapsed .product,.side.collapsed .nav-title,.side.collapsed .sidefoot{display:none}.side.collapsed .sidehead{justify-content:center}.side.collapsed .sidebar-toggle{position:absolute;left:53px;top:24px}.side.collapsed .sidebar-toggle svg{transform:rotate(180deg)}.side.collapsed .nav button{text-align:center;padding:0}.side.collapsed .nav button span{width:auto}.main{min-width:0;flex:1;display:flex;flex-direction:column}.top{height:68px;display:flex;align-items:center;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}.top h3{margin:0;font-size:16px}.top small{display:block;margin-top:4px;color:#94a3b8}.topright{margin-left:auto;display:flex;align-items:center;gap:12px}.connection{border:1px solid #bbf7d0;border-radius:18px;padding:7px 11px;color:#15803d;background:#f0fdf4;font-size:12px}.connection:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:6px}.content{overflow:auto;padding:24px 28px 34px}.page{display:none}.page.active{display:block}.head{display:flex;align-items:flex-start;margin-bottom:18px}.head h1{font-size:24px;margin:0 0 6px}.head p{margin:0;color:var(--muted);font-size:12px}.actions{margin-left:auto;display:flex;gap:9px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:10px}.metric{padding:15px 17px}.metric span{color:var(--muted);font-size:12px}.metric b{display:block;font-size:24px;margin-top:7px}.metric .trend{color:var(--green);font-size:11px;margin-left:5px}.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}.panel{overflow:hidden}.panelhead{height:49px;padding:0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center}.panelhead b{font-size:14px}.panelhead small{margin-left:auto;color:#94a3b8}.panelbody{padding:16px}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.search{height:34px;min-width:260px;border:1px solid var(--line);border-radius:7px;padding:0 10px;outline:0}.search:focus{border-color:#7aa7f8}.note{padding:13px;background:var(--blue2);border-left:3px solid #60a5fa;color:#49698f;line-height:1.7;font-size:12px;border-radius:4px}.checklist{margin:14px 0 0;padding:0;list-style:none}.checklist li{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid #f0f2f5;color:#475569;font-size:12px}.checklist li:before{content:"✓";color:var(--green);font-weight:700}.checklist li:last-child{border-bottom:0}table{width:100%;border-collapse:collapse}th{height:40px;text-align:left;background:#f8fafc;color:#64748b;font-size:12px;padding:0 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{height:50px;padding:7px 10px;border-bottom:1px solid #eef1f5;font-size:12px;white-space:nowrap}.tag{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:11px}.tag.ok{background:#f0fdf4;color:var(--green)}.tag.wait{background:#fff7ed;color:var(--orange)}.tag.bad{background:#fef2f2;color:var(--red)}.tag.blue{background:var(--blue2);color:var(--blue)}.op{border:0;background:none;color:var(--blue);cursor:pointer;padding:0;margin-right:10px;font-size:12px}.op.muted{color:#94a3b8}.quota{width:140px;height:6px;border-radius:6px;background:#eaf0f7;display:inline-block;vertical-align:middle;margin-right:7px;overflow:hidden}.quota i{display:block;height:100%;background:#60a5fa}.filterrow{display:flex;gap:8px;margin-bottom:14px}.filterrow select{height:34px;border:1px solid var(--line);border-radius:7px;padding:0 10px;color:#475569}.empty{text-align:center;color:#94a3b8;padding:30px}
+.modalmask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:10}.modalmask.show{display:block}.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:650px;max-height:88vh;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 70px #10234a33}.modalhead{height:54px;padding:0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center}.modalhead b{font-size:15px}.close{margin-left:auto;border:0;background:none;font-size:22px;color:#94a3b8;cursor:pointer}.modalbody{padding:18px;max-height:67vh;overflow:auto}.modalfoot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.steps{display:flex;align-items:center;margin:0 0 20px}.step{display:flex;align-items:center;color:#94a3b8;font-size:12px;white-space:nowrap}.step em{font-style:normal;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid #cbd5e1;margin-right:6px}.step.active{color:var(--blue);font-weight:700}.step.active em{background:var(--blue);border-color:var(--blue);color:#fff}.step.done{color:var(--green)}.step.done em{background:#dcfce7;border-color:#86efac;color:var(--green)}.step:after{content:"";width:64px;height:1px;background:#e2e8f0;margin:0 10px}.step:last-child:after{display:none}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkcard{padding:13px;border:1px solid var(--line);border-radius:8px;background:#fff}.checkcard strong{display:block;margin-bottom:5px}.checkcard small{color:var(--muted)}.checkcard.ok{border-color:#bbf7d0;background:#f7fff9}.radio-row{display:flex;gap:10px}.radio{flex:1;border:1px solid var(--line);border-radius:8px;padding:13px;cursor:pointer}.radio input{margin-right:7px}.result{padding:16px;border-radius:9px;background:#f0fdf4;border:1px solid #bbf7d0;text-align:center}.result b{display:block;color:#15803d;font-size:16px;margin-bottom:6px}.result small{color:#4b7a5c}.batchbar{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;margin-bottom:14px}.batchcounts{display:flex;gap:18px;font-size:12px;color:#64748b}.batchcounts b{color:#172033;margin-left:3px}
+/* 批量在线激活弹窗新样式 */
+#batchModal .modal{width:680px;max-width:92vw}
+/* 离线激活弹窗样式优化 */
+#offlineActivationModal .modal{width:400px;max-width:calc(100vw - 28px)}
+#offlineActivationModal .modalbody{padding:20px 22px}
+#offlineActivationFile{display:none!important}
+#offlineActivationModal .offline-upload-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-bottom:0;padding:18px 16px;border:1.5px dashed #c3cddb;border-radius:10px;background:#fafbfd;cursor:pointer;transition:border-color .2s ease,background .2s ease;text-align:center}
+.offline-upload-card:hover{border-color:var(--blue);background:var(--blue2)}
+.offline-upload-icon{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:var(--blue2);color:var(--blue);display:grid;place-items:center}
+.offline-upload-text b{display:block;color:#172033;font-size:13px}
+.offline-upload-text small{display:block;color:#94a3b8;margin-top:4px;font-size:12px}
+.offline-file-chip{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:6px 12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;border-radius:8px;font-size:12px;max-width:100%}
+.offline-file-chip svg{flex:0 0 13px}
+.offline-file-chip #offlineFileName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.batch-online-body{padding:20px 22px;max-height:72vh;overflow:auto}
+.batch-top-grid{display:grid;grid-template-columns:1fr 250px;gap:16px;margin-bottom:16px}
+.batch-top-left .batch-po-label{display:flex;align-items:center;gap:6px;color:#475569;font-size:13px;margin-bottom:8px}
+.batch-top-left .batch-po-label .req-star{color:#dc2626;font-size:14px}
+.batch-po-select{width:100%;height:38px;border:1px solid var(--line);border-radius:6px;padding:0 12px;color:#172033;background:#fff;outline:none;font-size:13px}
+.batch-po-select:focus{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.batch-tips{margin-top:14px;padding-left:4px}
+.batch-tips li{display:flex;gap:8px;color:#475569;font-size:12px;line-height:28px;list-style:none}
+.batch-tips li .tip-num{color:#718096}
+.batch-top-right{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fafbfd}
+.batch-po-info-title{color:#475569;font-size:13px;font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef1f5}
+.batch-po-info-item{display:flex;justify-content:space-between;color:#475569;font-size:12px;line-height:26px}
+.batch-po-info-item .info-label{color:#718096}
+.batch-po-info-item .info-value{color:#172033;font-weight:500}
+.batch-top-actions{display:flex;align-items:center;gap:8px;margin:16px 0 10px;justify-content:flex-end}
+.batch-warning{color:#dc2626;font-size:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px 14px;margin-bottom:14px;line-height:1.7}
+.batch-device-table{width:100%;border-collapse:collapse}
+.batch-device-table th{height:40px;background:#f8fafc;color:#64748b;font-size:12px;font-weight:500;text-align:left;padding:0 12px;border-bottom:1px solid var(--line)}
+.batch-device-table td{height:44px;padding:8px 12px;border-bottom:1px solid #eef1f5;font-size:12px;color:#475569}
+.batch-device-table .op-delete{color:#dc2626;cursor:pointer;background:none;border:none;padding:0;font-size:12px}
+.batch-device-table .op-delete:hover{text-decoration:underline}
+.batch-device-table tbody tr:hover td{background:#fafbfc}.toast{display:none;position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:20;background:#172033;color:#fff;padding:10px 15px;border-radius:8px;box-shadow:0 7px 22px #10234a33}.toast.show{display:block}
+@media(max-width:1050px){.side{width:84px}.product,.nav-title,.nav button{font-size:0}.nav button{text-align:center}.nav button span{font-size:16px}.sidefoot{font-size:10px}.split{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.login{display:block}.intro{display:none}.formwrap{position:relative;left:auto;top:auto;transform:none;width:calc(100% - 28px);margin:80px auto 0}.loginbox{max-width:none}.top{padding:0 15px}.content{padding:18px 15px}.connection{display:none}.head{display:block}.actions{margin:15px 0 0}.modal{width:calc(100% - 28px)}.step:after{width:16px;margin:0 4px}.step{font-size:11px}.checkgrid{grid-template-columns:1fr}}
+/* 空闲码池页面样式 */
+.search-bar{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.search-item{display:flex;align-items:center;gap:6px}
+.search-item label{color:#475569;font-size:13px;white-space:nowrap}
+.search-input{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 12px;outline:none;width:200px;color:#172033;background:#fff}
+.search-input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.search-btn{height:34px;padding:0 16px;border-radius:6px;font-size:13px;background:var(--blue);border:1px solid var(--blue);color:#fff}
+.search-btn:hover{opacity:.9}
+.reset-btn{height:34px;padding:0 16px;border-radius:6px;font-size:13px;background:#fff;border:1px solid var(--line);color:#475569}
+.reset-btn:hover{border-color:var(--blue);color:var(--blue)}
+.pool-table{width:100%;border-collapse:collapse}
+.pool-table th{height:44px;background:#f8fafc;color:#64748b;font-size:13px;font-weight:500;text-align:left;padding:0 12px;border-bottom:1px solid var(--line)}
+.pool-table td{height:52px;padding:10px 12px;border-bottom:1px solid #eef1f5;font-size:13px;color:#475569}
+.pool-table tbody tr:hover td{background:#fafbfc}
+.pool-table b{color:#172033}
+.pagination{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px}
+.page-info{color:#64748b;font-size:13px}
+.page-info b{color:#172033;margin:0 2px}
+.page-controls{display:flex;align-items:center;gap:8px}
+.page-controls select{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;color:#475569;background:#fff;font-size:13px}
+.page-btn{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#475569;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.page-btn:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+.page-num{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#475569;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.page-num:hover{border-color:var(--blue);color:var(--blue)}
+.page-num.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.jump-to{display:flex;align-items:center;gap:4px;color:#64748b;font-size:13px;margin-left:8px}
+.jump-to input{width:50px;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 6px;text-align:center;color:#475569;background:#fff;outline:none}
+.jump-to input:focus{border-color:var(--blue)}
+.app{height:100vh;display:flex;flex-direction:column}
+.appbar{height:36px;flex:0 0 36px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#f5f7fb;border-bottom:1px solid #e5eaf2;color:#334155}
+.appbar .brand{width:28px;height:28px;border-radius:7px;font-size:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;font-weight:800;box-shadow:0 3px 8px #6366f133}
+.app-title b{font-size:13px;font-weight:600}.app-title small{display:block;color:#7292a4;font-size:10px;margin-top:1px}
+.workspace{min-height:0;flex:1;display:flex}.side{flex:0 0 218px;transition:width .2s ease,padding .2s ease,flex-basis .2s ease;overflow:hidden}.side.collapsed{width:0;flex-basis:0;padding-left:0;padding-right:0;border-right:0}.side.collapsed>*{visibility:hidden}
+.side .sidehead,.side .product{display:none}.appbar .sidebar-toggle{flex:0 0 28px}.appbar .sidebar-toggle svg{transform:rotate(180deg)}.side.collapsed + .main{min-width:0}
+.app-footer{height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;background:#fff;border-top:1px solid var(--line);color:#718096;font-size:12px}
+.login{padding-top:36px;padding-bottom:28px}.login-statusbar{position:fixed;inset:0 0 auto;height:36px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#f5f7fb;border-bottom:1px solid #e5eaf2;color:#334155;z-index:30}.login-statusbar .brand{width:28px;height:28px;border-radius:7px;font-size:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;font-weight:800;box-shadow:0 3px 8px #6366f133}.login-statusbar .app-title b{font-size:13px;font-weight:600}.login-statusbar .app-title small{display:block;color:#718096;font-size:10px;margin-top:1px}.login-statusbar .status-meta{margin-left:auto;color:#718096;font-size:11px}.login-footer{position:fixed;inset:auto 0 0;height:28px;display:flex;align-items:center;justify-content:center;background:#fff;border-top:1px solid var(--line);color:#718096;font-size:12px;z-index:30}
+.content{min-height:0}.top-title{display:flex;align-items:center;gap:10px}.top-title .sidebar-toggle{flex:0 0 28px}.top-title .sidebar-toggle svg{transform:rotate(180deg)}
+.appbar{gap:10px}.appbar .app-title{margin-left:0}.window-controls{margin-left:auto;display:flex;align-items:center;height:100%}.window-control{width:42px;height:100%;border:0;background:transparent;color:#47758d;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center}.window-control:hover{background:#d9edf6;color:#0f4c6c}.window-control.close:hover{background:#ef4444;color:#fff}.app.window-minimized .workspace,.app.window-minimized .app-footer{display:none}.app.window-minimized{height:36px}.app.window-maximized{position:fixed;inset:0;height:100vh;z-index:25}.login-window-minimized #login,.login-window-minimized #loginFooter{display:none}.login-window-maximized #login{min-height:100vh}</style></head><body>
+<div id="loginStatusbar" class="login-statusbar"><div class="brand" aria-label="PO"><span>PO</span></div><div class="app-title"><b>PO 生产</b></div><div class="window-controls" aria-label="窗口控制"><button class="window-control" type="button" data-window-action="minimize" aria-label="缩小" title="缩小">−</button><button class="window-control" type="button" data-window-action="maximize" aria-label="扩大" title="扩大">□</button><button class="window-control close" type="button" data-window-action="close" aria-label="关闭" title="关闭">×</button></div></div><div id="loginFooter" class="login-footer">版本号：v1.2.0</div>
+<div id="login" class="login"><section class="intro"><h1>PO 生产控制台</h1><p>Production Authorization Console</p><p>为产线工作站提供稳定、可追溯的 V4 终端生产授权服务。</p></section><section class="formwrap"><div class="loginbox"><h2>登录</h2><div id="onlineLoginPanel" class="login-panel"><div class="field"><label>账号</label><input id="account" placeholder="请输入账号"></div><div class="field"><label>密码</label><input id="password" type="password" placeholder="请输入密码"></div><div class="login-mode-radios"><span class="login-mode-label">登录方式</span><label class="login-radio"><input type="radio" name="loginMode" value="online" checked onchange="switchLoginMode('online')"><span>在线</span></label><label class="login-radio"><input type="radio" name="loginMode" value="offline" onchange="switchLoginMode('offline')"><span>离线</span></label></div></div><button class="btn primary block" onclick="login()">登录</button></div></section></div>
+<div id="app" class="app hidden"><div class="appbar"><div class="brand" aria-label="PO"><span>PO</span></div><div class="app-title"><b>PO 生产</b></div><div class="window-controls" aria-label="窗口控制"><button class="window-control" type="button" data-window-action="minimize" aria-label="缩小" title="缩小">−</button><button class="window-control" type="button" data-window-action="maximize" aria-label="扩大" title="扩大">□</button><button class="window-control close" type="button" data-window-action="close" aria-label="关闭" title="关闭">×</button></div></div><div class="workspace"><aside class="side"><nav class="nav"><button class="active" onclick="showPage('home',this)"><span>▣</span>生产授权</button><button onclick="showPage('company',this)"><span>◫</span>空闲码池</button></nav></aside><main class="main"><header class="top"><div class="top-title"><button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="折叠侧边栏" title="折叠侧边栏" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><h3>PO 生产授权中心</h3><small>产线工作站 · 深圳一号车间</small></div><div class="topright"><span class="connection">WO 平台已连接</span><button class="btn sm" onclick="logout()">退出登录</button></div></header><div class="content">
+<section id="home" class="page active"><div class="head"><div><h1>生产授权<span class="head-total">· 总数（<b data-head-total="home">6</b>）</span></h1><p>选择待授权设备，完成出厂授权并同步至 WO 平台。</p></div></div><div class="summary"><div class="metric"><span>今日已授权</span><b id="authorized">24</b><span class="trend">↑ 12% 较昨日</span></div><div class="metric"><span>待授权设备</span><b id="pending">6</b></div><div class="metric"><span>授权异常</span><b id="errors">1</b><span class="trend" style="color:var(--orange)">需关注</span></div><div class="metric"><span>WO 同步</span><b id="sync">24/24</b></div></div><div class="split"><div class="panel"><span id="pendingLabel" class="hidden">6</span><div class="panelbody"><div class="toolbar"><input id="query" class="search" placeholder="搜索 SN / 企业 / 生产单" oninput="renderDevices()"><button class="btn sm" onclick="query.value='';renderDevices()">重置</button></div><table><thead><tr><th><input id="selectAll" type="checkbox" onchange="toggleAll(this)"></th><th>设备 SN</th><th>CPUID</th><th>版本号</th><th>IP 地址</th><th>授权状态</th><th>操作</th></tr></thead><tbody id="deviceRows"></tbody></table></div></div></div></section>
+<section id="company" class="page"><div class="head"><div><h1>空闲码池<span class="head-total">· 总数（<b data-head-total="pool">24</b>）</span></h1><p>查看当前空闲码池，包含空闲的PO单号和授权码。</p></div></div><div class="panel"><div class="panelbody" style="padding:20px 12px"><div class="search-bar"><div class="search-item"><label>PO编号：</label><input id="poolPoCode" class="search-input" placeholder="请输入PO编号"></div><div class="search-item"><label>PO名称：</label><input id="poolPoName" class="search-input" placeholder="请输入PO名称"></div><div class="search-item"><label>产品型号：</label><input id="poolModel" class="search-input" placeholder="请输入产品型号"></div><button class="btn primary search-btn" onclick="searchPool()">🔍 搜索</button><button class="btn reset-btn" onclick="resetPoolSearch()">↻ 重置</button></div><table class="pool-table"><thead><tr><th width="60">序号</th><th>PO编号</th><th>PO名称</th><th>产品型号</th><th>生产总数</th><th>激活数量</th><th>剩余数量</th></tr></thead><tbody id="poolRows"></tbody></table><div class="pagination"><span class="page-info">共 <b id="poolTotal">0</b> 项数据</span><div class="page-controls"><select id="poolPageSize" onchange="renderPool()"><option value="10">10 条/页</option><option value="20">20 条/页</option><option value="50">50 条/页</select><button class="page-btn" onclick="poolGoPage(poolCurrentPage-1)" id="poolPrevBtn">‹</button><span id="poolPageNums"></span><button class="page-btn" onclick="poolGoPage(poolCurrentPage+1)" id="poolNextBtn">›</button><span class="jump-to">跳至 <input id="poolJumpPage" type="number" min="1"> / <span id="poolTotalPages">1</span> 页</span></div></div></div></div></section>
+
+</div></main></div><footer class="app-footer">版本号：v1.2.0</footer></div><div id="authModal" class="modalmask"><div class="modal"><div class="modalhead"><b>V4 终端生产授权</b><button class="close" onclick="closeModal('authModal')">×</button></div><div class="modalbody"><div class="steps"><div class="step active" id="step1"><em>1</em>选择设备</div><div class="step" id="step2"><em>2</em>授权方式</div><div class="step" id="step3"><em>3</em>校验确认</div><div class="step" id="step4"><em>4</em>完成</div></div><div id="authStep1"><div class="field"><label>设备 SN</label><input id="authSN" placeholder="扫描或输入设备 SN"></div><div class="note">支持在线授权和离线授权。离线模式需先从 WO 平台下载授权文件。</div></div><div id="authStep2" class="hidden"><div class="field"><label>授权方式</label><div class="radio-row"><label class="radio"><input type="radio" name="mode" value="online" checked>在线授权<small style="display:block;color:var(--muted);margin:7px 0 0 22px">实时连接 WO 平台</small></label><label class="radio"><input type="radio" name="mode" value="offline">离线授权<small style="display:block;color:var(--muted);margin:7px 0 0 22px">上传离线授权文件</small></label></div></div><div id="offlineFile" class="field hidden"><label>离线授权文件</label><input type="file" accept=".zfx"></div></div><div id="authStep3" class="hidden"><div class="checkgrid"><div class="checkcard ok"><strong>✓ 生产企业额度</strong><small>深圳智造电子 · 剩余 1,782 台</small></div><div class="checkcard ok"><strong>✓ 生产单匹配</strong><small id="checkPO">PO-20260819-001</small></div><div class="checkcard ok"><strong>✓ 质检结果</strong><small>QA-20260831 · 通过</small></div><div class="checkcard ok"><strong>✓ 重复授权校验</strong><small>未发现历史授权记录</small></div></div><div class="note" style="margin-top:14px">确认后将为设备生成授权记录，并同步到 WO 平台。</div></div><div id="authStep4" class="hidden"><div class="result"><b>授权成功，已同步 WO 平台</b><small id="resultText">设备授权结果已写入终端</small></div></div></div><div class="modalfoot"><button id="authBack" class="btn hidden" onclick="authPrev()">上一步</button><button id="authNext" class="btn primary" onclick="authNext()">下一步</button></div></div></div>
+<div id="companyModal" class="modalmask"><div class="modal"><div class="modalhead"><b>分配激活码</b><button class="close" onclick="closeModal('companyModal')">×</button></div><div class="modalbody"><div class="field"><label>PO号</label><input id="companyPO" placeholder="如 PO-20260901-001"></div><div class="field"><label>激活码总数</label><input id="companyQuota" type="number" min="1" placeholder="请输入数量"></div></div><div class="modalfoot"><button class="btn" onclick="closeModal('companyModal')">取消</button><button class="btn primary" onclick="saveCompany()">保存并同步</button></div></div></div>
+<div id="batchModal" class="modalmask"><div class="modal"><div class="modalhead"><b>在线激活</b><button class="close" onclick="closeModal('batchModal')">×</button></div><div class="batch-online-body"><div class="batch-top-grid"><div class="batch-top-left"><div class="batch-po-label"><span class="req-star">*</span><span>生产PO：</span></div><select id="batchPoSelect" class="batch-po-select" onchange="onBatchPoChange()"></select><ul class="batch-tips"><li><span class="tip-num">1、</span>当前生产总数: <b id="batchPoTotal">8</b></li><li><span class="tip-num">2、</span>确保生产PO存在可分配的激活码</li><li><span class="tip-num">3、</span>绑定所属的PO信息,确认激活配置参数信息</li><li><span class="tip-num">4、</span>确认后激活码将自动激活,激活文件将自动上传</li></ul></div><div class="batch-top-right"><div class="batch-po-info-title">PO信息</div><div class="batch-po-info-item"><span class="info-label">PO名称：</span><span class="info-value" id="batchPoName">123qqqq</span></div><div class="batch-po-info-item"><span class="info-label">PO编号：</span><span class="info-value" id="batchPoCode">29</span></div><div class="batch-po-info-item"><span class="info-label">型号名称：</span><span class="info-value" id="batchPoModelName">123</span></div><div class="batch-po-info-item"><span class="info-label">型号编码：</span><span class="info-value" id="batchPoModelCode">123</span></div><div class="batch-po-info-item"><span class="info-label">剩余激活码：</span><span class="info-value" id="batchPoRemain">3</span></div></div></div><div class="batch-top-actions"><button class="btn sm" onclick="batchSearch()">🔍 搜索</button><button class="btn sm" onclick="batchReset()">↻ 重置</button></div><div id="batchWarning" class="batch-warning hidden">注意：剩余激活码数量不足已激活所有成功设备，请重新选择或继续确定激活，确认激活后将按照剩余激活码数量激活设备。</div><table class="batch-device-table"><thead><tr><th width="60">序号</th><th>序列号</th><th>IP</th><th width="90">在线激活</th><th width="90">上传授权</th><th width="70">操作</th></tr></thead><tbody id="batchRows"></tbody></table><div style="margin-top:10px;text-align:right"><button class="btn sm" onclick="batchCancelSelect()">取消选择</button></div></div><div class="modalfoot"><button class="btn" onclick="closeModal('batchModal')">取消</button><button class="btn primary" onclick="runBatch()">确定</button></div></div></div>
+<div id="offlineActivationModal" class="modalmask"><div class="modal"><div class="modalhead"><b>离线激活</b><button class="close" onclick="closeModal('offlineActivationModal')">×</button></div><div class="modalbody"><input id="offlineActivationFile" type="file" accept=".zfx" onchange="syncOfflineFileCard()"><label class="offline-upload-card" for="offlineActivationFile"><span class="offline-upload-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 15.5V7.5m0 0-3.2 3.2M12 7.5l3.2 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16v1.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="offline-upload-text"><b>点击选择授权文件</b><small>支持 .zfx 格式的离线授权文件</small></span></label><span id="offlineFileChip" class="offline-file-chip hidden"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="offlineFileName"></span></span></div><div class="modalfoot"><button class="btn" onclick="closeModal('offlineActivationModal')">取消</button><button class="btn primary" onclick="runOfflineActivation()">确定</button></div></div></div></div><div id="toast" class="toast"></div><script>
+const $=id=>document.getElementById(id);let toastTimer,authIndex=1;let devices=[['V4A2608310001','深圳智造电子有限公司','PO-20260819-001'],['V4A2608310002','深圳智造电子有限公司','PO-20260819-001'],['V4A2608310003','华南精工科技有限公司','PO-20260819-002'],['V4A2608310004','华南精工科技有限公司','PO-20260819-002'],['V4A2608310005','东莞联创制造有限公司','PO-20260819-003'],['V4A2608310006','东莞联创制造有限公司','PO-20260819-003']];let poolData=[['fx202609021443401','123qqqqq','-',10,6],['我问问20260902110614','w`w`w`w','-',4,1],['我问问20260902110613','w`w`w`w','-',4,1],['我问问20260902110612','w`w`w`w','-',4,1],['我问问20260902110611','w`w`w`w','-',4,1],['123202609011929124','123','-',2,1],['123202609011929123','123','-',2,1],['1232026090119221124','123','-',2,1],['1232026090119221123','123','-',2,1],['1112026090114','1111','-',4,1],['PO20260801001','智能门锁V2','V4-Lock-200',100,78],['PO20260801002','门禁控制器','V4-Access-300',200,156],['PO20260815001','停车场终端','V4-Park-100',150,92],['PO20260815002','视频监控盒','V4-CCTV-500',80,45],['PO20260820001','智慧路灯','V4-Light-800',300,210],['PO20260820002','环境监测仪','V4-Env-400',120,88],['PO20260825001','车载终端A1','V4-Car-A1',250,180],['PO20260825002','车载终端B2','V4-Car-B2',180,130],['PO20260901001','智能家居网关','V4-Smart-600',500,420],['PO20260901002','工业路由器','V4-IR-1000',80,60],['PO20260901003','4G模块','V4-4G-2000',1000,750],['PO20260902001','蓝牙网关','V4-BT-3000',60,42],['PO20260902002','NB-IoT终端','V4-NB-4000',200,150],['PO20260902003','LoRa传感器','V4-LoRa-5000',300,220]];let poolCurrentPage=1;;let records=[['AUTH-08310024','V4A2608300991','深圳智造电子有限公司','PO-20260819-001','16:35:20','成功','已同步'],['AUTH-08310023','V4A2608300990','华南精工科技有限公司','PO-20260819-002','16:31:08','失败','待重试']];
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}function login(){if(!$('account').value.trim())return toast('请输入操作员账号');$('login').classList.add('hidden');$('app').classList.remove('hidden');toast('登录成功，欢迎使用 PO 生产')}function logout(){$('app').classList.add('hidden');$('login').classList.remove('hidden')}function toggleSidebar(){let side=document.querySelector('.side'),collapsed=side.classList.toggle('collapsed');document.body.classList.toggle('side-collapsed',collapsed);const label=collapsed?'展开侧边栏':'折叠侧边栏';$('sidebarToggle').setAttribute('aria-label',label);$('sidebarToggle').title=label}function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='company')renderPool();if(id==='records')renderRecords()}function openModal(id){$(id).classList.add('show')}function closeModal(id){$(id).classList.remove('show')}
+function renderDevices(){let q=($('query').value||'').toLowerCase();let list=devices.filter(x=>x.join('').toLowerCase().includes(q));$('deviceRows').innerHTML=list.length?list.map(x=>`<tr><td><input class="deviceCheck" data-sn="${x[0]}" type="checkbox"></td><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td><span class="tag ok">质检通过</span></td><td><button class="op" onclick="openAuth('${x[0]}')">生产授权</button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">暂无匹配设备</td></tr>`;$('pending').textContent=devices.length;$('pendingLabel').textContent=devices.length;document.querySelectorAll('[data-head-total="home"]').forEach(function(b){b.textContent=devices.length})}function toggleAll(el){document.querySelectorAll('.deviceCheck').forEach(x=>x.checked=el.checked)}function openAuth(sn=''){authIndex=1;$('authSN').value=sn;setAuthStep();openModal('authModal')}function setAuthStep(){[1,2,3,4].forEach(i=>{$('authStep'+i).classList.toggle('hidden',i!==authIndex);$('step'+i).classList.toggle('active',i===authIndex);$('step'+i).classList.toggle('done',i<authIndex)});$('authBack').classList.toggle('hidden',authIndex===1||authIndex===4);$('authNext').textContent=authIndex===3?'确认并授权':authIndex===4?'完成':'下一步';$('authNext').onclick=authIndex===4?()=>closeModal('authModal'):authNext}
+function authNext(){let sn=$('authSN').value.trim();if(authIndex===1&&!sn)return toast('请输入或扫描设备 SN');if(authIndex===1){let d=devices.find(x=>x[0]===sn);if(!d)return toast('未找到该设备，请确认 SN');$('checkPO').textContent=d[2]}if(authIndex===3){finishAuth(sn);return}authIndex++;setAuthStep()}function authPrev(){if(authIndex>1){authIndex--;setAuthStep()}}document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',()=> $('offlineFile').classList.toggle('hidden',document.querySelector('input[name="mode"]:checked').value!=='offline')));
+function finishAuth(sn){let d=devices.find(x=>x[0]===sn);if(!d)return;devices=devices.filter(x=>x[0]!==sn);records.unshift(['AUTH-'+Date.now().toString().slice(-8),d[0],d[1],d[2],new Date().toLocaleTimeString('zh-CN',{hour12:false}),'成功','已同步']);$('authorized').textContent=Number($('authorized').textContent)+1;$('sync').textContent=$('authorized').textContent+'/'+$('authorized').textContent;renderDevices();authIndex=4;$('resultText').textContent=`${d[0]} · ${d[1]} · ${d[2]}`;setAuthStep();toast('授权成功并已同步 WO')}
+function startBatch(){let selected=[...document.querySelectorAll('.deviceCheck:checked')].map(x=>x.dataset.sn);if(!selected.length)return toast('请先选择待授权设备');const selectedCount=selected.length;const ipMap={V4A2608310001:'192.168.1.89',V4A2608310002:'192.168.1.8',V4A2608310003:'192.168.1.52',V4A2608310004:'192.168.1.87',V4A2608310005:'192.168.1.67',V4A2608310006:'192.168.1.48'};$('batchRows').innerHTML=selected.map((sn,i)=>{let ip=ipMap[sn]||'192.168.1.'+(80+i);return`<tr data-batch-sn="${sn}"><td>${i+1}</td><td>${sn}</td><td>${ip}</td><td>-</td><td>-</td><td><button class="op-delete" onclick="deleteBatchRow('${sn}')">删除</button></td></tr>`}).join('');$('batchPoTotal').textContent=selectedCount;const sel=$('batchPoSelect');sel.innerHTML='';poolData.forEach((p,i)=>{const remain=p[3]-p[4];const opt=document.createElement('option');opt.value=i;opt.textContent=`${p[1]} (剩余:${remain})`;sel.appendChild(opt)});if(sel.options.length)sel.value=0;onBatchPoChange();openModal('batchModal')}function deleteBatchRow(sn){let rows=document.querySelectorAll('#batchRows tr');rows.forEach(r=>{if(r.dataset.batchSn===sn)r.remove()});let remainRows=document.querySelectorAll('#batchRows tr');remainRows.forEach((r,i)=>{r.cells[0].textContent=i+1});$('batchPoTotal').textContent=remainRows.length;updateBatchWarning();if(!remainRows.length){closeModal('batchModal');toast('已移除所有设备')}}function onBatchPoChange(){const idx=Number($('batchPoSelect').value);if(isNaN(idx)||!poolData[idx])return;const p=poolData[idx];const remain=p[3]-p[4];$('batchPoName').textContent=p[1];$('batchPoCode').textContent=p[0];$('batchPoModelName').textContent=p[2];$('batchPoModelCode').textContent=p[2];$('batchPoRemain').textContent=remain;updateBatchWarning()}function updateBatchWarning(){const idx=Number($('batchPoSelect').value);if(isNaN(idx)||!poolData[idx])return;const remain=poolData[idx][3]-poolData[idx][4];const rowCount=document.querySelectorAll('#batchRows tr').length;$('batchWarning').classList.toggle('hidden',remain>=rowCount)}function runBatch(){let rows=[...document.querySelectorAll('#batchRows tr')];if(!rows.length)return toast('请先选择设备');rows.forEach(r=>{let sn=r.dataset.batchSn;let ip=r.cells[2].textContent;r.cells[3].textContent='成功';r.cells[4].textContent='已上传';let d=devices.find(x=>x[0]===sn);if(d)records.unshift(['AUTH-'+Date.now().toString().slice(-8),sn,d[1],d[2],new Date().toLocaleTimeString('zh-CN',{hour12:false}),'成功','已同步'])});let done=rows.map(r=>r.dataset.batchSn);devices=devices.filter(x=>!done.includes(x[0]));$('authorized').textContent=Number($('authorized').textContent)+done.length;renderDevices();toast(`在线激活完成，成功 ${done.length} 台`);closeModal('batchModal')}function batchSearch(){toast('搜索功能')}function batchReset(){toast('已重置')}function batchCancelSelect(){document.querySelectorAll('#batchRows tr').forEach(r=>r.remove());$('batchPoTotal').textContent=0;closeModal('batchModal');toast('已取消选择')}function retryOne(sn){let row=document.querySelector(`[data-batch-sn="${sn}"]`);if(row){row.querySelector('.batch-status').className='tag ok batch-status';row.querySelector('.batch-status').textContent='成功';$('batchRetry').textContent=Math.max(0,Number($('batchRetry').textContent)-1);$('batchSuccess').textContent=Number($('batchSuccess').textContent)+1;devices=devices.filter(x=>x[0]!==sn);renderDevices();toast(`${sn} 重试成功`)}}
+function getFilteredPool(){let code=($('poolPoCode').value||'').trim().toLowerCase(),name=($('poolPoName').value||'').trim().toLowerCase(),model=($('poolModel').value||'').trim().toLowerCase();return poolData.filter(x=>{return(!code||String(x[0]).toLowerCase().includes(code))&&(!name||String(x[1]).toLowerCase().includes(name))&&(!model||String(x[2]).toLowerCase().includes(model))})}function renderPool(){let list=getFilteredPool(),pageSize=Number($('poolPageSize').value)||10,total=list.length,totalPages=Math.max(1,Math.ceil(total/pageSize));if(poolCurrentPage>totalPages)poolCurrentPage=totalPages;if(poolCurrentPage<1)poolCurrentPage=1;let start=(poolCurrentPage-1)*pageSize,pageData=list.slice(start,start+pageSize);$('poolTotal').textContent=total;document.querySelectorAll('[data-head-total="pool"]').forEach(function(b){b.textContent=total});$('poolTotalPages').textContent=totalPages;$('poolJumpPage').value=poolCurrentPage;$('poolRows').innerHTML=pageData.length?pageData.map((x,i)=>{let remain=x[3]-x[4];return`<tr><td>${start+i+1}</td><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${remain||'-'}</td></tr>`}).join(''):`<tr><td colspan="7" class="empty">暂无数据</td></tr>`;renderPoolPages(totalPages);$('poolPrevBtn').disabled=poolCurrentPage<=1;$('poolNextBtn').disabled=poolCurrentPage>=totalPages}function renderPoolPages(totalPages){let nums=[];if(totalPages<=7){for(let i=1;i<=totalPages;i++)nums.push(i)}else{nums.push(1);if(poolCurrentPage>3)nums.push('...');let start=Math.max(2,poolCurrentPage-1),end=Math.min(totalPages-1,poolCurrentPage+1);for(let i=start;i<=end;i++)nums.push(i);if(poolCurrentPage<totalPages-2)nums.push('...');nums.push(totalPages)}
+$('poolPageNums').innerHTML=nums.map(n=>n==='...'?'<span style="padding:0 6px;color:#94a3b8">...</span>':`<button class="page-num ${n===poolCurrentPage?'active':''}" onclick="poolGoPage(${n})">${n}</button>`).join('')}function poolGoPage(p){let totalPages=Number($('poolTotalPages').textContent)||1;if(p<1||p>totalPages)return;poolCurrentPage=p;renderPool()}function poolJump(){let p=Number($('poolJumpPage').value);if(!p||p<1)return toast('请输入有效页码');poolGoPage(p)}function searchPool(){poolCurrentPage=1;renderPool()}function resetPoolSearch(){['poolPoCode','poolPoName','poolModel'].forEach(id=>$(id).value='');poolCurrentPage=1;renderPool()}
+function renderRecords(){let q=($('recordQuery').value||'').toLowerCase(),st=$('recordStatus').value,sy=$('recordSync').value,list=records.filter(x=>(!q||x.join('').toLowerCase().includes(q))&&(!st||x[5]===st)&&(!sy||x[6]===sy));$('recordRows').innerHTML=list.length?list.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td><span class="tag ${x[5]==='成功'?'ok':'bad'}">${x[5]}</span></td><td><span class="tag ${x[6]==='已同步'?'blue':'wait'}">${x[6]}</span></td><td>${x[5]==='失败'?'<button class="op" onclick="toast(\'已发起重试任务\')">重试</button>':''}<button class="op" onclick="toast('日志详情：${x[0]}')">详情</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">暂无符合条件的记录</td></tr>`}function downloadLog(){let text='业务编号,设备SN,生产企业,生产单,授权时间,授权结果,WO同步\n'+records.map(x=>x.join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));a.download='PO授权日志.csv';a.click();URL.revokeObjectURL(a.href);toast('授权日志已下载')}renderDevices();renderPool();renderRecords();
+  setTimeout(function(){
+    const panel=document.querySelector('#home .panel');
+    if(panel&&!document.getElementById('pendingFooter')){
+      const footer=document.createElement('div');
+      footer.id='pendingFooter';
+      footer.className='pending-footer';
+      footer.innerHTML='待授权设备共 <b id="pendingLabel">'+(document.getElementById('pending')?.textContent||'0')+'</b> 台';
+      panel.appendChild(footer);
+    }
+  },0);
+</script>
+<script>
+(function(){
+  var batchModal=document.getElementById('batchModal');
+  if(!batchModal)return;
+  var topActions=batchModal.querySelector('.batch-top-actions');
+  if(topActions)topActions.remove();
+  var cancelSelect=batchModal.querySelector('button[onclick="batchCancelSelect()"]');
+  if(cancelSelect&&cancelSelect.parentElement)cancelSelect.parentElement.remove();
+  window.batchSearch=undefined;
+  window.batchReset=undefined;
+  window.batchCancelSelect=undefined;
+})();
+</script>
+<style id="po-unified-action-icons-style">
+  .action-icon{width:15px;height:15px;flex:0 0 15px;display:block;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  #home .toolbar #deviceSearchButton,#deviceResetButton,.network-form-actions #networkSearchButton,#currentNetworkButton,.search-bar .search-btn,.search-bar .reset-btn,#networkResetButton{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+  #home .toolbar #deviceSearchButton::before,#home .toolbar>button:not(#deviceSearchButton):not(#deviceMoreFilters)::before{content:none!important}
+</style>
+<script id="po-unified-action-icons-script">
+(function(){
+  const searchIcon='<svg class="action-icon" data-action-icon="search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>';
+  const resetIcon='<svg class="action-icon" data-action-icon="reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10a7.5 7.5 0 1 1 2.2 5.3"></path><path d="M4.5 4.8V10h5.2"></path></svg>';
+  function apply(button,type,label){
+    if(!button||button.dataset.actionIcon===type)return;
+    button.dataset.actionIcon=type;
+    button.textContent='';
+    button.insertAdjacentHTML('afterbegin',type==='search'?searchIcon:resetIcon);
+    button.appendChild(document.createTextNode(label));
+  }
+  function sync(){
+    document.querySelectorAll('.search-bar .search-btn,#deviceSearchButton,#currentNetworkButton,#networkSearchButton').forEach(function(button){apply(button,'search','\u641c\u7d22')});
+    document.querySelectorAll('.search-bar .reset-btn,#deviceResetButton,#networkResetButton').forEach(function(button){apply(button,'reset','\u91cd\u7f6e')});
+  }
+  sync();
+  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="po-purple-theme">
+:root{--blue:#6366f1;--blue2:#eef2ff}
+.nav button.active{background:var(--blue2);color:var(--blue)}
+.page-btn:hover:not(:disabled),.page-num:hover{border-color:var(--blue);color:var(--blue)}
+.page-num.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.jump-to input:focus,.search-input:focus{border-color:var(--blue)}
+#company .search-bar .search-btn{background:linear-gradient(135deg,#818cf8,#6366f1)!important;border-color:#6366f1!important;color:#fff!important}
+#company .search-bar .search-btn:hover{background:linear-gradient(135deg,#6366f1,#4f46e5)!important;color:#fff!important}
+#home .toolbar #deviceMoreFilters:hover{color:var(--blue)!important}
+</style>
+
+<script id="po-network-settings-button-icons-script">
+(function(){
+  function addButtonIcon(id, icon){
+    const button=document.getElementById(id);
+    if(!button||button.querySelector('.button-icon'))return;
+    const label=button.textContent.trim();
+    button.innerHTML='<span class="button-icon" aria-hidden="true">'+icon+'</span><span>'+label+'</span>';
+  }
+  function sync(){
+    addButtonIcon('networkSearchButton','⌕');
+    addButtonIcon('networkResetButton','↻');
+  }
+  sync();
+  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script id="po-final-device-actions-fix" type="application/json" data-disabled="已由 po-device-table-final-renderer 取代">
+(function(){
+  function renderActionCells(){
+    var table=document.querySelector('#home table');
+    if(!table)return;
+    var head=table.querySelector('thead tr');
+    if(head&&head.textContent.indexOf('业务序列号')===-1)head.innerHTML='<th><input id="selectAll" type="checkbox" onchange="toggleAll(this)"></th><th>IP 地址</th><th>设备 SN</th><th>CPUID</th><th>应用版本</th><th>系统版本</th><th>授权状态</th><th>硬件信息</th><th>操作</th>';
+    table.querySelectorAll('tbody tr').forEach(function(row){
+      var cells=row.querySelectorAll('td');
+      if(cells.length===1||cells.length===13)return;
+      if(cells.length===9&&row.querySelector('.hardware-op')&&row.querySelector('.log-op'))return;
+      var referenceRow=cells.length>=10;
+      var rawSn=(referenceRow?cells[6]:cells[2])?.textContent.trim()||'';
+      if(!rawSn||rawSn==='设备 SN')return;
+      var sn=rawSn.charAt(0)==='J'?'V4A260831'+rawSn.slice(1):rawSn;
+      var version=window.deviceVersionData?.[sn]||{appVersion:'-',systemVersion:'-'};
+      var ip=(referenceRow?cells[2]:cells[1])?.textContent.trim()||'-',cpuid=referenceRow?('CPUID-'+sn.slice(-4)):(cells[3]?.textContent.trim()||'-'),app=referenceRow?version.appVersion:(cells[4]?.textContent.trim()||'-'),system=referenceRow?version.systemVersion:(cells[5]?.textContent.trim()||'-'),status=(referenceRow?cells[5]:cells[6])?.textContent.trim()||'待授权';
+      row.innerHTML='<td><input class="deviceCheck" data-sn="'+sn+'" type="checkbox"></td><td>'+ip+'</td><td><b>'+sn+'</b></td><td>'+cpuid+'</td><td>'+app+'</td><td>'+system+'</td><td><span class="tag wait">'+status+'</span></td><td><button class="op hardware-op" onclick="downloadDeviceHardware(\''+sn+'\')">下载</button></td><td><button class="op log-op" onclick="downloadDeviceLog(\''+sn+'\')">日志下载</button><button class="op green" onclick="activateDevice(\''+sn+'\',\'online\')">在线激活</button><button class="op orange" onclick="activateDevice(\''+sn+'\',\'offline\')">离线激活</button></td>';
+    });
+  }
+  var originalRender=window.renderDevices;
+  window.renderDevices=function(){if(originalRender)originalRender.apply(this,arguments);renderActionCells()};
+  renderActionCells();
+  var body=document.getElementById('deviceRows');
+  if(body){var observer=new MutationObserver(function(){renderActionCells()});observer.observe(body,{childList:true});}
+})();
+</script>
+<script id="po-network-controller-final">
+(function(){
+  function fixLabels(){
+    var table=document.querySelector('#home table');
+    if(!table)return;
+    var headers=table.querySelectorAll('thead th');
+    /* 「硬件信息/操作」始终是最后两列：按末尾定位，兼容新增业务列后的 13 列表头，避免误改 CPUID/应用版本 */
+    var hn=headers.length;
+    if(headers[hn-2])headers[hn-2].textContent='\u786c\u4ef6\u4fe1\u606f';
+    if(headers[hn-1])headers[hn-1].textContent='\u64cd\u4f5c';
+    table.querySelectorAll('tbody tr').forEach(function(row){
+      var hardware=row.querySelector('.hardware-op'),log=row.querySelector('.log-op'),online=row.querySelector('.op.green'),offline=row.querySelector('.op.orange');
+      if(hardware)hardware.textContent='\u4e0b\u8f7d';
+      if(log)log.textContent='\u65e5\u5fd7\u4e0b\u8f7d';
+      if(online)online.textContent='\u5728\u7ebf\u6fc0\u6d3b';
+      if(offline)offline.textContent='\u79bb\u7ebf\u6fc0\u6d3b';
+    });
+  }
+  fixLabels();
+  setTimeout(fixLabels,150);
+  setTimeout(fixLabels,400);
+})();
+window.initializePoNetworkController=function(){
+    const currentTab=document.getElementById('currentNetworkSearch');
+    const otherTab=document.getElementById('otherNetworkSearch');
+    const currentPanel=document.getElementById('currentNetworkPanel');
+    const otherPanel=document.getElementById('otherNetworkPanel');
+    const currentInput=document.getElementById('singleNetworkInput');
+    const modal=document.getElementById('networkSettingsForm');
+    const rows=document.getElementById('deviceRows');
+    if(!currentTab||!otherTab||!currentInput||!rows)return;
+
+    let mode='current';
+    const ipMap={V4A2608310001:'192.168.10.101',V4A2608310002:'192.168.10.102',V4A2608310003:'192.168.10.103',V4A2608310004:'192.168.10.104',V4A2608310005:'192.168.10.105',V4A2608310006:'192.168.10.106'};
+
+    function ipNumber(ip){
+      return ip.split('.').reduce(function(value,part){return value*256+Number(part)},0)>>>0;
+    }
+    function validIp(ip){
+      return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)&&ip.split('.').every(function(part){return Number(part)<=255});
+    }
+    function inCidr(ip,cidr){
+      const parts=String(cidr||'').trim().split('/'),base=parts[0],bits=Number(parts[1]);
+      if(!validIp(ip)||!validIp(base)||!Number.isInteger(bits)||bits<0||bits>32)return false;
+      const mask=bits===0?0:(0xffffffff<<(32-bits))>>>0;
+      return (ipNumber(ip)&mask)===(ipNumber(base)&mask);
+    }
+    function inOtherRange(ip){
+      return [...document.querySelectorAll('#networkIpList .network-ip-row')].some(function(row){
+        const start=row.querySelector('.networkStartIp')?.value.trim()||'';
+        const end=row.querySelector('.networkEndIp')?.value.trim()||'';
+        return validIp(ip)&&validIp(start)&&validIp(end)&&ipNumber(ip)>=ipNumber(start)&&ipNumber(ip)<=ipNumber(end);
+      });
+    }
+    function fieldValue(id){
+      return (document.getElementById(id)?.value||'').trim().toLowerCase();
+    }
+    function matches(value,query){
+      return !query||String(value||'').toLowerCase().includes(query);
+    }
+    function render(){
+      const snQuery=fieldValue('deviceSnQuery'),ipQuery=fieldValue('deviceIpQuery'),cpuidQuery=fieldValue('deviceCpuidQuery');
+      const appQuery=fieldValue('deviceAppVersionQuery'),systemQuery=fieldValue('deviceSystemVersionQuery'),authQuery=fieldValue('deviceAuthStatusQuery');
+      const filtered=devices.filter(function(device){
+        const sn=device[0],ip=ipMap[sn]||'',version=window.deviceVersionData?.[sn]||{appVersion:'-',systemVersion:'-'};
+        const networkMatch=mode==='current'?inCidr(ip,currentInput.value):inOtherRange(ip);
+        return networkMatch&&matches(sn,snQuery)&&matches(ip,ipQuery)&&matches('CPUID-'+sn.slice(-4),cpuidQuery)&&matches(version.appVersion,appQuery)&&matches(version.systemVersion,systemQuery)&&matches('待授权',authQuery);
+      });
+      rows.innerHTML=filtered.length?filtered.map(function(device){
+        const sn=device[0],version=window.deviceVersionData?.[sn]||{appVersion:'-',systemVersion:'-'};
+        return '<tr><td><input class="deviceCheck" data-sn="'+sn+'" type="checkbox"></td><td>'+ipMap[sn]+'</td><td><b>'+sn+'</b></td><td>CPUID-'+sn.slice(-4)+'</td><td><span class="version-value">'+version.appVersion+'</span></td><td>'+version.systemVersion+'</td><td><span class="tag wait">待授权</span></td><td><button class="op" onclick="openAuth(\''+sn+'\')">生产授权</button></td></tr>';
+      }).join(''):'<tr><td colspan="8" class="empty">暂无匹配设备</td></tr>';
+      if(document.getElementById('pending'))document.getElementById('pending').textContent=devices.length;
+      if(document.getElementById('pendingLabel'))document.getElementById('pendingLabel').textContent=devices.length;
+    }
+    function setMode(next){
+      mode=next;
+      currentTab.classList.toggle('active',mode==='current');
+      otherTab.classList.toggle('active',mode==='other');
+      currentPanel?.classList.toggle('hidden',mode!=='current');
+      otherPanel?.classList.toggle('hidden',mode!=='other');
+      if(mode==='current')modal?.classList.remove('show');
+      window.renderDevices();
+    }
+
+    window.renderDevices=render;
+    currentTab.onclick=function(){setMode('current')};
+    otherTab.onclick=function(){setMode('other');modal?.classList.add('show')};
+    const currentButton=document.getElementById('currentNetworkButton');
+    if(currentButton)currentButton.onclick=function(){setMode('current');toast('当前网段检索已完成')};
+    const otherButton=document.getElementById('otherNetworkButton');
+    if(otherButton)otherButton.onclick=function(){modal?.classList.add('show')};
+    const otherSearch=document.getElementById('networkSearchButton');
+    if(otherSearch)otherSearch.onclick=function(){mode='other';modal?.classList.remove('show');window.renderDevices();toast('其他网段检索已完成')};
+    window.renderDevices();
+};
+</script>
+<style id="po-device-search-filter-style">
+#home .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;margin-bottom:0}
+#home .toolbar .search-field{display:none}
+#home .toolbar .device-search-field{display:flex;align-items:center;gap:6px;color:#64748b;font-size:12px}
+#home .toolbar .device-search-field input{height:34px;min-width:150px;border:1px solid var(--line);border-radius:7px;padding:0 10px;outline:0;color:#172033;background:#fff}
+#home .toolbar .device-search-field input:focus{border-color:#7aa7f8}
+#home .toolbar .device-search-more{height:34px}
+#home .toolbar .device-search-more-panel{display:none;flex-basis:100%;align-items:center;flex-wrap:wrap;gap:8px;padding-top:4px}
+#home .toolbar .device-search-more-panel.show{display:flex}
+#home .toolbar .device-search-more-panel .device-search-field input{min-width:132px}
+@media(max-width:900px){#home .toolbar .device-search-field{flex:1 1 180px}#home .toolbar .device-search-field input{min-width:0;width:100%}}
+</style>
+<style id="po-network-settings-style">
+  .network-scope{display:flex;align-items:center;gap:12px;margin-left:28px;min-width:0}.network-scope-label{color:#64748b;font-size:12px;white-space:nowrap}.network-scope-toggle{display:flex;border:1px solid #d7deea;border-radius:7px;overflow:hidden}.network-scope-toggle button{height:30px;padding:0 13px;border:0;border-right:1px solid #d7deea;background:#fff;color:#64748b;cursor:pointer;font-size:12px;white-space:nowrap}.network-scope-toggle button:last-child{border-right:0}.network-scope-toggle button.active{background:var(--blue2);color:var(--blue);font-weight:700}.network-settings-panel{display:flex;align-items:center;gap:8px}.network-settings-panel.hidden{display:none}.network-settings-panel>input{height:30px;width:220px;border:1px solid var(--line);border-radius:7px;padding:0 10px;outline:0}.network-settings-panel .btn{white-space:nowrap}.network-settings-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.12);z-index:9}.network-settings-modal.show{display:block}.network-settings-card{position:absolute;top:96px;right:28px;width:368px;background:#fff;border:1px solid #d9e1ec;border-radius:8px;box-shadow:0 12px 32px #1e293b22;overflow:hidden}.network-settings-title{padding:14px 16px;background:#f8fafc;border-bottom:1px solid #eef1f5;color:#17364a;font-size:15px}.network-settings-body{padding:16px}.network-form-label{display:block;margin-bottom:7px;color:#718096;font-size:12px}.network-form-label em{font-style:normal;color:#ef4444}.network-ip-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}.network-ip-row input{width:0;flex:1;height:32px;border:1px solid #b9c3d0;border-radius:3px;padding:0 8px;outline:0;text-align:center}.network-ip-row span{color:#94a3b8}.network-ip-list{max-height:132px;overflow:auto}.network-ip-list .network-ip-row{margin-bottom:8px}.network-ip-remove{width:22px;height:22px;border:0;background:none;color:#94a3b8;cursor:pointer;font-size:17px}.network-add-range{width:100%;height:32px;border:1px solid #cbd5e1;background:#fff;color:#5865a8;cursor:pointer;border-radius:3px;font-size:12px}.network-add-range:hover{border-color:#7aa7f8;color:var(--blue)}.network-divider{border:0;border-top:2px dotted #cbd5e1;margin:24px 0}.network-info{padding:9px;background:#eff8ff;border:1px solid #b9e0ff;color:#3b6b91;font-size:12px;margin-bottom:16px}.network-info:before{content:'i';display:inline-grid;place-items:center;width:16px;height:16px;margin-right:7px;border-radius:50%;background:#2196e8;color:#fff;font-weight:700}.network-credential{margin-bottom:13px}.network-credential label{display:block;margin-bottom:7px;color:#718096;font-size:12px}.network-credential input{width:100%;height:34px;border:1px solid #b9c3d0;border-radius:3px;padding:0 9px;outline:0}.network-form-actions{display:flex;gap:8px;margin-top:22px}.network-form-actions button{flex:1}@media(max-width:700px){.network-scope{margin:10px 0 0;width:100%;flex-wrap:wrap}.network-settings-panel{width:100%}.network-settings-card{top:80px;right:14px;width:calc(100% - 28px)}}
+</style>
+<script id="po-network-settings-script">
+(function(){setTimeout(function(){const panelHead=document.querySelector('#home .panelhead');if(!panelHead||document.getElementById('networkScopeToggle'))return;const scope=document.createElement('div');scope.className='network-scope';scope.innerHTML='<span class="network-scope-label">&#32593;&#27573;&#33539;&#22260;</span><div id="networkScopeToggle" class="network-scope-toggle"><button type="button" id="currentNetworkSearch" data-mode="current" class="active">&#24403;&#21069;&#32593;&#27573;&#25628;&#32034;</button><button type="button" id="otherNetworkSearch" data-mode="other">&#20854;&#20182;&#32593;&#27573;&#25628;&#32034;</button></div><div id="currentNetworkPanel" class="network-settings-panel"><input id="singleNetworkInput" value="192.168.10.0/24" aria-label="&#24403;&#21069;&#32593;&#27573;"><button type="button" class="btn sm" id="currentNetworkButton">&#25628;&#32034;</button></div><div id="otherNetworkPanel" class="network-settings-panel hidden"><button type="button" class="btn sm" id="otherNetworkButton">&#35774;&#32622;&#32593;&#27573;</button></div>';panelHead.appendChild(scope);const modal=document.createElement('div');modal.id='networkSettingsForm';modal.className='network-settings-modal';modal.innerHTML='<div class="network-settings-card"><div class="network-settings-title">&#32593;&#27573;&#35774;&#32622;</div><div class="network-settings-body"><label class="network-form-label">&#32593;&#27573;1 &#36215;&#22987;IP <em>*</em></label><div id="networkIpList" class="network-ip-list"></div><button type="button" id="addIpRange" class="network-add-range">＋ &#28155;&#21152;IP&#27573;</button><hr class="network-divider"><div class="network-info">&#36755;&#20837;&#29992;&#25143;&#23494;&#30721;&#21487;&#33719;&#21462;&#26356;&#22810;&#35774;&#22791;&#20449;&#24687;&#65292;&#24314;&#35758;&#36755;&#20837;&#21704;&#12290;</div><div class="network-credential"><label>&#29992;&#25143;&#21517;</label><input id="networkUsername" value="admin"></div><div class="network-credential"><label>&#23494;&#30721;</label><input id="networkPassword" type="password" placeholder="&#35831;&#36755;&#20837;&#23494;&#30721;"></div><div class="network-form-actions"><button type="button" class="btn primary" id="networkSearchButton">&#26816;&#32034;</button><button type="button" class="btn" id="networkResetButton">&#37325;&#32622;</button></div></div></div>';document.body.appendChild(modal);const ipList=document.getElementById('networkIpList');const currentInput=document.getElementById('singleNetworkInput');let mode='current';function addIpRange(start,end){const row=document.createElement('div');row.className='network-ip-row';row.innerHTML='<input class="networkStartIp" placeholder="&#20363;&#22914; 192.168.20.1"><span>-</span><input class="networkEndIp" placeholder="&#20363;&#22914; 192.168.20.254"><button type="button" class="network-ip-remove" aria-label="&#21024;&#38500;IP&#27573;">×</button>';row.querySelector('.networkStartIp').value=start||'';row.querySelector('.networkEndIp').value=end||'';row.querySelector('.network-ip-remove').onclick=function(){if(ipList.children.length>1)row.remove()};ipList.appendChild(row)}addIpRange('192.168.20.1','192.168.20.254');function showMode(next){mode=next;document.querySelectorAll('#networkScopeToggle button').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));document.getElementById('currentNetworkPanel').classList.toggle('hidden',mode!=='current');document.getElementById('otherNetworkPanel').classList.toggle('hidden',mode!=='other');if(mode==='current')modal.classList.remove('show');window.renderDevices()}document.querySelectorAll('#networkScopeToggle button').forEach(x=>x.onclick=function(){showMode(x.dataset.mode)});document.getElementById('otherNetworkButton').onclick=function(){modal.classList.add('show')};modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('show')});document.getElementById('addIpRange').onclick=function(){addIpRange('','')};document.getElementById('networkResetButton').onclick=function(){ipList.innerHTML='';addIpRange('192.168.20.1','192.168.20.254');document.getElementById('networkUsername').value='admin';document.getElementById('networkPassword').value=''};document.getElementById('currentNetworkButton').onclick=function(){window.renderDevices();toast('&#24403;&#21069;&#32593;&#27573;&#26816;&#32034;&#24050;&#23436;&#25104;')};document.getElementById('networkSearchButton').onclick=function(){modal.classList.remove('show');window.renderDevices();toast('&#20854;&#20182;&#32593;&#27573;&#26816;&#32034;&#24050;&#23436;&#25104;')};function ipNumber(ip){return ip.split('.').reduce((n,x)=>n*256+Number(x),0)>>>0}function validIp(ip){return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)&&ip.split('.').every(x=>Number(x)<=255)}function inRange(ip,start,end){return validIp(ip)&&validIp(start)&&validIp(end)&&ipNumber(ip)>=ipNumber(start)&&ipNumber(ip)<=ipNumber(end)}const details={V4A2608310001:'192.168.10.101',V4A2608310002:'192.168.10.102',V4A2608310003:'192.168.10.103',V4A2608310004:'192.168.10.104',V4A2608310005:'192.168.10.105',V4A2608310006:'192.168.10.106'};const baseRender=window.renderDevices;window.renderDevices=function(){const source=devices;let filtered=source;if(mode==='current'){const cidr=currentInput.value.trim().split('/'),base=cidr[0],bits=Number(cidr[1]);if(validIp(base)&&Number.isInteger(bits)&&bits>=0&&bits<=32){const mask=bits===0?0:(0xffffffff<<(32-bits))>>>0;filtered=source.filter(x=>(ipNumber(details[x[0]]||'')&mask)===(ipNumber(base)&mask))}}else{const rows=[...ipList.querySelectorAll('.network-ip-row')];filtered=source.filter(x=>rows.some(row=>inRange(details[x[0]]||'',row.querySelector('.networkStartIp').value.trim(),row.querySelector('.networkEndIp').value.trim())))}devices=filtered;try{baseRender()}finally{devices=source}};window.renderDevices()},0)})();
+</script>
+<script id="po-other-network-modal-direct-script">
+(function(){setTimeout(function(){
+  const trigger=document.getElementById('otherNetworkSearch'),modal=document.getElementById('networkSettingsForm');
+  if(!trigger||!modal)return;
+  const originalOtherSearch=trigger.onclick;
+  trigger.onclick=function(){if(originalOtherSearch)originalOtherSearch();modal.classList.add('show')};
+},0)})();
+</script>
+<style id="po-network-settings-button-style">
+  .network-form-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .network-form-actions #networkSearchButton{background:linear-gradient(135deg,#a5b4fc,#c4b5fd);border-color:#a5b4fc;color:#312e81}
+  .network-form-actions #networkSearchButton:hover{background:linear-gradient(135deg,#94a3f5,#b9a7f5);color:#2e2a78}
+  .network-form-actions #networkResetButton{background:#f8fafc;border-color:#cbd5e1;color:#64748b}
+  .network-form-actions #networkResetButton:hover{background:#eef2f7;border-color:#94a3b8;color:#475569}
+  .network-form-actions .button-icon{font-size:21px;line-height:1;font-weight:400}
+</style>
+<style id="po-network-settings-modal-reference-style">
+  .network-settings-card{top:50%;right:auto;left:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 28px));max-height:calc(100vh - 28px)}
+  .network-settings-title{position:relative;font-size:22px;font-weight:700;padding:18px 24px}
+  .network-settings-close{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#64748b;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s ease,color .15s ease}
+  .network-settings-close:hover{background:#eef1f5;color:#17364a}
+  .network-settings-body{padding:24px}
+  .network-form-label,.network-credential label{font-size:18px}
+  .network-ip-row input,.network-credential input{height:48px;font-size:16px}
+  .network-add-range{height:48px;font-size:18px}
+  .network-info{font-size:18px;padding:12px}
+  .network-form-actions button{height:48px;font-size:18px}
+</style>
+<script id="po-device-search-filter-script">
+window.addEventListener('DOMContentLoaded',function(){
+  const toolbar=document.querySelector('#home .toolbar');
+  if(!toolbar||document.getElementById('deviceIpQuery'))return;
+  const oldQuery=document.getElementById('query');
+   const oldReset=toolbar.querySelector('button');
+   if(oldReset)oldReset.id='deviceResetButton';
+  const makeField=function(id,label,placeholder){
+    const existing=document.getElementById(id);
+    if(existing){
+      const existingWrap=existing.closest('.search-field');
+      if(existingWrap){
+        existingWrap.className='device-search-field';existingWrap.textContent='';
+        const existingText=document.createElement('span');existingText.textContent=label+'：';
+        existing.placeholder=placeholder;existing.setAttribute('aria-label',label);existingWrap.append(existingText,existing);
+        return existingWrap;
+      }
+    }
+    const wrap=document.createElement('label');wrap.className='device-search-field';wrap.setAttribute('for',id);
+    const text=document.createElement('span');text.textContent=label+'：';
+    const input=document.createElement('input');input.id=id;input.placeholder=placeholder;input.setAttribute('aria-label',label);
+    wrap.append(text,input);return wrap;
+  };
+  const sn=makeField('deviceSnQuery','设备 SN','请输入设备 SN');
+  const ip=makeField('deviceIpQuery','IP 地址','请输入 IP 地址');
+  const cpuid=makeField('deviceCpuidQuery','CPUID','请输入 CPUID');
+  const more=document.createElement('button');more.id='deviceMoreFilters';more.type='button';more.className='btn sm device-search-more';more.textContent='更多';
+  const morePanel=document.createElement('div');morePanel.id='deviceMoreFiltersPanel';morePanel.className='device-search-more-panel';
+  const app=makeField('deviceAppVersionQuery','应用版本','请输入应用版本');
+  const system=makeField('deviceSystemVersionQuery','系统版本','请输入系统版本');
+  const auth=makeField('deviceAuthStatusQuery','授权状态','请选择授权状态');
+  const authInput=auth.querySelector('input');authInput.placeholder='请输入授权状态';
+  morePanel.append(app,system,auth);
+  const search=document.createElement('button');search.id='deviceSearchButton';search.type='button';search.className='btn sm primary';search.textContent='搜索';
+  toolbar.insertBefore(sn,oldQuery);toolbar.insertBefore(ip,oldQuery);toolbar.insertBefore(cpuid,oldQuery);toolbar.insertBefore(search,oldQuery);toolbar.insertBefore(more,search);toolbar.insertBefore(morePanel,more.nextSibling);
+  oldQuery.style.display='none';
+  document.querySelectorAll('#deviceCompanyQuery,#devicePoQuery').forEach(function(el){el.closest('.search-field')?.classList.add('hidden')});
+  more.onclick=function(){morePanel.classList.toggle('show');more.setAttribute('aria-expanded',morePanel.classList.contains('show')?'true':'false')};more.setAttribute('aria-expanded','false');
+  const ipMap={V4A2608310001:'192.168.10.101',V4A2608310002:'192.168.10.102',V4A2608310003:'192.168.10.103',V4A2608310004:'192.168.10.104',V4A2608310005:'192.168.10.105',V4A2608310006:'192.168.10.106'};
+  const value=function(id){return (document.getElementById(id)?.value||'').trim().toLowerCase()};
+  const match=function(value,query){return !query||String(value||'').toLowerCase().includes(query)};
+  const originalRender=window.renderDevices;
+  window.renderDevices=function(){
+    const source=devices.slice(),snQuery=value('deviceSnQuery'),ipQuery=value('deviceIpQuery'),cpuidQuery=value('deviceCpuidQuery'),appQuery=value('deviceAppVersionQuery'),systemQuery=value('deviceSystemVersionQuery'),authQuery=value('deviceAuthStatusQuery');
+    const filtered=source.filter(function(row){
+      const id=row[0],versions=window.deviceVersionData?.[id]||{},ipValue=ipMap[id]||'',cpuidValue='CPUID-'+id.slice(-4),status='待授权';
+      return match(id,snQuery)&&match(ipValue,ipQuery)&&match(cpuidValue,cpuidQuery)&&match(versions.appVersion,appQuery)&&match(versions.systemVersion,systemQuery)&&match(status,authQuery);
+    });
+    devices=filtered;try{originalRender.apply(this,arguments)}finally{devices=source;}
+  };
+  const reset=function(){[sn,ip,cpuid,app,system,auth].forEach(function(field){field.querySelector('input').value=''});morePanel.classList.remove('show');more.setAttribute('aria-expanded','false');window.renderDevices()};
+  search.onclick=function(){window.renderDevices()};
+  if(oldReset)oldReset.onclick=reset;
+  window.resetDeviceSearch=reset;
+  window.renderDevices();
+});
+</script>
+<style id="po-final-pending-layout-style">
+#home .split{display:block!important;width:100%!important}
+#home .split>.panel,#home .panel{display:block!important;width:100%!important}
+#home .pending-footer{display:flex!important;width:100%!important}
+</style>
+<script id="po-final-pending-layout-script-3">
+(function(){
+  function ensurePendingFooter(){
+    const panel=document.querySelector('#home .panel');
+    if(!panel)return;
+    let footer=document.getElementById('pendingFooter');
+    if(!footer){
+      footer=document.createElement('div');
+      footer.id='pendingFooter';
+      footer.className='pending-footer';
+      panel.appendChild(footer);
+    }
+    footer.innerHTML='待授权设备共 <b id="pendingLabel">'+(document.getElementById('pending')?.textContent||'0')+'</b> 台';
+  }
+  window.addEventListener('load',ensurePendingFooter);
+  setTimeout(ensurePendingFooter,100);
+})();
+</script>
+<style id="po-search-toolbar-style">
+#home .toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:12px 0;margin-bottom:0}
+#home .toolbar .search-field{display:flex;align-items:center;gap:8px;color:#26364a;font-size:13px;white-space:nowrap}
+#home .toolbar .search-field input{height:34px;width:180px;min-width:0;border:1px solid #cfd6e1;border-radius:0;padding:0 10px;outline:0;background:#fff;color:#172033}
+#home .toolbar .search-field input:focus{border-color:#7aa7f8;box-shadow:0 0 0 2px rgba(122,167,248,.18)}
+#home .toolbar #deviceSearchButton,
+#home .toolbar>button:not(#deviceSearchButton),
+#home .toolbar-actions .btn,
+#home .toolbar-actions .btn.primary,
+#home .toolbar-actions .btn.secondary,
+#home .toolbar .device-search-more,
+#home .toolbar #deviceMoreFilters,
+#deviceActionBar .btn,
+#deviceActionBar .btn.primary,
+#deviceActionBar .btn.secondary{height:34px;padding:0 14px;border:0;border-radius:6px;background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;font-size:13px;font-weight:600;box-shadow:0 6px 14px rgba(88,101,242,.22);transition:filter .18s ease,transform .18s ease}
+#home .toolbar #deviceSearchButton:hover,
+#home .toolbar>button:not(#deviceSearchButton):hover,
+#home .toolbar-actions .btn:hover,
+#home .toolbar-actions .btn.primary:hover,
+#home .toolbar-actions .btn.secondary:hover,
+#home .toolbar .device-search-more:hover,
+#home .toolbar #deviceMoreFilters:hover,
+#deviceActionBar .btn:hover,
+#deviceActionBar .btn.primary:hover,
+#deviceActionBar .btn.secondary:hover{filter:brightness(1.04);transform:translateY(-1px)}
+#home .toolbar-actions .btn.secondary,
+#deviceActionBar .btn.secondary{background:linear-gradient(135deg,#5865f2,#7c3aed);border:0;color:#fff}
+#home .head > .actions{display:none!important}
+@media(max-width:900px){#home .toolbar .search-field input{width:160px}}
+@media(max-width:700px){#home .toolbar{align-items:stretch;gap:10px}#home .toolbar .search-field{width:100%;justify-content:space-between}#home .toolbar .search-field input{flex:1;width:auto}#home .toolbar>button{flex:1}#home .toolbar-actions{width:100%}#home .toolbar-actions .btn{flex:1 1 180px}}
+</style>
+<script id="po-final-pending-layout-script">
+(function(){
+  setTimeout(function(){
+    const panel=document.querySelector('#home .panel');
+    if(panel&&!document.getElementById('pendingFooter')){
+      const footer=document.createElement('div');
+      footer.id='pendingFooter';
+      footer.className='pending-footer';
+      footer.innerHTML='待授权设备共 <b id="pendingLabel">'+(document.getElementById('pending')?.textContent||'0')+'</b> 台';
+      panel.appendChild(footer);
+    }
+  },0);
+})();
+</script>
+
+<script id="po-pending-layout-script">
+(function(){
+  const home=document.getElementById('home');
+  const split=home?.querySelector('.split');
+  if(split){
+    split.classList.add('pending-full-width');
+    const panel=split.querySelector('.panel');
+    if(panel){
+      const head=panel.querySelector('.panelhead');
+      const count=head?.querySelector('small');
+      if(count) count.remove();
+      if(!panel.querySelector('#pendingFooter')){
+        const footer=document.createElement('div');
+        footer.id='pendingFooter';
+        footer.className='pending-footer';
+        footer.innerHTML='待授权设备共 <b id="pendingLabel">'+(document.getElementById('pendingLabel')?.textContent||'0')+'</b> 台';
+        panel.appendChild(footer);
+      }
+      split.replaceWith(panel);
+    }
+  }
+  const style=document.createElement('style');
+  style.textContent='.pending-full-width{display:block}.pending-footer{display:flex;justify-content:flex-end;align-items:center;min-height:42px;padding:0 16px;border-top:1px solid var(--line);color:#64748b;font-size:12px}.pending-footer b{color:#172033;margin:0 3px}';
+  document.head.appendChild(style);
+  const originalRender=window.renderDevices;
+  window.renderDevices=function(){
+    originalRender();
+    const pending=document.getElementById('pending');
+    const footer=document.getElementById('pendingFooter');
+    if(footer) footer.innerHTML='待授权设备共 <b id="pendingLabel">'+(pending?.textContent||'0')+'</b> 台';
+  };
+  window.renderDevices();
+})();
+</script>
+<style id="shared-window-chrome-style">.nav button span{display:none!important}.side.collapsed .nav button span{display:none!important}.appbar .window-controls,.login-statusbar .window-controls{margin-left:auto}.appbar .window-control,.login-statusbar .window-control{flex:0 0 42px}.appbar .window-controls~.window-controls,.login-statusbar .window-controls~.window-controls{display:none!important}.app-footer,.login-footer{font-variant-numeric:tabular-nums}</style>
+<script id="shared-window-chrome-script">function toggleWindow(target,action,button){const root=target==='login'?document.body:document.getElementById('app');if(action==='minimize')root.classList.toggle(target==='login'?'login-window-minimized':'window-minimized');if(action==='maximize'){const maximized=root.classList.toggle(target==='login'?'login-window-maximized':'window-maximized');button.textContent=maximized?'❐':'□';button.setAttribute('aria-label',maximized?'还原':'扩大');button.title=maximized?'还原':'扩大'}if(action==='close'){if(target==='app')window.logout();else root.classList.remove('login-window-minimized','login-window-maximized')}}(function(){const bars=[document.getElementById('loginStatusbar'),document.querySelector('#app .appbar')];bars.forEach(bar=>{if(!bar)return;bar.querySelectorAll('.window-controls').forEach((controls,index)=>{if(index>0)controls.remove()});const controls=bar.querySelector('.window-controls');if(!controls)return;controls.querySelectorAll('[data-window-action]').forEach(button=>button.onclick=()=>toggleWindow(bar.id==='loginStatusbar'?'login':'app',button.dataset.windowAction,button))})})();</script>
+<script id="network-segment-add-visibility-script">
+(function(){
+  setTimeout(function(){setTimeout(function(){
+    const ranges=document.getElementById('networkRanges');
+    const addButton=document.getElementById('addNetworkRange');
+    if(!ranges||!addButton)return;
+    ranges.innerHTML='';ranges.classList.add('hidden');
+    const addRange=window.addNetworkRange;
+    window.addNetworkRange=function(value){
+      addRange(value);
+      ranges.classList.remove('hidden');
+    };
+    addButton.onclick=function(){
+      window.addNetworkRange('');
+      ranges.lastElementChild.querySelector('input').focus();
+    };
+    const resetButton=document.querySelector('#home .toolbar button');
+    if(resetButton)resetButton.onclick=function(){
+      window.resetDeviceSearch();
+      document.getElementById('singleNetworkInput').value='192.168.10.0/24';
+      ranges.innerHTML='';ranges.classList.add('hidden');
+      document.querySelector('#networkScopeToggle button[data-mode="single"]').click();
+    };
+  },0)},0);
+})();
+</script>
+<script>(function(){const deviceDetails={V4A2608310001:{cpuid:'CPUID-7A31F001',version:'v4.2.1',systemVersion:'V4OS 3.8.0',ip:'192.168.10.101',status:'待授权'},V4A2608310002:{cpuid:'CPUID-7A31F002',version:'v4.2.1',systemVersion:'V4OS 3.8.0',ip:'192.168.10.102',status:'待授权'},V4A2608310003:{cpuid:'CPUID-7A31F003',version:'v4.2.0',systemVersion:'V4OS 3.7.2',ip:'192.168.10.103',status:'待授权'},V4A2608310004:{cpuid:'CPUID-7A31F004',version:'v4.2.0',systemVersion:'V4OS 3.7.2',ip:'192.168.10.104',status:'待授权'},V4A2608310005:{cpuid:'CPUID-7A31F005',version:'v4.1.9',systemVersion:'V4OS 3.6.5',ip:'192.168.10.105',status:'待授权'},V4A2608310006:{cpuid:'CPUID-7A31F006',version:'v4.1.9',systemVersion:'V4OS 3.6.5',ip:'192.168.10.106',status:'待授权'}};window.renderDevices=function(){const q=($('query').value||'').toLowerCase(),list=devices.filter(x=>x.join('').toLowerCase().includes(q));$('deviceRows').innerHTML=list.length?list.map(x=>{const d=deviceDetails[x[0]]||{};return `<tr><td><input class="deviceCheck" data-sn="${x[0]}" type="checkbox"></td><td>${d.ip||'-'}</td><td><b>${x[0]}</b></td><td>${d.cpuid||'-'}</td><td>${d.version||'-'}</td><td>${d.systemVersion||'-'}</td><td><span class="tag wait">${d.status||'待授权'}</span></td><td><button class="op" onclick="openAuth('${x[0]}')">生产授权</button></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">暂无匹配设备</td></tr>`;if($('pending'))$('pending').textContent=devices.length;if($('pendingLabel'))$('pendingLabel').textContent=devices.length};window.startBatch=function(){const selected=[...document.querySelectorAll('.deviceCheck:checked')].map(x=>x.dataset.sn);if(!selected.length)return toast('请先选择待授权设备');const selectedCount=selected.length;const ipMap={V4A2608310001:'192.168.1.89',V4A2608310002:'192.168.1.8',V4A2608310003:'192.168.1.52',V4A2608310004:'192.168.1.87',V4A2608310005:'192.168.1.67',V4A2608310006:'192.168.1.48'};$('batchRows').innerHTML=selected.map((sn,i)=>{let ip=ipMap[sn]||'192.168.1.'+(80+i);return`<tr data-batch-sn="${sn}"><td>${i+1}</td><td>${sn}</td><td>${ip}</td><td>-</td><td>-</td><td><button class="op-delete" onclick="deleteBatchRow('${sn}')">删除</button></td></tr>`}).join('');$('batchPoTotal').textContent=selectedCount;const sel=$('batchPoSelect');sel.innerHTML='';poolData.forEach((p,i)=>{const remain=p[3]-p[4];const opt=document.createElement('option');opt.value=i;opt.textContent=`${p[1]} (剩余:${remain})`;opt.dataset.remain=remain;sel.appendChild(opt)});if(sel.options.length)sel.value=0;onBatchPoChange();openModal('batchModal')};window.renderDevices()})();</script>
+<script>(function(){const originalLogin=window.login,originalLogout=window.logout;window.login=function(){originalLogin();const loggedIn=document.getElementById('login').classList.contains('hidden');document.getElementById('loginStatusbar').style.display=loggedIn?'none':'flex';document.getElementById('loginFooter').style.display=loggedIn?'none':'flex'};window.logout=function(){originalLogout();document.getElementById('loginStatusbar').style.display='flex';document.getElementById('loginFooter').style.display='flex'}})();</script></body></html>
+<script>(function(){const app=document.getElementById('app'),bar=app.querySelector('.appbar'),controls=document.createElement('div');controls.className='window-controls';controls.setAttribute('aria-label','窗口控制');controls.innerHTML='<button class="window-control" type="button" aria-label="缩小" title="缩小">−</button><button class="window-control" type="button" aria-label="扩大" title="扩大">□</button><button class="window-control close" type="button" aria-label="关闭" title="关闭">×</button>';bar.appendChild(controls);const buttons=controls.querySelectorAll('button');buttons[0].onclick=()=>app.classList.toggle('window-minimized');buttons[1].onclick=()=>{const maximized=app.classList.toggle('window-maximized');buttons[1].textContent=maximized?'❐':'□';buttons[1].setAttribute('aria-label',maximized?'还原':'扩大');buttons[1].title=maximized?'还原':'扩大'};buttons[2].onclick=()=>window.logout()})();</script>
+<script>(function(){const bar=document.getElementById('loginStatusbar'),controls=document.createElement('div');controls.className='window-controls';controls.setAttribute('aria-label','窗口控制');controls.innerHTML='<button class="window-control" type="button" aria-label="缩小" title="缩小">−</button><button class="window-control" type="button" aria-label="扩大" title="扩大">□</button><button class="window-control close" type="button" aria-label="关闭" title="关闭">×</button>';bar.appendChild(controls);const buttons=controls.querySelectorAll('button');buttons[0].onclick=()=>document.body.classList.toggle('login-window-minimized');buttons[1].onclick=()=>{const maximized=document.body.classList.toggle('login-window-maximized');buttons[1].textContent=maximized?'❐':'□';buttons[1].setAttribute('aria-label',maximized?'还原':'扩大');buttons[1].title=maximized?'还原':'扩大'};buttons[2].onclick=()=>window.closeApp?window.closeApp():window.logout()})();</script>
+<style>.nav-title{font-size:14px}.nav button{font-size:16px}@media(max-width:1050px){.nav button{font-size:0}.nav button span{font-size:16px}}.login-mode-radios{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:2px 0 18px}.login-mode-label{display:block;flex-basis:100%;color:#64748b;font-size:12px;white-space:nowrap;margin-bottom:-8px}.login-radio{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#334155;white-space:nowrap}.login-radio input{margin:0;width:15px;height:15px;accent-color:#1697c9;cursor:pointer}.login-panel{display:flex;flex-direction:column;justify-content:flex-start}.login-panel.hidden{display:none}.login-panel .field{margin-bottom:14px}.login-panel .field:last-of-type{margin-bottom:18px}.login-hint{margin:0 0 18px;color:#94a3b8;font-size:11px;line-height:1.7}</style><div style="display:none"><input id="account"><input id="password"></div>
+<script>(function(){window.currentLoginMode='online';window.switchLoginMode=function(mode){window.currentLoginMode=mode;document.querySelectorAll('input[name="loginMode"]').forEach(x=>x.checked=(x.value===mode));document.querySelector('.loginbox .btn.primary').textContent=mode==='online'?'登录':'离线登录'};const originalLogin=window.login;window.login=function(){if(window.currentLoginMode==='offline'){document.getElementById('account').value='offline'}return originalLogin.call(this)};})();</script>
+<script>(function(){const compatAccount=document.createElement('input'),compatPassword=document.createElement('input');compatAccount.id='account';compatPassword.id='password';compatAccount.type='hidden';compatPassword.type='hidden';document.body.appendChild(compatAccount);document.body.appendChild(compatPassword);const currentLogin=window.login;window.login=function(){if(window.currentLoginMode==='offline')compatAccount.value='offline';return currentLogin.call(this)}})();document.title='po生产';</script>
+<script>(function(){document.querySelector('.summary')?.remove();document.querySelector('.nav button[onclick*="records"]')?.remove();document.getElementById('records')?.remove();document.querySelector('.checklist li:nth-child(4)')?.remove();document.querySelector('#authStep3 .checkcard:nth-child(4)')?.remove()})();</script>
+<script>(function(){function field(id,placeholder,onInput){const wrap=document.createElement('label');wrap.className='search-field';wrap.textContent=placeholder+'：';const el=document.createElement('input');el.id=id;el.className='search';el.placeholder=placeholder;el.setAttribute('aria-label',placeholder);el.addEventListener('input',onInput);wrap.appendChild(el);return wrap}function splitSearch(){const deviceQuery=document.getElementById('query');if(deviceQuery){const parent=deviceQuery.parentElement;['deviceSnQuery','deviceCompanyQuery','devicePoQuery'].map((id,i)=>field(id,['设备 SN','生产企业','生产单'][i],()=>window.renderDevices())).forEach(el=>parent.insertBefore(el,deviceQuery));deviceQuery.style.display='none';const reset=parent.querySelector('button');if(reset)reset.onclick=resetDeviceSearch}const recordQuery=document.getElementById('recordQuery');if(recordQuery){const parent=recordQuery.parentElement;['recordSnQuery','recordCompanyQuery','recordPoQuery'].map((id,i)=>field(id,['设备 SN','生产企业','生产单'][i],()=>window.renderRecords())).forEach(el=>parent.insertBefore(el,recordQuery));recordQuery.style.display='none';}}const originalDevicesRender=window.renderDevices;window.resetDeviceSearch=function(){['deviceSnQuery','deviceCompanyQuery','devicePoQuery'].forEach(id=>$(id).value='');originalDevicesRender()};window.renderDevices=function(){const source=devices,sn=($('deviceSnQuery').value||'').trim().toLowerCase(),company=($('deviceCompanyQuery').value||'').trim().toLowerCase(),po=($('devicePoQuery').value||'').trim().toLowerCase();try{devices=source.filter(x=>(!sn||x[0].toLowerCase().includes(sn))&&(!company||x[1].toLowerCase().includes(company))&&(!po||x[2].toLowerCase().includes(po)));originalDevicesRender()}finally{devices=source}};const originalRecordsRender=window.renderRecords;window.renderRecords=function(){const source=records,sn=($('recordSnQuery').value||'').trim().toLowerCase(),company=($('recordCompanyQuery').value||'').trim().toLowerCase(),po=($('recordPoQuery').value||'').trim().toLowerCase();records=source.filter(x=>(!sn||x[1].toLowerCase().includes(sn))&&(!company||x[2].toLowerCase().includes(company))&&(!po||x[3].toLowerCase().includes(po)));originalRecordsRender();records=source};splitSearch()})();</script>
+<script>window.removeRecordsPage=function(){document.querySelector('.nav button[onclick*="records"]')?.remove();document.getElementById('records')?.remove()};window.removeRecordsPage();</script>
+<style id="sidebar-account-style">.sidehead{display:flex;align-items:center;gap:10px;margin:0 4px 22px;padding:0 4px}.sidehead .side-title{font-size:15px;font-weight:700;white-space:nowrap}.sidehead .sidebar-toggle{margin-left:auto;flex:0 0 28px}.sidebar-account{position:relative;margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--line)}.sidebar-account-main{display:flex;align-items:center;gap:9px;min-width:0}.sidebar-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(135deg,#5865f2,#7c3aed);color:#fff;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 3px 8px #6366f133;transition:transform .18s ease,box-shadow .18s ease}.sidebar-avatar:hover,.sidebar-avatar[aria-expanded="true"]{transform:translateY(-1px);box-shadow:0 5px 12px #6366f155}.sidebar-account-text{min-width:0}.sidebar-account-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155;font-weight:700;font-size:12px}.sidebar-account-status{display:block;margin-top:4px;color:#16a34a;font-size:11px}.sidebar-account-status.offline{color:#d97706}.sidebar-account-menu{position:absolute;left:8px;bottom:58px;width:150px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 12px 28px #1e293b24;z-index:20}.sidebar-account-menu[hidden]{display:none}.sidebar-account-menu button{display:block;width:100%;height:34px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#334155;text-align:left;cursor:pointer;font-size:12px}.sidebar-account-menu button:hover{background:var(--blue2);color:var(--blue)}.sidebar-account-menu button:last-child:hover{background:#fef2f2;color:var(--red)}.about-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.25);z-index:40;place-items:center}.about-modal.show{display:grid}.about-card{width:320px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px #10234a33}.about-card h2{margin:0 0 12px;font-size:16px;color:#172033}.about-card p{margin:7px 0;color:#64748b;font-size:12px;line-height:1.6}.about-card button{display:block;margin:18px 0 0 auto;height:32px;padding:0 14px;border:1px solid #a5b4fc;border-radius:7px;background:#eef2ff;color:#4c51bf;cursor:pointer;font-size:12px}.side.collapsed .sidehead{justify-content:center;margin-left:0;margin-right:0}.side.collapsed .sidehead .side-title,.side.collapsed .sidebar-account{display:none}.side.collapsed .sidehead .sidebar-toggle{margin-left:0}.appbar{display:none}.main>.top{display:none}.workspace{height:100%}</style>
+<script>(function(){
+  window.currentLoginMode='online';
+  function removeTopNavigation(){document.querySelector('.appbar')?.remove();document.querySelector('.main>.top')?.remove()}
+  window.removeTopNavigation=removeTopNavigation;
+  const side=document.querySelector('.side');
+  if(!side)return;
+  const account=document.createElement('div');account.id='sidebarAccount';account.className='sidebar-account';account.innerHTML='<div class="sidebar-account-main"><button id="sidebarAvatarButton" class="sidebar-avatar" type="button" aria-label="打开账号菜单" aria-expanded="false">PO</button><div class="sidebar-account-text"><span id="sidebarAccountName" class="sidebar-account-name">未登录</span><span id="sidebarLoginStatus" class="sidebar-account-status">在线</span></div></div><div id="sidebarAccountMenu" class="sidebar-account-menu" role="menu" hidden><button id="sidebarAbout" type="button" role="menuitem">关于本机</button><button id="sidebarLogout" type="button" role="menuitem">退出登录</button></div>';
+  side.append(account);
+  const avatarButton=document.getElementById('sidebarAvatarButton');
+  const accountMenu=document.getElementById('sidebarAccountMenu');
+  const aboutModal=document.createElement('div');aboutModal.id='aboutModal';aboutModal.className='about-modal';aboutModal.innerHTML='<div class="about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"><h2 id="aboutTitle">关于本机</h2><p>PO 生产控制台</p><p>版本号：v1.2.0</p><p>用于产线工作站的 V4 终端生产授权。</p><button id="aboutClose" type="button">知道了</button></div>';document.body.appendChild(aboutModal);
+  function closeAccountMenu(){accountMenu.hidden=true;avatarButton.setAttribute('aria-expanded','false')}
+  avatarButton.onclick=function(e){e.stopPropagation();const open=accountMenu.hidden;accountMenu.hidden=!open;avatarButton.setAttribute('aria-expanded',String(open))};
+  document.getElementById('sidebarAbout').onclick=function(){closeAccountMenu();aboutModal.classList.add('show')};
+  document.getElementById('sidebarLogout').onclick=function(){closeAccountMenu();window.logout()};
+  document.getElementById('aboutClose').onclick=function(){aboutModal.classList.remove('show')};
+  aboutModal.onclick=function(e){if(e.target===aboutModal)aboutModal.classList.remove('show')};
+  document.addEventListener('click',function(e){if(!account.contains(e.target))closeAccountMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAccountMenu();aboutModal.classList.remove('show')}});
+  function updateAccount(){
+    const offline=window.currentLoginMode==='offline';
+    const name=offline?'账号':(document.getElementById('account')?.value.trim()||'操作员');
+    const status=document.getElementById('sidebarLoginStatus');
+    document.getElementById('sidebarAccountName').textContent=name;
+    document.getElementById('sidebarAvatarButton').textContent=offline?'离':name.slice(0,2).toUpperCase();
+    status.textContent=offline?'离线':'在线';status.classList.toggle('offline',offline);
+    window.currentLoginMode=offline?'offline':'online';
+  }
+  const login=window.login,logout=window.logout;
+  window.login=function(){const result=login.apply(this,arguments);if(document.getElementById('login').classList.contains('hidden'))updateAccount();return result};
+  window.logout=function(){closeAccountMenu();logout.apply(this,arguments);document.getElementById('sidebarAccountName').textContent='未登录';document.getElementById('sidebarAvatarButton').textContent='PO';document.getElementById('sidebarLoginStatus').textContent='在线';document.getElementById('sidebarLoginStatus').classList.remove('offline')};
+  // Original top navigation remains visible for the restored PO workspace.
+})();</script>
+<style id="network-segment-style">
+  .network-scope{display:flex;align-items:center;gap:10px;padding:0;margin:0 0 0 auto}
+  .network-scope-label{color:#475569;font-size:12px;font-weight:700;white-space:nowrap}
+  .network-scope-toggle{display:flex;border:1px solid #d7deea;border-radius:7px;overflow:hidden}
+  .network-scope-toggle button{height:30px;padding:0 14px;border:0;border-right:1px solid #d7deea;background:#fff;color:#64748b;cursor:pointer;font-size:12px}
+  .network-scope-toggle button:last-child{border-right:0}
+  .network-scope-toggle button.active{background:var(--blue2);color:var(--blue);font-weight:700}
+  .network-panel{display:flex;align-items:center;gap:8px;flex:1}
+  .network-panel input{height:30px;min-width:220px;border:1px solid var(--line);border-radius:7px;padding:0 10px;outline:0}
+  .network-panel input:focus{border-color:#7aa7f8}
+  .network-panel.hidden{display:none}
+  .network-range-list{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .network-range-item{display:flex;align-items:center;gap:5px}
+  .network-range-item button{height:28px;border:0;background:transparent;color:#94a3b8;cursor:pointer;font-size:16px;padding:0 4px}
+  .network-actions{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+  @media(max-width:700px){.network-scope{width:100%;margin:10px 0 0;align-items:flex-start;flex-wrap:wrap}.network-panel{width:100%;flex-basis:100%}.network-panel input{min-width:0;flex:1}}
+</style>
+<script id="network-segment-script">
+(function(){setTimeout(function(){(function(){
+  const sn=document.getElementById('deviceSnQuery');
+  if(!sn||document.getElementById('networkScopeToggle'))return;
+  const parent=sn.parentElement;
+  const panelHead=document.querySelector('#home .panelhead');
+  if(!panelHead)return;
+  const scope=document.createElement('div');
+  scope.className='network-scope';
+  scope.innerHTML='<span class="network-scope-label">网段范围</span><div id="networkScopeToggle" class="network-scope-toggle"><button type="button" data-mode="single" class="active">单网段</button><button type="button" data-mode="multi">多网段</button></div><div id="singleNetworkPanel" class="network-panel"><input id="singleNetworkInput" value="192.168.10.0/24" aria-label="单网段"></div><div id="multiNetworkPanel" class="network-panel hidden"><div id="networkRanges" class="network-range-list"></div><button id="addNetworkRange" class="btn sm" type="button">+ 添加网段</button></div>';
+  panelHead.appendChild(scope);
+  const actions=document.querySelector('#home > .head > .actions');
+  if(actions){actions.classList.add('network-actions');parent.insertAdjacentElement('afterend',actions)}
+  let networkSegmentMode='single';
+  window.networkSegmentMode=networkSegmentMode;
+  const ranges=document.getElementById('networkRanges');
+  function addNetworkRange(value){
+    const item=document.createElement('div');item.className='network-range-item';
+    const input=document.createElement('input');input.className='network-range-input';input.placeholder='例如 192.168.20.0/24';input.value=value||'';input.addEventListener('input',window.renderDevices);
+    const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','删除网段');remove.textContent='×';remove.onclick=function(){item.remove();window.renderDevices()};
+    item.append(input,remove);ranges.appendChild(item);
+  }
+  window.addNetworkRange=addNetworkRange;
+  addNetworkRange('192.168.10.0/24');
+  document.getElementById('addNetworkRange').onclick=function(){addNetworkRange('');ranges.lastElementChild.querySelector('input').focus()};
+  const resetButton=[...parent.querySelectorAll('button')].find(button=>button.id!=='deviceSearchButton');
+  if(resetButton)resetButton.onclick=function(){
+    window.resetDeviceSearch();
+    document.getElementById('singleNetworkInput').value='192.168.10.0/24';
+    ranges.innerHTML='';addNetworkRange('192.168.10.0/24');
+    document.querySelector('#networkScopeToggle button[data-mode="single"]').click();
+  };
+  document.querySelectorAll('#networkScopeToggle button').forEach(function(button){button.onclick=function(){
+    networkSegmentMode=button.dataset.mode;window.networkSegmentMode=networkSegmentMode;
+    document.querySelectorAll('#networkScopeToggle button').forEach(x=>x.classList.toggle('active',x===button));
+    document.getElementById('singleNetworkPanel').classList.toggle('hidden',networkSegmentMode!=='single');
+    document.getElementById('multiNetworkPanel').classList.toggle('hidden',networkSegmentMode!=='multi');
+    window.renderDevices();
+  }});
+  function ipNumber(ip){return ip.split('.').reduce((n,x)=>(n*256)+Number(x),0)}
+  function inCidr(ip,cidr){
+    const parts=cidr.trim().split('/'),base=parts[0],bits=Number(parts[1]);
+    if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||!/^[0-9.]+$/.test(base)||bits<0||bits>32)return false;
+    const mask=bits===0?0:(0xffffffff<<(32-bits))>>>0;
+    return (ipNumber(ip)>>>0&mask)===(ipNumber(base)>>>0&mask);
+  }
+  function networkRanges(){
+    if(networkSegmentMode==='single')return [document.getElementById('singleNetworkInput').value];
+    return [...ranges.querySelectorAll('input')].map(x=>x.value);
+  }
+  const networkDeviceIps={V4A2608310001:'192.168.10.101',V4A2608310002:'192.168.10.102',V4A2608310003:'192.168.10.103',V4A2608310004:'192.168.10.104',V4A2608310005:'192.168.10.105',V4A2608310006:'192.168.10.106'};
+  const networkDeviceSource=devices.slice();
+  const previousRender=window.renderDevices;
+  window.renderDevices=function(){
+    const source=networkDeviceSource, selectedRanges=networkRanges().filter(Boolean);
+    devices=selectedRanges.length?source.filter(function(device){return selectedRanges.some(function(cidr){return inCidr(networkDeviceIps[device[0]]||'',cidr)})}):[];
+    try{previousRender()}finally{devices=source}
+  };
+  window.renderDevices();
+})();},0);})();
+</script>
+<style id="content-full-width-style">
+  .main,
+  .content,
+  .page.active,
+  .page-content,
+  .page-content > .panel,
+  .page-content > .split,
+  .page-content > .split > .panel {
+    width: 100%;
+    max-width: none;
+  }
+
+  .content {
+    flex: 1 1 auto;
+    align-self: stretch;
+  }
+
+  .page.active,
+  .page-content > .split {
+    align-self: stretch;
+  }
+
+  .page-content > .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-content {
+    margin: 0;
+  }
+</style>
+<script>window.addDeviceSearchButton=function(){const sn=document.getElementById('deviceSnQuery');if(!sn||document.getElementById('deviceSearchButton'))return;const button=document.createElement('button');button.id='deviceSearchButton';button.type='button';button.className='btn sm';button.textContent='搜索';button.addEventListener('click',()=>window.renderDevices());sn.parentElement.insertBefore(button,document.getElementById('query'))};window.addDeviceSearchButton();</script>
+<style id="page-heading-style">
+.head{align-items:center;min-height:46px}
+.app,.workspace,.main,.content,.page{background:#fff}
+.content{padding:0 0 34px}
+.page.active .head{padding:15px 18px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:0;margin-bottom:0}
+.page-content{padding:16px;background:#fff;border:1px solid var(--line);border-radius:0}
+.page.active .head,.page-content{border-left:0;border-bottom:0}
+.page-content>.panel{border:0;border-radius:0}
+.head-main{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.head-copy{min-width:0}
+.head-icon{width:30px;height:30px;flex:0 0 30px;margin-top:1px;border:1px solid #d5dfeb;border-radius:6px;background:#fff;color:#64748b;display:grid;place-items:center}
+.head-icon svg{width:16px;height:16px}
+.head h1{font-size:24px;line-height:1.2;margin:0 0 5px;font-weight:800;color:#172033}
+.head p{line-height:1.4}
+@media(max-width:700px){.head{align-items:flex-start;flex-wrap:wrap}.actions{width:100%;margin-left:42px}.head-main{flex:1}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('.head > div:first-child').forEach(function(main){
+    if(main.classList.contains('head-main'))return;
+    main.className+=' head-main';
+    const copy=main.firstElementChild;
+    if(copy)copy.className+=' head-copy';
+    const icon=document.createElement('span');
+    icon.className='head-icon';
+    icon.setAttribute('aria-hidden','true');
+    icon.innerHTML='<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16M14 8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    main.insertBefore(icon,copy||null);
+  });
+  document.querySelectorAll('.page').forEach(function(page){
+    const head=page.querySelector(':scope > .head');
+    if(!head||page.querySelector(':scope > .page-content'))return;
+    const content=document.createElement('div');
+    content.className='page-content';
+    Array.from(page.children).forEach(function(child){if(child!==head)content.appendChild(child)});
+    page.appendChild(content);
+  });
+})();
+</script>
+<script>(function(){
+  const batchOnlineLabel='批量在线激活';
+  const batchOfflineLabel='批量离线激活';
+  const hardwareLabel='批量下载硬件信息';
+  window.batchActivationMode='online';
+  function selectedHardwareRows(){
+    return [...document.querySelectorAll('.deviceCheck:checked')].map(function(check){
+      const cells=check.closest('tr')?.querySelectorAll('td')||[];
+      return {sn:cells[1]?.textContent.trim()||'',cpuid:cells[2]?.textContent.trim()||'',version:cells[3]?.textContent.trim()||'',ip:cells[4]?.textContent.trim()||'',status:cells[5]?.textContent.trim()||''};
+    }).filter(function(row){return row.sn;});
+  }
+  window.downloadHardwareInfo=function(){
+    const rows=selectedHardwareRows();
+    if(!rows.length)return toast('请先选择设备');
+    const header=['设备 SN','CPUID','版本号','IP 地址','授权状态'];
+    const csv=[header].concat(rows.map(function(row){return [row.sn,row.cpuid,row.version,row.ip,row.status];})).map(function(fields){return fields.map(function(value){return '"'+String(value).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='PO硬件信息-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);toast('硬件信息已下载');
+  };
+})();</script>
+<script>(function(){
+  const batchOnlineLabel='批量在线激活';
+  const batchOfflineLabel='批量离线激活';
+  const hardwareLabel='批量下载硬件信息';
+  window.batchActivationMode='online';
+  function selectedHardwareRows(){
+    return [...document.querySelectorAll('.deviceCheck:checked')].map(function(check){
+      const cells=check.closest('tr')?.querySelectorAll('td')||[];
+      return {sn:cells[1]?.textContent.trim()||'',cpuid:cells[2]?.textContent.trim()||'',version:cells[3]?.textContent.trim()||'',ip:cells[4]?.textContent.trim()||'',status:cells[5]?.textContent.trim()||''};
+    }).filter(function(row){return row.sn;});
+  }
+  function syncBatchModeUi(){
+    const offline=window.currentLoginMode==='offline';window.batchActivationMode=offline?'offline':'online';
+    const toolbar=document.querySelector('#home .toolbar');
+    const actionRow=document.getElementById('deviceActionBar')||document.createElement('div');
+    if(!actionRow.id){
+      actionRow.id='deviceActionBar';
+      actionRow.className='toolbar-actions';
+      if(toolbar&&toolbar.parentNode){toolbar.parentNode.insertBefore(actionRow,toolbar.nextSibling);}
+    }
+    const headActions=document.querySelector('#home > .head > .actions');
+    if(headActions){headActions.innerHTML='';headActions.style.display='none';}
+    function ensureButton(container,id,label,extraClass,handler){
+      let btn=container.querySelector('#'+id);
+      if(!btn){
+        btn=document.createElement('button');
+        btn.id=id;
+        btn.type='button';
+        btn.className='btn '+extraClass;
+        container.appendChild(btn);
+      }
+      btn.textContent=label;
+      btn.onclick=handler;
+      return btn;
+    }
+    const newAuthBtn=actionRow.querySelector('#deviceNewAuthBtn');if(newAuthBtn)newAuthBtn.remove();
+    if(offline){
+      const onlineBtn=actionRow.querySelector('#deviceBatchOnlineBtn');if(onlineBtn)onlineBtn.remove();
+      ensureButton(actionRow,'batchHardwareDownload',hardwareLabel,'secondary',function(){if(typeof window.downloadHardwareInfo==='function')window.downloadHardwareInfo();});
+      ensureButton(actionRow,'deviceBatchOfflineBtn',batchOfflineLabel,'',function(){window.batchActivationMode='offline';if(typeof window.startBatch==='function')window.startBatch();});
+    }else{
+      ensureButton(actionRow,'deviceBatchOnlineBtn',batchOnlineLabel,'',function(){window.batchActivationMode='online';if(typeof window.startBatch==='function')window.startBatch();});
+      ensureButton(actionRow,'deviceBatchOfflineBtn',batchOfflineLabel,'',function(){window.batchActivationMode='offline';if(typeof window.startBatch==='function')window.startBatch();});
+      ensureButton(actionRow,'batchHardwareDownload',hardwareLabel,'secondary',function(){if(typeof window.downloadHardwareInfo==='function')window.downloadHardwareInfo();});
+    }
+    const title=document.querySelector('#batchModal .modalhead b');if(title)title.textContent=offline?'离线激活':'在线激活';
+    const runButton=document.querySelector('#batchModal .modalfoot button.primary');if(runButton)runButton.textContent='确定';
+  }
+  const originalStartBatch=window.startBatch;window.startBatch=function(){syncBatchModeUi();return originalStartBatch.apply(this,arguments);};
+  const originalRunBatch=window.runBatch;window.runBatch=function(){const result=originalRunBatch.apply(this,arguments);toast(window.batchActivationMode==='offline'?'批量离线激活完成':'批量在线激活完成');return result;};
+  const originalLogin=window.login;window.login=function(){const result=originalLogin.apply(this,arguments);if(document.getElementById('login').classList.contains('hidden'))syncBatchModeUi();return result;};
+  const originalLogout=window.logout;window.logout=function(){const result=originalLogout.apply(this,arguments);window.currentLoginMode='online';syncBatchModeUi();return result;};
+syncBatchModeUi();
+})();</script>
+<script>(function(){
+  const versionData={
+    V4A2608310001:{appVersion:'v4.2.1',systemVersion:'V4OS 3.8.0'},
+    V4A2608310002:{appVersion:'v4.2.1',systemVersion:'V4OS 3.8.0'},
+    V4A2608310003:{appVersion:'v4.2.0',systemVersion:'V4OS 3.7.2'},
+    V4A2608310004:{appVersion:'v4.2.0',systemVersion:'V4OS 3.7.2'},
+    V4A2608310005:{appVersion:'v4.1.9',systemVersion:'V4OS 3.6.5'},
+    V4A2608310006:{appVersion:'v4.1.9',systemVersion:'V4OS 3.6.5'}
+  };
+  window.deviceVersionData=versionData;
+  function versionFor(sn){return versionData[sn]||{appVersion:'-',systemVersion:'-'};}
+  function splitTable(table){
+    if(!table)return;
+    const headers=[...table.querySelectorAll('thead th')];
+    const appIndex=headers.findIndex(function(header){return header.textContent.trim()==='版本号'||header.textContent.trim()==='应用版本';});
+    if(appIndex<0)return;
+    headers[appIndex].textContent='应用版本';
+    if(!headers.some(function(header){return header.textContent.trim()==='系统版本';})){
+      const systemHeader=document.createElement('th');systemHeader.textContent='系统版本';headers[appIndex].after(systemHeader);
+    }
+    table.querySelectorAll('tbody tr').forEach(function(row){
+      const cells=[...row.cells],sn=cells[1]?.textContent.trim();
+      if(!sn||cells.length>=table.querySelectorAll('thead th').length)return;
+      const cell=document.createElement('td');cell.textContent=versionFor(sn).systemVersion;cells[appIndex].after(cell);
+    });
+  }
+  function splitVersionColumns(){
+    splitTable(document.getElementById('deviceRows')?.closest('table'));
+    splitTable(document.getElementById('batchRows')?.closest('table'));
+  }
+  const originalRenderDevices=window.renderDevices;
+  window.renderDevices=function(){const result=originalRenderDevices.apply(this,arguments);splitVersionColumns();return result;};
+  const originalStartBatch=window.startBatch;
+  window.startBatch=function(){const result=originalStartBatch.apply(this,arguments);splitVersionColumns();return result;};
+  window.downloadHardwareInfo=function(){
+    const table=document.getElementById('deviceRows')?.closest('table');
+    const headers=[...table.querySelectorAll('thead th')].map(function(header){return header.textContent.trim();});
+    const rows=[...document.querySelectorAll('.deviceCheck:checked')].map(function(check){
+      const cells=check.closest('tr').cells,values={};
+      headers.forEach(function(header,index){values[header]=cells[index]?.textContent.trim()||'';});
+      return [values['设备 SN'],values['CPUID'],values['应用版本'],values['系统版本'],values['IP 地址'],values['授权状态']];
+    }).filter(function(row){return row[0];});
+    if(!rows.length)return toast('请先选择设备');
+    const header=['设备 SN','CPUID','应用版本','系统版本','IP 地址','授权状态'];
+    const csv=[header].concat(rows).map(function(fields){return fields.map(function(value){return '"'+String(value).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='PO硬件信息-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);toast('硬件信息已下载');
+  };
+  splitVersionColumns();
+})();</script>
+<style id="po-reference-layout-style">
+#home .head{display:none}#home .page-content{padding:0;border:0}#home .panel{border:0;border-radius:0;overflow:visible}#home .panelhead{display:none}#home .panelbody{padding:0}
+#deviceSearchHeader{height:68px;display:flex;align-items:center;padding:0 8px;border-bottom:1px solid #d9dde5;background:#fff}#deviceSearchTitle{font-size:20px;font-weight:700;color:#26364a;white-space:nowrap;margin-right:18px}#deviceSearchTabs{height:48px;display:flex;border:1px solid #3e73ff;border-radius:2px;overflow:hidden}#deviceSearchTabs button{min-width:216px;border:0;border-right:1px solid #3e73ff;background:#fff;color:#25364d;font-size:16px;cursor:pointer}#deviceSearchTabs button:last-child{border-right:0}#deviceSearchTabs button.active{background:#f2f6ff;color:#2d68ee}
+#deviceSearchToolbar{height:72px;display:flex;align-items:center;padding:0 8px;border-bottom:1px solid #e4e7ec}#deviceSearchToolbar .selection{color:#183b70;font-size:16px;padding-right:18px;margin-right:16px;border-right:1px solid #dfe3ea}#deviceSearchToolbar .toolbar-action{border:0;background:none;color:#4a5e76;font-size:16px;margin-right:22px;cursor:pointer}#deviceSearchToolbar .toolbar-action.muted{color:#b8bdc5}#deviceSearchToolbar .searchbox{margin-left:auto;width:300px;height:48px;border:1px solid #bfc7d2;border-radius:3px;padding:0 14px;font-size:16px;outline:0}
+#deviceSearchTable{min-width:1180px;width:100%;table-layout:fixed}#deviceSearchTable th{height:54px;background:#edf0f4;color:#1c2e45;font-size:16px;font-weight:700;border-bottom:1px solid #d8dde6;padding:0 16px}#deviceSearchTable td{height:84px;padding:10px 16px;font-size:16px;color:#4b5563;border-bottom:1px solid #dfe3e8}#deviceSearchTable th:first-child,#deviceSearchTable td:first-child{width:56px;text-align:center}#deviceSearchTable th:nth-child(2),#deviceSearchTable td:nth-child(2){width:72px}.device-ip{color:#0878e9!important}.device-status{color:#1a9b2e!important}.device-model{line-height:1.35}.device-op{color:#1479dc;font-size:20px}
+</style>
+<script id="po-reference-layout-script" type="application/json" data-disabled="已由 po-device-table-final-renderer 取代">
+(function(){setTimeout(function(){const home=document.getElementById('home'),table=home&&home.querySelector('table');if(!home||!table||document.getElementById('deviceSearchHeader'))return;table.id='deviceSearchTable';const header=document.createElement('div');header.id='deviceSearchHeader';header.innerHTML='<div id="deviceSearchTitle">\u8bbe\u5907\u641c\u7d22 (<span id="deviceSearchCount">0</span>)</div><div id="deviceSearchTabs"><button type="button" class="active">\u5f53\u524d\u7f51\u6bb5\u641c\u7d22 \u24d8</button><button type="button">\u5176\u4ed6\u7f51\u6bb5\u641c\u7d22</button></div><button type="button" class="btn" style="margin-left:auto;height:48px">+ \u624b\u52a8\u6dfb\u52a0</button><button type="button" class="btn" style="height:48px;margin-left:12px">\u8bbe\u5907\u5217\u8868\u5bfc\u51fa</button>';const toolbar=document.createElement('div');toolbar.id='deviceSearchToolbar';toolbar.innerHTML='<span class="selection">\u5df2\u9009: <b id="deviceSelectedCount">0</b></span><button type="button" class="toolbar-action">\u27f3 \u5237\u65b0</button><button type="button" class="toolbar-action muted">\u25c9 \u5bc6\u7801\u91cd\u7f6e</button><button type="button" class="toolbar-action muted">\u2601 \u8424\u77f3\u4e91\u914d\u7f6e</button><input id="deviceReferenceSearch" class="searchbox" placeholder="\u641c\u7d22">';const panel=table.closest('.panel');panel.parentElement.insertBefore(header,panel);panel.parentElement.insertBefore(toolbar,panel);table.querySelector('thead').innerHTML='<tr><th><input type="checkbox" id="referenceSelectAll"></th><th>\u7f16\u53f7</th><th>IP\u5730\u5740 \u25b2\u25bc</th><th>\u8bbe\u5907\u7c7b\u578b</th><th>\u8bbe\u5907\u578b\u53f7 \u25b2\u25bc</th><th>\u6fc0\u6d3b\u72b6\u6001</th><th>\u5e8f\u5217\u53f7</th><th>\u7f51\u5173 \u25b2\u25bc</th><th>\u5b50\u7f51\u63a9\u7801 \u25b2\u25bc</th><th>\u64cd\u4f5c</th></tr>';const query=document.getElementById('query'),search=document.getElementById('deviceReferenceSearch');if(query&&search){search.value=query.value;search.oninput=function(){query.value=search.value;query.dispatchEvent(new Event('input'))}}const previousRender=window.renderDevices;window.renderDevices=function(){previousRender.apply(this,arguments);table.querySelectorAll('tbody tr').forEach(function(row,index){const cells=row.querySelectorAll('td');if(cells.length<7)return;const sn=cells[1].textContent.trim(),ip=cells[4].textContent.trim(),status=cells[5].textContent.trim(),model=sn==='V4A2608310005'?'DS-7604NB-K1':'DS-2CD3346WDV3-I';row.innerHTML='<td><input class="deviceCheck" type="checkbox"></td><td>'+(index+1)+'</td><td class="device-ip">'+ip+'</td><td>\u7f51\u7edc\u6444\u50cf\u673a</td><td class="device-model">'+model+'</td><td class="device-status">'+status+'</td><td>'+sn.replace('V4A260831','J')+'</td><td>192.168.1.1</td><td>255.255.255.0</td><td class="device-op">\u25a6</td>'});const count=document.getElementById('deviceSearchCount');if(count)count.textContent=table.querySelectorAll('tbody tr .deviceCheck').length};window.renderDevices()},0)})();
+</script>
+<style id="po-navigation-restore-style">
+.appbar{display:flex!important}.main>.top{display:flex!important}#deviceSearchToolbar{display:none!important}
+</style>
+<style id="po-network-only-restore-style">
+.appbar{display:flex!important}.main>.top{display:none!important}.side{display:none!important}.workspace{display:block!important}.network-scope{display:flex!important}.network-scope-label{display:inline!important}.network-scope-toggle{display:flex!important}.network-panel{display:flex!important}#singleNetworkPanel{display:flex!important}#multiNetworkPanel.hidden{display:none!important}#deviceSearchHeader{display:none!important}#deviceSearchToolbar{display:none!important}#home .panelhead{display:flex!important}#home .toolbar{display:flex!important;padding:12px 0;margin-bottom:0}#home .panelbody{padding:0}#home .page-content{padding:0 28px}
+</style>
+<style id="po-sidebar-restore-style">
+.workspace{display:flex!important}.side{display:flex!important;flex:0 0 218px;width:218px}.side .sidehead{display:flex!important}.side .sidehead .side-title{display:inline!important}.side .sidehead .sidebar-toggle{display:grid!important}
+</style>
+<style id="po-sidebar-heading-restore">
+.side .sidehead{align-items:flex-start;gap:12px;margin:0 4px 22px;padding:0 4px}.side .sidehead .brand{flex:0 0 34px;width:34px;height:34px;border-radius:7px}.side-heading-copy{min-width:0;flex:1}.side .sidehead .side-title{display:block!important;font-size:20px;line-height:1.25;font-weight:700;white-space:nowrap}.side-subtitle{display:block;margin-top:5px;color:#7292a4;font-size:12px;line-height:1.5}.side .sidehead .sidebar-toggle{flex:0 0 28px;margin-left:auto;margin-top:1px}.side.collapsed .side-heading-copy{display:none}
+</style>
+<script id="po-sidebar-heading-restore-script">
+(function(){setTimeout(function(){
+  const head=document.querySelector('.side .sidehead'),title=head&&head.querySelector('.side-title');
+  if(!head||!title||head.querySelector('.side-heading-copy'))return;
+  const copy=document.createElement('div');copy.className='side-heading-copy';
+  const subtitle=document.createElement('span');subtitle.className='side-subtitle';subtitle.textContent=document.querySelector('#home .head p')?.textContent||'\u9009\u62e9\u5f85\u6388\u6743\u8bbe\u5907';
+  title.parentElement.removeChild(title);copy.append(title,subtitle);const toggle=head.querySelector('.sidebar-toggle');head.insertBefore(copy,toggle);
+},0)})();
+</script>
+<style id="po-main-heading-style">
+.side .sidehead{align-items:center;gap:10px;margin:0 4px 22px;padding:0 4px}.side .sidehead .brand{width:42px;height:42px;flex:0 0 42px}.side .sidehead .side-title{display:block!important;font-size:15px;line-height:1.25;font-weight:700}.side-heading-copy{display:contents}.side-subtitle{display:none}.side .sidehead .sidebar-toggle{flex:0 0 28px;margin-left:auto;margin-top:0}
+#po-main-heading{display:flex;align-items:center;gap:12px;margin:0 -28px 18px;padding:16px 28px 12px;background:#fff;border-bottom:1px solid var(--line)}
+#po-main-heading > div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#po-main-heading h1,#po-main-heading p,#company .head.shared-page-heading h1,#company .head.shared-page-heading p{margin:0}
+#po-main-heading h1,#company .head.shared-page-heading h1{font-size:20px;line-height:1.3;font-weight:700;color:#172033}
+#po-main-heading p,#company .head.shared-page-heading p{font-size:12px;line-height:1.5;color:#7292a4}
+</style>
+<script id="po-main-heading-script">
+(function(){setTimeout(function(){const head=document.querySelector('.side .sidehead'),copy=head&&head.querySelector('.side-heading-copy');if(copy){const title=copy.querySelector('.side-title');head.insertBefore(title,copy);copy.remove()}const home=document.getElementById('home'),panel=home&&home.querySelector('.panel'),source=home&&home.querySelector('.head');if(!panel||!source||document.getElementById('po-main-heading'))return;const heading=document.createElement('div');heading.id='po-main-heading';heading.className='shared-page-heading';heading.innerHTML='<div class="shared-heading-copy"><h1>'+source.querySelector('h1').innerHTML+'</h1><p>'+source.querySelector('p').textContent+'</p></div>';panel.parentElement.insertBefore(heading,panel);const toggle=document.createElement('button');toggle.className='sidebar-toggle auth-sidebar-toggle';toggle.type='button';toggle.setAttribute('aria-label','折叠侧边栏');toggle.title='折叠侧边栏';toggle.onclick=window.toggleSidebar;toggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';heading.insertBefore(toggle,heading.firstChild)},0)})();
+</script>
+<script id="po-table-restore-script" type="application/json" data-disabled="已由 po-device-table-final-renderer 取代">
+(function(){setTimeout(function(){
+  const table=document.querySelector('#home table');
+  const header=document.getElementById('deviceSearchHeader');
+  const toolbar=document.getElementById('deviceSearchToolbar');
+  if(!table)return;
+  header?.remove();toolbar?.remove();table.removeAttribute('id');
+  table.querySelector('thead').innerHTML='<tr><th><input id="selectAll" type="checkbox"></th><th>IP \u5730\u5740</th><th>\u8bbe\u5907 SN</th><th>CPUID</th><th>\u5e94\u7528\u7248\u672c</th><th>\u7cfb\u7edf\u7248\u672c</th><th>\u6388\u6743\u72b6\u6001</th><th>\u786c\u4ef6\u4fe1\u606f</th><th>\u64cd\u4f5c</th></tr>';
+  const renderRows=function(){
+    table.querySelectorAll('tbody tr').forEach(function(row){
+      const cells=row.querySelectorAll('td');
+      if(cells.length===1){cells[0].setAttribute('colspan','9');return;}
+      if(cells.length<7)return;
+      const referenceRow=cells.length>=10;
+      const shortSn=(referenceRow?cells[6]:cells[2]).textContent.trim(),sn=shortSn.charAt(0)==='J'?'V4A260831'+shortSn.slice(1):shortSn;
+      const version=window.deviceVersionData?.[sn]||{appVersion:'-',systemVersion:'-'};
+      const ip=referenceRow?cells[2].textContent.trim():cells[1].textContent.trim(),status=referenceRow?cells[5].textContent.trim():cells[6].textContent.trim();
+       row.innerHTML='<td><input class="deviceCheck" data-sn="'+sn+'" type="checkbox"></td><td>'+ip+'</td><td><b>'+sn+'</b></td><td>CPUID-'+sn.slice(-4)+'</td><td><span class="version-value">'+version.appVersion+'</span></td><td>'+version.systemVersion+'</td><td><span class="tag wait">'+status+'</span></td><td><button class="op hardware-op" onclick="downloadDeviceHardware(\''+sn+'\')">\u4e0b\u8f7d</button></td><td><button class="op log-op" onclick="downloadDeviceLog(\''+sn+'\')">\u65e5\u5fd7\u4e0b\u8f7d</button><button class="op green" onclick="activateDevice(\''+sn+'\',\'online\')">\u5728\u7ebf\u6fc0\u6d3b</button><button class="op orange" onclick="activateDevice(\''+sn+'\',\'offline\')">\u79bb\u7ebf\u6fc0\u6d3b</button></td>';
+    });
+  };
+  const currentRender=window.renderDevices;
+  window.renderDevices=function(){currentRender.apply(this,arguments);renderRows()};
+  renderRows();
+},0)})();
+</script>
+<style id="po-sidebar-icons-style">
+.nav button{display:flex;align-items:center;gap:10px}.nav button .nav-icon{width:18px;height:18px;flex:0 0 18px;color:currentColor}.nav button .nav-icon path,.nav button .nav-icon rect,.nav button .nav-icon circle{vector-effect:non-scaling-stroke}.side.collapsed .nav button{justify-content:center;font-size:0}.side.collapsed .nav button .nav-icon{width:20px;height:20px;flex-basis:20px}
+</style>
+<script id="po-sidebar-icons-script">
+(function(){
+  const icons={
+    production:'<svg class="nav-icon" data-nav-icon="production" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18.5V9.8a1 1 0 0 1 .55-.9l6.9-3.45a1.2 1.2 0 0 1 1.1 0l6.9 3.45a1 1 0 0 1 .55.9v8.7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 19.5v-5h8v5M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    quota:'<svg class="nav-icon" data-nav-icon="quota" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h3M15 13h1M8 16h5M16 16h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  };
+  document.querySelectorAll('.nav button').forEach(function(button,index){
+    button.querySelector('span')?.remove();
+    const label=button.textContent.trim();
+    button.innerHTML=(index===0?icons.production:icons.quota)+label;
+  });
+})();
+</script>
+<script id="po-final-pending-layout-script-2">
+(function(){
+  setTimeout(function(){
+    const panel=document.querySelector('#home .panel');
+    if(panel&&!document.getElementById('pendingFooter')){
+      const footer=document.createElement('div');
+      footer.id='pendingFooter';
+      footer.className='pending-footer';
+      footer.innerHTML='待授权设备共 <b id="pendingLabel">'+(document.getElementById('pending')?.textContent||'0')+'</b> 台';
+      panel.appendChild(footer);
+    }
+  },0);
+})();
+</script>
+<style id="po-light-button-theme">
+.btn,.btn.primary{border:1px solid #a5b4fc;background:linear-gradient(135deg,#a5b4fc,#c4b5fd);color:#312e81}
+.btn:hover,.btn.primary:hover{border-color:#94a3f5;background:linear-gradient(135deg,#94a3f5,#b9a7f5);color:#2e2a78}
+#home .toolbar #deviceSearchButton,
+#home .toolbar>button:not(#deviceSearchButton),
+#home .toolbar-actions .btn,
+#home .toolbar-actions .btn.primary,
+#home .toolbar-actions .btn.secondary,
+#home .toolbar .device-search-more,
+#home .toolbar #deviceMoreFilters,
+#deviceActionBar .btn,
+#deviceActionBar .btn.primary,
+#deviceActionBar .btn.secondary{background:linear-gradient(135deg,#a5b4fc,#c4b5fd);border:1px solid #a5b4fc;color:#312e81;box-shadow:0 6px 14px rgba(165,180,252,.22)}
+#home .toolbar #deviceSearchButton:hover,
+#home .toolbar>button:not(#deviceSearchButton):hover,
+#home .toolbar-actions .btn:hover,
+#home .toolbar-actions .btn.primary:hover,
+#home .toolbar-actions .btn.secondary:hover,
+#home .toolbar .device-search-more:hover,
+#home .toolbar #deviceMoreFilters:hover,
+#deviceActionBar .btn:hover,
+#deviceActionBar .btn.primary:hover,
+#deviceActionBar .btn.secondary:hover{background:linear-gradient(135deg,#94a3f5,#b9a7f5);color:#2e2a78}
+#deviceActionBar{display:flex;gap:10px}
+#deviceActionBar #deviceBatchActionBtn,
+#deviceActionBar #batchHardwareDownload{background:#fff!important;color:#4c51bf;border-color:#a5b4fc;box-shadow:none}
+#deviceActionBar #deviceBatchActionBtn:hover,
+#deviceActionBar #batchHardwareDownload:hover{background:#f8f9ff!important;color:#3730a3}
+#home .toolbar #deviceMoreFilters{background:#fff!important;border:0!important;color:#334155!important;box-shadow:none!important;padding:0 4px!important}
+#home .toolbar #deviceMoreFilters::after{content:"\25BE";display:inline-block;margin-left:5px;font-size:10px;transition:transform .2s ease}
+#home .toolbar #deviceMoreFilters[aria-expanded="true"]::after{transform:rotate(180deg)}
+#home .toolbar #deviceMoreFilters:hover{background:transparent!important;color:#2563eb!important}
+#home .toolbar #deviceSearchButton{background:linear-gradient(135deg,#a5b4fc,#c4b5fd)!important;border-color:#a5b4fc!important;color:#312e81!important}
+#home .toolbar #deviceSearchButton::before{content:"⌕";font-size:18px;line-height:1;margin-right:6px}
+#home .toolbar>button:not(#deviceSearchButton):not(#deviceMoreFilters){background:#f8fafc!important;border:1px solid #cbd5e1!important;color:#64748b!important;box-shadow:0 4px 10px rgba(100,116,139,.12)!important}
+#home .toolbar>button:not(#deviceSearchButton):not(#deviceMoreFilters)::before{content:"↻";font-size:18px;line-height:1;margin-right:6px}
+#home .toolbar>button:not(#deviceSearchButton):not(#deviceMoreFilters):hover{background:#eef2f7!important;border-color:#94a3b8!important;color:#475569!important}
+#company .search-bar .search-btn{height:34px;padding:0 14px;border:1px solid #a5b4fc!important;border-radius:6px;background:linear-gradient(135deg,#a5b4fc,#c4b5fd)!important;color:#312e81!important;box-shadow:0 6px 14px rgba(165,180,252,.22);font-size:13px;font-weight:600}
+#company .search-bar .search-btn:hover{background:linear-gradient(135deg,#94a3f5,#b9a7f5)!important;color:#2e2a78!important;transform:translateY(-1px)}
+#company .search-bar .reset-btn{height:34px;padding:0 14px;border:1px solid #cbd5e1!important;border-radius:6px;background:#f8fafc!important;color:#64748b!important;box-shadow:0 4px 10px rgba(100,116,139,.12);font-size:13px;font-weight:600}
+#company .search-bar .reset-btn:hover{background:#eef2f7!important;border-color:#94a8b8!important;color:#475569!important;transform:translateY(-1px)}
+#deviceActionBar{margin:0 0 16px;position:relative;z-index:1}
+#home .pending-footer{min-height:42px}
+#home .panelhead{height:61px}
+#home .head>div:first-child,#company .head>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+#home .head h1,#company .head h1,#home .head p,#company .head p{display:block}
+</style>
+<style id="po-modal-button-consistency-style">
+/* 弹窗按钮颜色统一：取消偏灰、确定偏紫（与 OM/QA/SADP 弹窗保持一致） */
+.modalfoot .btn,.network-form-actions .btn{border:1px solid #cbd5e1;background:#f8fafc;color:#64748b}
+.modalfoot .btn:hover,.network-form-actions .btn:hover{border-color:#94a3b8;background:#eef2f7;color:#475569}
+.modalfoot .btn.primary,.network-form-actions .btn.primary{background:linear-gradient(135deg,#5865f2,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(88,101,242,.22)}
+.modalfoot .btn.primary:hover,.network-form-actions .btn.primary:hover{background:linear-gradient(135deg,#5865f2,#7c3aed);border-color:transparent;color:#fff;filter:brightness(1.04);transform:translateY(-1px)}
+</style>
+<style id="shared-page-heading-style">
+#po-main-heading.shared-page-heading{display:flex;align-items:center;gap:12px;margin:0 -28px 18px;padding:16px 28px 12px;background:#fff;border-bottom:1px solid var(--line)}#company .head.shared-page-heading{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:16px 28px 12px;background:#fff;border-bottom:0}
+.shared-page-heading>.shared-heading-copy{min-width:0;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.shared-page-heading>.shared-heading-copy>h1{display:block!important;margin:0!important;font-size:20px!important;font-weight:700!important;line-height:1.3!important;color:#172033!important}
+.shared-page-heading>.shared-heading-copy>p{display:block!important;margin:0!important;font-size:12px!important;font-weight:400!important;line-height:1.5!important;color:#7292a4!important}
+.shared-page-heading>.auth-sidebar-toggle{flex:0 0 28px;margin:0 12px 0 0}
+.shared-page-heading>.actions{margin-left:auto}
+.head-total{margin-left:8px;color:inherit;font-size:inherit;font-weight:700;white-space:nowrap}
+.head-total b{font-size:inherit;font-weight:800}
+@media(max-width:700px){.head-total{margin-left:6px}}
+</style>
+<script id="shared-page-heading-script">
+(function(){
+  function createToggle(){
+    const button=document.createElement('button');
+    button.className='auth-sidebar-toggle';
+    button.type='button';
+    button.setAttribute('aria-label','折叠侧边栏');
+    button.title='折叠侧边栏';
+    button.onclick=window.toggleSidebar;
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    return button;
+  }
+  function normalizeHeading(heading, shouldAddToggle){
+    if(!heading)return;
+    const title=heading.querySelector('h1');
+    const description=heading.querySelector('p');
+    if(!title||!description)return;
+    heading.querySelectorAll('.auth-sidebar-toggle').forEach(function(button){button.remove()});
+    const oldTitleParent=title.parentElement;
+    const oldDescriptionParent=description.parentElement;
+    let copy=heading.querySelector(':scope>.shared-heading-copy');
+    if(!copy){copy=document.createElement('div');copy.className='shared-heading-copy'}
+    copy.append(title,description);
+    [oldTitleParent,oldDescriptionParent].forEach(function(parent){
+      if(parent&&parent!==heading&&parent!==copy&&!parent.children.length&&!parent.textContent.trim())parent.remove();
+    });
+    const actions=heading.querySelector(':scope>.actions');
+    heading.insertBefore(copy,actions||null);
+    if(shouldAddToggle){
+      heading.insertBefore(createToggle(),copy);
+    }
+    heading.classList.add('shared-page-heading');
+  }
+  function normalizePageHeadings(){
+    normalizeHeading(document.getElementById('po-main-heading'), true);
+    normalizeHeading(document.querySelector('#company .head'), true);
+  }
+  normalizePageHeadings();
+  setTimeout(normalizePageHeadings,0);
+  window.addEventListener('load',normalizePageHeadings,{once:true});
+})();
+</script>
+<script id="po-heading-final-fix">
+(function(){
+  function fixHeading(heading, titleText, descText){
+    if(!heading)return;
+    // 确保有 shared-page-heading class
+    heading.classList.add('shared-page-heading');
+    // 清理旧的空 head-main div（只有图标没有文字的）
+    heading.querySelectorAll(':scope>.head-main').forEach(function(main){
+      const icon=main.querySelector('.head-icon');
+      if(main.children.length<=1&&icon){icon.remove();main.remove();}
+    });
+    // 确保有 .shared-heading-copy 且包含 h1 和 p
+    let copy=heading.querySelector(':scope>.shared-heading-copy');
+    if(!copy){copy=document.createElement('div');copy.className='shared-heading-copy';heading.insertBefore(copy,heading.firstChild)}
+    if(!copy.querySelector('h1')){const h=document.createElement('h1');h.textContent=titleText;copy.appendChild(h)}
+    if(!copy.querySelector('p')){const d=document.createElement('p');d.textContent=descText;copy.appendChild(d)}
+    // 清理旧的 toggle，重新创建
+    heading.querySelectorAll(':scope>.auth-sidebar-toggle').forEach(function(b){b.remove()});
+    const toggle=document.createElement('button');
+    toggle.className='sidebar-toggle auth-sidebar-toggle';
+    toggle.type='button';
+    toggle.setAttribute('aria-label','折叠侧边栏');
+    toggle.title='折叠侧边栏';
+    toggle.onclick=window.toggleSidebar;
+    toggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    // toggle 放在 copy 之前（actions 之前）
+    const actions=heading.querySelector(':scope>.actions');
+    heading.insertBefore(toggle,copy);
+    heading.insertBefore(copy,actions||null);
+  }
+  // 空闲码池页面
+  fixHeading(document.querySelector('#company .head'), '空闲码池', '查看当前空闲码池，包含空闲的PO单号和授权码。');
+  // 生产授权页面（新的 #po-main-heading）
+  fixHeading(document.getElementById('po-main-heading'), '生产授权', '选择待授权设备，完成出厂授权并同步至 WO 平台。');
+  // 多次执行以覆盖所有可能的时序
+  setTimeout(function(){
+    fixHeading(document.querySelector('#company .head'), '空闲码池', '查看当前空闲码池，包含空闲的PO单号和授权码。');
+    fixHeading(document.getElementById('po-main-heading'), '生产授权', '选择待授权设备，完成出厂授权并同步至 WO 平台。');
+  },50);
+  window.addEventListener('load',function(){
+    fixHeading(document.querySelector('#company .head'), '空闲码池', '查看当前空闲码池，包含空闲的PO单号和授权码。');
+    fixHeading(document.getElementById('po-main-heading'), '生产授权', '选择待授权设备，完成出厂授权并同步至 WO 平台。');
+  },{once:true});
+})();
+</script>
+<script id="po-network-controller-start">
+setTimeout(function(){window.initializePoNetworkController()},0);
+</script>
+<style id="po-network-config-btn-style">
+#po-main-heading{position:relative}
+#po-main-heading .shared-heading-copy{padding-right:210px}
+#po-main-heading .shared-heading-copy h1{white-space:nowrap}
+@media(max-width:960px){#po-main-heading .shared-heading-copy{padding-right:0}#po-main-heading #networkBtnGroup{position:static;transform:none;margin-left:auto}}
+#po-main-heading .network-config-btn{position:absolute;right:28px;top:50%;transform:translateY(-50%);height:36px;padding:0 18px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#64748b;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease}
+#po-main-heading .network-config-btn:hover{background:#eef2f7;border-color:#94a3b8;color:#475569}
+#po-main-heading #networkBtnGroup{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:row;gap:10px;align-items:center}
+#networkBtnGroup .network-config-btn{position:static;transform:none}
+#networkScanStatus{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#5865f2;white-space:nowrap}#networkScanStatus.active{background:transparent}#networkScanStatus .scan-spinner{width:14px;height:14px;border:2px solid #c7d2fe;border-top-color:#5865f2;border-radius:50%;animation:poScanSpin .8s linear infinite}@keyframes poScanSpin{to{transform:rotate(360deg)}}#networkScanStatus[hidden]{display:none}
+.network-settings-card .network-form-actions{justify-content:flex-end}
+.network-settings-card .network-form-actions button{flex:0 0 auto;min-width:96px}
+</style>
+<script id="po-network-config-btn-script">
+(function(){
+  setTimeout(function(){
+    var modal=document.createElement('div');
+    modal.id='networkSettingsForm';
+    modal.className='network-settings-modal';
+    modal.innerHTML='<div class="network-settings-card"><div class="network-settings-title">跨网段配置<button type="button" class="network-settings-close" id="networkCloseButton" aria-label="关闭">×</button></div><div class="network-settings-body"><label class="network-form-label">网段1 起始IP <em>*</em></label><div id="networkIpList" class="network-ip-list"></div><button type="button" id="addIpRange" class="network-add-range">＋ 添加IP段</button><hr class="network-divider"><div class="network-form-actions"><button type="button" class="btn" id="networkCancelButton">取消</button><button type="button" class="btn primary" id="networkConfirmButton">确定</button></div></div></div>';
+    document.body.appendChild(modal);
+    var ipList=document.getElementById('networkIpList');
+    var mode='all';
+    function addIpRange(start,end){
+      var row=document.createElement('div');
+      row.className='network-ip-row';
+      row.innerHTML='<input class="networkStartIp" placeholder="例如 192.168.20.1"><span>-</span><input class="networkEndIp" placeholder="例如 192.168.20.254"><button type="button" class="network-ip-remove" aria-label="删除IP段">×</button>';
+      row.querySelector('.networkStartIp').value=start||'';
+      row.querySelector('.networkEndIp').value=end||'';
+      row.querySelector('.network-ip-remove').onclick=function(){if(ipList.children.length>1)row.remove()};
+      ipList.appendChild(row);
+    }
+    addIpRange('192.168.10.1','192.168.10.254');
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('show')});
+    document.getElementById('networkCloseButton').onclick=function(){modal.classList.remove('show')};
+    document.getElementById('addIpRange').onclick=function(){newRangesAdded=true;addIpRange('','')};
+    document.getElementById('networkCancelButton').onclick=function(){
+      modal.classList.remove('show');
+    };
+    var newRangesAdded=false;
+    document.getElementById('networkConfirmButton').onclick=function(){
+      modal.classList.remove('show');
+      newRangesAdded=false;
+      mode='other';
+      networkScanState='scanning';
+      applyNetworkScanState();
+      window.renderDevices();
+      setTimeout(function(){applyNetworkScanState()},600);
+    };
+    function ipNumber(ip){return ip.split('.').reduce(function(n,x){return n*256+Number(x)},0)>>>0}
+    function validIp(ip){return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)&&ip.split('.').every(function(x){return Number(x)<=255})}
+    function inRange(ip,start,end){return validIp(ip)&&validIp(start)&&validIp(end)&&ipNumber(ip)>=ipNumber(start)&&ipNumber(ip)<=ipNumber(end)}
+    var details={V4A2608310001:'192.168.10.101',V4A2608310002:'192.168.10.102',V4A2608310003:'192.168.10.103',V4A2608310004:'192.168.10.104',V4A2608310005:'192.168.10.105',V4A2608310006:'192.168.10.106'};
+    function fixTableRows(){
+      var table=document.querySelector('#home table');
+      if(!table)return;
+      table.querySelectorAll('tbody tr').forEach(function(row){
+        var cells=row.querySelectorAll('td');
+        if(cells.length===1){cells[0].setAttribute('colspan','9');return;}
+        if(cells.length<7)return;
+        var referenceRow=cells.length>=10;
+        var shortSn=(referenceRow?cells[6]:cells[2]).textContent.trim();
+        var sn=shortSn.charAt(0)==='J'?'V4A260831'+shortSn.slice(1):shortSn;
+        var version=window.deviceVersionData?.[sn]||{appVersion:'-',systemVersion:'-'};
+        var ip=referenceRow?cells[2].textContent.trim():cells[1].textContent.trim();
+        var status=referenceRow?cells[5].textContent.trim():cells[6].textContent.trim();
+        row.innerHTML='<td><input class="deviceCheck" data-sn="'+sn+'" type="checkbox"></td><td>'+ip+'</td><td><b>'+sn+'</b></td><td>CPUID-'+sn.slice(-4)+'</td><td><span class="version-value">'+version.appVersion+'</span></td><td>'+version.systemVersion+'</td><td><span class="tag wait">'+status+'</span></td><td><button class="op" onclick="downloadDeviceHardware(\''+sn+'\')">下载</button></td><td><button class="op" onclick="downloadDeviceLog(\''+sn+'\')">日志下载</button><button class="op green" onclick="activateDevice(\''+sn+'\',\'online\')">在线激活</button><button class="op orange" onclick="activateDevice(\''+sn+'\',\'offline\')">离线激活</button></td>';
+      });
+    }
+    /* renderDevices 包装与 fixTableRows 调用已移除：设备表格统一由文件末尾的 po-device-table-final-renderer 渲染，避免按列数猜测重建导致整行错位 */
+    // 头部扫描状态：仅在添加网段触发扫描后显示“扫描中/扫描完成”，不弹任何提示
+    var networkScanState='idle';
+    function applyNetworkScanState(){
+      var status=document.getElementById('networkScanStatus');
+      if(!status)return;
+      if(networkScanState==='idle'){status.hidden=true;return}
+      status.hidden=false;
+      status.classList.add('active');
+      status.innerHTML='<span class="scan-spinner"></span>扫描中…';
+    }
+    function addNetworkButton(){
+      var heading=document.getElementById('po-main-heading');
+      if(!heading||document.getElementById('networkConfigBtn'))return;
+      var group=document.createElement('div');
+      group.id='networkBtnGroup';
+      var status=document.createElement('span');
+      status.id='networkScanStatus';
+      status.innerHTML='<span class="scan-spinner"></span>扫描中…';
+      var btn=document.createElement('button');
+      btn.id='networkConfigBtn';
+      btn.type='button';
+      btn.className='network-config-btn';
+      btn.textContent='跨网段配置';
+      btn.onclick=function(){modal.classList.add('show')};
+      group.appendChild(status);
+      group.appendChild(btn);
+      heading.appendChild(group);
+      applyNetworkScanState();
+    }
+    addNetworkButton();
+    setTimeout(addNetworkButton,100);
+    window.addEventListener('load',addNetworkButton);
+    window.renderDevices();
+  },100);
+})();
+</script>
+<style id="po-row-op-style">
+.op.green{color:var(--green)}.op.orange{color:var(--orange)}.op:hover{text-decoration:underline}
+</style>
+<script id="po-device-row-actions-script">
+(function(){
+  function rowCells(sn){
+    const check=document.querySelector('.deviceCheck[data-sn="'+sn+'"]');
+    return check&&check.closest('tr')?check.closest('tr').querySelectorAll('td'):[];
+  }
+  function cellText(cells,index){return cells[index]?cells[index].textContent.trim():'-';}
+  function csvLine(fields){return fields.map(function(value){return '"'+String(value).replace(/"/g,'""')+'"';}).join(',');}
+  function saveCsv(content,filename){
+    const blob=new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  }
+  window.downloadDeviceHardware=function(sn){
+    const cells=rowCells(sn);
+    if(!cells.length)return toast('未找到该设备');
+    const csv=[csvLine(['设备 SN','CPUID','应用版本','系统版本','IP 地址','授权状态']),csvLine([sn,cellText(cells,7),cellText(cells,8),cellText(cells,9),cellText(cells,1),cellText(cells,10)])].join('\r\n');
+    saveCsv(csv,'PO硬件信息-'+sn+'.csv');
+    toast('硬件信息已下载');
+  };
+  window.downloadDeviceLog=function(sn){
+    const cells=rowCells(sn);
+    if(!cells.length)return toast('未找到该设备');
+    const now=new Date().toLocaleString('zh-CN',{hour12:false});
+    const lines=[
+      csvLine(['设备 SN',sn]),
+      csvLine(['CPUID',cellText(cells,7)]),
+      csvLine(['IP 地址',cellText(cells,1)]),
+      csvLine(['授权状态',cellText(cells,10)]),
+      csvLine(['导出时间',now]),
+      '',
+      csvLine(['时间','日志内容']),
+      csvLine([now,'设备上线，心跳正常']),
+      csvLine([now,'硬件信息已同步']),
+      csvLine([now,'当前授权状态：'+cellText(cells,10)])
+    ];
+    saveCsv(lines.join('\r\n'),'PO设备日志-'+sn+'.csv');
+    toast('设备日志已下载');
+  };
+  window.activateDevice=function(sn,mode){
+    const check=document.querySelector('.deviceCheck[data-sn="'+sn+'"]');
+    if(!check)return toast('未找到该设备');
+    document.querySelectorAll('.deviceCheck').forEach(function(c){c.checked=c===check});
+    window.startBatch();
+    window.batchActivationMode=mode;
+    const title=document.querySelector('#batchModal .modalhead b');
+    if(title)title.textContent=mode==='offline'?'离线激活':'在线激活';
+  };
+})();
+</script>
+<script>(function(){
+  const onlineActivationBlockedMessage='当前为离线登录，无法在线激活';
+  window.canOnlineActivate=function(){
+    if(window.currentLoginMode==='offline'){
+      toast(onlineActivationBlockedMessage);
+      return false;
+    }
+    return true;
+  };
+  const originalAuthNext=window.authNext;
+  window.authNext=function(){
+    const authStep2=document.getElementById('authStep2');
+    const selectedMode=document.querySelector('input[name="mode"]:checked');
+    if(window.currentLoginMode==='offline'&&authStep2&&!authStep2.classList.contains('hidden')&&selectedMode&&selectedMode.value==='online'){
+      return window.canOnlineActivate();
+    }
+    return originalAuthNext.apply(this,arguments);
+  };
+  const originalStartBatch=window.startBatch;
+  window.startBatch=function(){
+    if(window.batchActivationMode==='online'&&!window.canOnlineActivate())return;
+    return originalStartBatch.apply(this,arguments);
+  };
+  const originalRunBatch=window.runBatch;
+  window.runBatch=function(){
+    if(window.batchActivationMode==='online'&&!window.canOnlineActivate())return;
+    return originalRunBatch.apply(this,arguments);
+  };
+  const originalActivateDevice=window.activateDevice;
+  window.activateDevice=function(sn,mode){
+    if(mode==='online'&&!window.canOnlineActivate())return;
+    return originalActivateDevice.apply(this,arguments);
+  };
+})();</script>
+<script>(function(){
+  function setOnlineActivationVisibility(){
+    const offline=window.currentLoginMode==='offline';
+    const onlineBatch=document.getElementById('deviceBatchOnlineBtn');
+    if(onlineBatch)onlineBatch.hidden=offline;
+    document.querySelectorAll('.op.green').forEach(function(button){
+      if((button.getAttribute('onclick')||'').includes("'online'"))button.hidden=offline;
+    });
+    const onlineAuthOption=document.querySelector('input[name="mode"][value="online"]')?.closest('.radio');
+    if(onlineAuthOption){
+      onlineAuthOption.id='onlineAuthOption';
+      onlineAuthOption.hidden=offline;
+    }
+    const onlineAuthInput=document.querySelector('input[name="mode"][value="online"]');
+    if(offline&&onlineAuthInput?.checked){
+      const offlineAuthInput=document.querySelector('input[name="mode"][value="offline"]');
+      if(offlineAuthInput)offlineAuthInput.checked=true;
+      onlineAuthInput.checked=false;
+      document.getElementById('offlineFile')?.classList.remove('hidden');
+    }
+  }
+  window.setOnlineActivationVisibility=setOnlineActivationVisibility;
+  const originalSyncBatchModeUi=window.syncBatchModeUi;
+  if(typeof originalSyncBatchModeUi==='function'){
+    window.syncBatchModeUi=function(){
+      const result=originalSyncBatchModeUi.apply(this,arguments);
+      setOnlineActivationVisibility();
+      return result;
+    };
+  }
+  const originalLogin=window.login;
+  window.login=function(){
+    const result=originalLogin.apply(this,arguments);
+    if(document.getElementById('login').classList.contains('hidden'))setOnlineActivationVisibility();
+    return result;
+  };
+  const originalRenderDevices=window.renderDevices;
+  window.renderDevices=function(){
+    const result=originalRenderDevices.apply(this,arguments);
+    setOnlineActivationVisibility();
+    return result;
+  };
+  new MutationObserver(function(){setOnlineActivationVisibility()}).observe(document.body,{childList:true,subtree:true});
+  setOnlineActivationVisibility();
+})();</script>
+<script>(function(){
+  function selectedOfflineDevices(){
+    return [...document.querySelectorAll('.deviceCheck:checked')].map(function(check){
+      const cells=check.closest('tr')?.querySelectorAll('td')||[];
+      return cells[2]?.textContent.trim()||check.dataset.sn||'';
+    }).filter(Boolean);
+  }
+  function openOfflineActivation(sn){
+    const sns=sn?[sn]:selectedOfflineDevices();
+    if(!sns.length)return toast('请先选择待授权设备');
+    $('offlineActivationFile').value='';
+    syncOfflineFileCard();
+    $('offlineActivationModal').dataset.sns=JSON.stringify(sns);
+    openModal('offlineActivationModal');
+  };
+  window.syncOfflineFileCard=function(){
+    const input=document.getElementById('offlineActivationFile');
+    const chip=document.getElementById('offlineFileChip');
+    const name=document.getElementById('offlineFileName');
+    const file=input&&input.files&&input.files[0];
+    if(name)name.textContent=file?file.name:'';
+    if(chip)chip.classList.toggle('hidden',!file);
+  };
+  window.runOfflineActivation=function(){
+    const file=$('offlineActivationFile').files[0];
+    if(!file)return toast('请上传 .zfx 离线授权文件');
+    if(!/\.zfx$/i.test(file.name))return toast('仅支持 .zfx 离线授权文件');
+    const sns=JSON.parse($('offlineActivationModal').dataset.sns||'[]');
+    const activated=devices.filter(function(item){return sns.includes(item[0]);});
+    activated.forEach(function(item){
+      records.unshift(['AUTH-'+Date.now().toString().slice(-8),item[0],item[1],item[2],new Date().toLocaleTimeString('zh-CN',{hour12:false}),'成功','离线完成']);
+    });
+    devices=devices.filter(function(item){return !sns.includes(item[0]);});
+    $('authorized').textContent=Number($('authorized').textContent)+activated.length;
+    $('sync').textContent=$('authorized').textContent+'/'+$('authorized').textContent;
+    closeModal('offlineActivationModal');
+    renderDevices();
+    toast('离线激活完成，成功 '+activated.length+' 台');
+  };
+  const previousActivateDevice=window.activateDevice;
+  window.activateDevice=function(sn,mode){
+    if(mode==='offline')return openOfflineActivation(sn);
+    return previousActivateDevice.apply(this,arguments);
+  };
+  const previousStartBatch=window.startBatch;
+  window.startBatch=function(){
+    if(window.batchActivationMode==='offline')return openOfflineActivation();
+    return previousStartBatch.apply(this,arguments);
+  };
+})();</script>
+<script id="po-pending-footer-sync-script-final">
+(function(){
+  function syncPendingFooter(){
+    const rowCount=document.querySelectorAll('#deviceRows .deviceCheck').length;
+    document.querySelectorAll('.pending-footer').forEach(function(footer){
+      const count=footer.querySelector('b');
+      if(count&&count.textContent!==String(rowCount))count.textContent=String(rowCount);
+    });
+  }
+  const render=window.renderDevices;
+  if(render){
+    window.renderDevices=function(){
+      const result=render.apply(this,arguments);
+      syncPendingFooter();
+      return result;
+    };
+  }
+  syncPendingFooter();
+  setTimeout(syncPendingFooter,0);
+  new MutationObserver(syncPendingFooter).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
+<style id="po-device-summary-toolbar-style">
+#home .pending-footer{display:none!important}
+#deviceActionBar{align-items:center;flex-wrap:wrap}
+#deviceSummary{display:flex;align-items:center;gap:16px;margin-left:auto;color:#64748b;font-size:14px;white-space:nowrap}
+#deviceSummary b{color:#172033;margin-left:0;font-size:15px}
+@media(max-width:700px){#deviceSummary{width:100%;margin-left:0;justify-content:flex-end}}
+</style>
+<script id="po-device-summary-toolbar-script">
+(function(){
+  const totalDeviceCount=Array.isArray(devices)?devices.length:0;
+  function syncSummary(){
+    const pendingLabel=document.getElementById('devicePendingLabel');
+    const authorizedLabel=document.getElementById('deviceAuthorizedLabel');
+    const pendingText=String(Array.isArray(devices)?devices.length:0);
+    const authorizedText=String(Math.max(0,totalDeviceCount-(Array.isArray(devices)?devices.length:0)));
+    if(pendingLabel&&pendingLabel.textContent!==pendingText)pendingLabel.textContent=pendingText;
+    if(authorizedLabel&&authorizedLabel.textContent!==authorizedText)authorizedLabel.textContent=authorizedText;
+  }
+  window.syncDeviceSummary=syncSummary;
+  function ensureSummary(){
+    const actionRow=document.getElementById('deviceActionBar');
+    if(!actionRow)return;
+    let summary=document.getElementById('deviceSummary');
+    if(!summary){
+      summary=document.createElement('div');
+      summary.id='deviceSummary';
+      summary.innerHTML='<span>待授权 <b id="devicePendingLabel">0</b> 台</span><span>成功授权 <b id="deviceAuthorizedLabel">0</b> 台</span>';
+      actionRow.appendChild(summary);
+    }
+    syncSummary();
+  }
+  const originalOpenModal=window.openModal;
+  if(typeof originalOpenModal==='function')window.openModal=function(){const result=originalOpenModal.apply(this,arguments);syncSummary();return result};
+  const originalCloseModal=window.closeModal;
+  if(typeof originalCloseModal==='function')window.closeModal=function(){const result=originalCloseModal.apply(this,arguments);syncSummary();return result};
+  ensureSummary();
+  new MutationObserver(ensureSummary).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<style id="sidebar-toggle-corner-style">
+/* 折叠按钮跟随页面内容区，内联显示在页面标题左侧 */
+body.side-collapsed .auth-sidebar-toggle svg{transform:rotate(180deg)}
+.side .sidehead .sidebar-toggle{display:none!important}
+.top-title .sidebar-toggle{display:none!important}
+/* 隐藏内容区底部横向滚动 */
+.content{overflow-x:hidden}
+</style>
+<script id="po-device-business-columns-script">
+/* 设备表格新增列：设备名称 / 业务序列号 / 型号名称 / 型号编码（统一插入在「设备 SN」列之后） */
+(function(){
+  var BUSINESS={
+    'V4A2608310001':{name:'装配线终端01',bizSn:'YW2026090001',modelName:'V4 工业触控终端',modelCode:'V4-T101'},
+    'V4A2608310002':{name:'装配线终端02',bizSn:'YW2026090002',modelName:'V4 工业触控终端',modelCode:'V4-T101'},
+    'V4A2608310003':{name:'老化台终端01',bizSn:'YW2026090003',modelName:'V4 工业触控终端',modelCode:'V4-T070'},
+    'V4A2608310004':{name:'测试终端-04',bizSn:'YW2026090004',modelName:'V4 工业触控终端',modelCode:'V4-T101'},
+    'V4A2608310005':{name:'包装区',bizSn:'YW2026090005',modelName:'V4 工业触控终端',modelCode:'V4-T070'},
+    'V4A2608310006':{name:'备用终端',bizSn:'YW2026090006',modelName:'V4 工业触控终端',modelCode:'V4-T101'}
+  };
+  function normSn(raw){
+    var sn=String(raw==null?'':raw).trim();
+    if(sn.charAt(0)==='J'&&/^\d+$/.test(sn.slice(1)))return 'V4A260831'+sn.slice(1);
+    return sn;
+  }
+  function dataFor(sn){
+    if(BUSINESS[sn])return BUSINESS[sn];
+    var m=String(sn).match(/(\d{4})$/),seq=m?parseInt(m[1],10):6;
+    if(!seq||isNaN(seq))seq=6;
+    var wide=seq%2===0;
+    return {name:'跨网段终端'+String(seq).padStart(2,'0'),bizSn:'YW202609'+String(seq).padStart(4,'0'),modelName:wide?'V4 工业触控终端':'V4 工业触控终端',modelCode:wide?'V4-T101':'V4-T070'};
+  }
+  function applyBusinessColumns(){
+    var table=document.querySelector('#home table');
+    if(!table)return;
+    /* 表头：在「设备 SN」列后插入 4 列（幂等） */
+    var headRow=table.querySelector('thead tr');
+    if(headRow){
+      var ths=headRow.querySelectorAll('th'),hasBiz=false,anchor=null;
+      [].forEach.call(ths,function(th){
+        var t=th.textContent.trim();
+        if(t==='设备名称')hasBiz=true;
+        if(t==='设备 SN')anchor=th;
+      });
+      if(!hasBiz&&anchor){
+        ['设备名称','业务序列号','型号名称','型号编码'].forEach(function(label){
+          var th=document.createElement('th');th.textContent=label;
+          if(anchor.nextSibling)anchor.parentNode.insertBefore(th,anchor.nextSibling);
+          else anchor.parentNode.appendChild(th);
+          anchor=th;
+        });
+      }
+    }
+    /* 表体：将 9 列终态行重建为 13 列（在 SN 后插入 4 列，保留既有取值与按钮） */
+    table.querySelectorAll('tbody tr').forEach(function(row){
+      var cells=row.querySelectorAll('td');
+      if(cells.length===1){cells[0].setAttribute('colspan','13');return;}
+      if(cells.length!==9)return;
+      var check=row.querySelector('.deviceCheck');
+      var sn=normSn(check?check.getAttribute('data-sn'):(cells[2]?cells[2].textContent:''));
+      if(!sn)return;
+      var d=dataFor(sn);
+      row.innerHTML='<td>'+cells[0].innerHTML+'</td>'
+        +'<td>'+cells[1].innerHTML+'</td>'
+        +'<td>'+cells[2].innerHTML+'</td>'
+        +'<td>'+d.name+'</td><td>'+d.bizSn+'</td><td>'+d.modelName+'</td><td>'+d.modelCode+'</td>'
+        +'<td>'+cells[3].innerHTML+'</td>'
+        +'<td>'+cells[4].innerHTML+'</td>'
+        +'<td>'+cells[5].innerHTML+'</td>'
+        +'<td>'+cells[6].innerHTML+'</td>'
+        +'<td><button class="op hardware-op" onclick="downloadDeviceHardware(\''+sn+'\')">下载</button></td>'
+        +'<td><button class="op log-op" onclick="downloadDeviceLog(\''+sn+'\')">日志下载</button><button class="op green" onclick="activateDevice(\''+sn+'\',\'online\')">在线激活</button><button class="op orange" onclick="activateDevice(\''+sn+'\',\'offline\')">离线激活</button></td>';
+    });
+  }
+  window.applyDeviceBusinessColumns=applyBusinessColumns;
+  /* 渲染后统一补齐：幂等。任何脚本重渲染（搜索/重置/跨网段扫描/激活/分页等）都会重建表格，
+     仅靠包 renderDevices + 定时触发会被异步/Observer 渲染覆盖，故再用 MutationObserver 兜底，
+     DOM 结构一变就重补一次；已为 13 列的行/已含新列的表头会直接跳过，不会重复插入。 */
+  var boScheduled=false;
+  function scheduleBusinessApply(){
+    if(boScheduled)return;boScheduled=true;
+    setTimeout(function(){boScheduled=false;try{applyBusinessColumns();}catch(e){}},30);
+  }
+  var boInstalled=false;
+  function startObserver(){
+    if(boInstalled)return;boInstalled=true;
+    try{
+      var target=document.querySelector('#home')||document.body||document.documentElement;
+      if(target&&window.MutationObserver){
+        new MutationObserver(scheduleBusinessApply).observe(target,{childList:true,subtree:true});
+      }
+    }catch(e){}
+    scheduleBusinessApply();
+  }
+  var installed=false;
+  function install(){
+    if(installed)return;installed=true;
+    var prev=window.renderDevices;
+    if(typeof prev==='function'){
+      window.renderDevices=function(){
+        var r=prev.apply(this,arguments);
+        scheduleBusinessApply();
+        return r;
+      };
+    }
+    scheduleBusinessApply();
+  }
+  /* 等待 po-network-config-btn-script（setTimeout 100ms 的 fixTableRows）完成后再接管 */
+  setTimeout(install,160);
+  setTimeout(startObserver,160);
+  window.addEventListener('load',function(){setTimeout(function(){install();startObserver();scheduleBusinessApply();},200);});
+})();
+</script>
+<script id="po-device-table-final-renderer">
+/* 设备表格唯一权威渲染器：
+   标准 13 列 = 勾选 | IP 地址 | 设备 SN | 设备名称 | 业务序列号 | 型号名称 | 型号编码 | CPUID | 应用版本 | 系统版本 | 授权状态 | 硬件信息 | 操作。
+   直接由 devices + 各数据映射整行生成，不再依赖历史补丁按列数猜测重建（那会导致 IP/SN/版本/CPUID 整体错位）。
+   并通过 MutationObserver 自愈：任何旧脚本再次改写表格，都会被纠正回标准 13 列。 */
+(function(){
+  var IP_MAP={V4A2608310001:'192.168.10.101',V4A2608310002:'192.168.10.102',V4A2608310003:'192.168.10.103',V4A2608310004:'192.168.10.104',V4A2608310005:'192.168.10.105',V4A2608310006:'192.168.10.106'};
+  var BUSINESS={
+    'V4A2608310001':{name:'装配线终端01',bizSn:'YW2026090001',modelName:'V4 工业触控终端',modelCode:'V4-T101'},
+    'V4A2608310002':{name:'装配线终端02',bizSn:'YW2026090002',modelName:'V4 工业触控终端',modelCode:'V4-T101'},
+    'V4A2608310003':{name:'老化台终端01',bizSn:'YW2026090003',modelName:'V4 工业触控终端',modelCode:'V4-T070'},
+    'V4A2608310004':{name:'测试终端-04',bizSn:'YW2026090004',modelName:'V4 工业触控终端',modelCode:'V4-T101'},
+    'V4A2608310005':{name:'包装区',bizSn:'YW2026090005',modelName:'V4 工业触控终端',modelCode:'V4-T070'},
+    'V4A2608310006':{name:'备用终端',bizSn:'YW2026090006',modelName:'V4 工业触控终端',modelCode:'V4-T101'}
+  };
+  var HEAD=['<th><input id="selectAll" type="checkbox" onchange="toggleAll(this)"></th>','<th>IP 地址</th>','<th>设备 SN</th>','<th>设备名称</th>','<th>业务序列号</th>','<th>型号名称</th>','<th>型号编码</th>','<th>CPUID</th>','<th>应用版本</th>','<th>系统版本</th>','<th>授权状态</th>','<th>硬件信息</th>','<th>操作</th>'];
+  function normSn(raw){
+    var sn=String(raw==null?'':raw).trim();
+    if(sn.charAt(0)==='J'&&/^\d+$/.test(sn.slice(1)))return 'V4A260831'+sn.slice(1);
+    return sn;
+  }
+  function businessFor(sn){
+    if(BUSINESS[sn])return BUSINESS[sn];
+    var m=String(sn).match(/(\d{4})$/),seq=m?parseInt(m[1],10):6;
+    if(!seq||isNaN(seq))seq=6;
+    var wide=seq%2===0;
+    return {name:'跨网段终端'+String(seq).padStart(2,'0'),bizSn:'YW202609'+String(seq).padStart(4,'0'),modelName:'V4 工业触控终端',modelCode:wide?'V4-T101':'V4-T070'};
+  }
+  function versionFor(sn){return (window.deviceVersionData||{})[sn]||{appVersion:'-',systemVersion:'-'};}
+  function cpuidFor(sn){return 'CPUID-'+sn.slice(-4);}
+  function fieldValue(id){var el=document.getElementById(id);return ((el&&el.value)||'').trim().toLowerCase();}
+  function match(value,query){return !query||String(value==null?'':value).toLowerCase().includes(query);}
+  function ipNumber(ip){return String(ip).split('.').reduce(function(n,x){return n*256+Number(x)},0)>>>0;}
+  function validIp(ip){return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)&&String(ip).split('.').every(function(x){return Number(x)<=255});}
+  function inCidr(ip,cidr){
+    var parts=String(cidr||'').trim().split('/'),base=parts[0],bits=Number(parts[1]);
+    if(!validIp(ip)||!validIp(base)||!Number.isInteger(bits)||bits<0||bits>32)return false;
+    var mask=bits===0?0:(0xffffffff<<(32-bits))>>>0;
+    return (ipNumber(ip)&mask)===(ipNumber(base)&mask);
+  }
+  function inRange(ip,start,end){return validIp(ip)&&validIp(start)&&validIp(end)&&ipNumber(ip)>=ipNumber(start)&&ipNumber(ip)<=ipNumber(end);}
+  function networkMode(){
+    var active=document.querySelector('#networkScopeToggle button.active');
+    return active&&active.dataset.mode==='other'?'other':'current';
+  }
+  function inAllowedNetwork(ip){
+    if(networkMode()==='current'){
+      var input=document.getElementById('singleNetworkInput');
+      return inCidr(ip,(input&&input.value)||'192.168.10.0/24');
+    }
+    var rangeRows=document.querySelectorAll('#networkIpList .network-ip-row');
+    if(!rangeRows.length)return true;
+    return [].some.call(rangeRows,function(row){
+      var start=row.querySelector('.networkStartIp'),end=row.querySelector('.networkEndIp');
+      return inRange(ip,start&&start.value.trim(),end&&end.value.trim());
+    });
+  }
+  function buildRows(){
+    var source=(typeof devices!=='undefined'&&Array.isArray(devices))?devices.slice():[];
+    var snQuery=fieldValue('deviceSnQuery'),ipQuery=fieldValue('deviceIpQuery'),cpuidQuery=fieldValue('deviceCpuidQuery');
+    var appQuery=fieldValue('deviceAppVersionQuery'),systemQuery=fieldValue('deviceSystemVersionQuery'),authQuery=fieldValue('deviceAuthStatusQuery');
+    var companyQuery=fieldValue('deviceCompanyQuery'),poQuery=fieldValue('devicePoQuery');
+    var checked={};
+    document.querySelectorAll('#deviceRows .deviceCheck:checked').forEach(function(c){checked[c.getAttribute('data-sn')]=true;});
+    var filtered=source.filter(function(row){
+      var sn=normSn(row[0]),ip=IP_MAP[sn]||'',version=versionFor(sn);
+      return inAllowedNetwork(ip)
+        &&match(row[0],snQuery)&&match(ip,ipQuery)&&match(cpuidFor(sn),cpuidQuery)
+        &&match(version.appVersion,appQuery)&&match(version.systemVersion,systemQuery)&&match('待授权',authQuery)
+        &&match(row[1],companyQuery)&&match(row[2],poQuery);
+    });
+    var html=filtered.map(function(row){
+      var sn=normSn(row[0]),ip=IP_MAP[sn]||'',biz=businessFor(sn),version=versionFor(sn);
+      return '<tr>'
+        +'<td><input class="deviceCheck" data-sn="'+sn+'" type="checkbox"'+(checked[sn]?' checked':'')+'></td>'
+        +'<td>'+ip+'</td>'
+        +'<td><b>'+sn+'</b></td>'
+        +'<td>'+biz.name+'</td>'
+        +'<td>'+biz.bizSn+'</td>'
+        +'<td>'+biz.modelName+'</td>'
+        +'<td>'+biz.modelCode+'</td>'
+        +'<td>'+cpuidFor(sn)+'</td>'
+        +'<td><span class="version-value">'+version.appVersion+'</span></td>'
+        +'<td>'+version.systemVersion+'</td>'
+        +'<td><span class="tag wait">待授权</span></td>'
+        +'<td><button class="op hardware-op" onclick="downloadDeviceHardware(\''+sn+'\')">下载</button></td>'
+        +'<td><button class="op log-op" onclick="downloadDeviceLog(\''+sn+'\')">日志下载</button><button class="op green" onclick="activateDevice(\''+sn+'\',\'online\')">在线激活</button><button class="op orange" onclick="activateDevice(\''+sn+'\',\'offline\')">离线激活</button></td>'
+        +'</tr>';
+    }).join('');
+    return {html:html||'<tr><td colspan="13" class="empty">暂无匹配设备</td></tr>',count:filtered.length};
+  }
+  var lastHtml=null;
+  function renderDevices(){
+    var table=document.querySelector('#home table');
+    if(!table)return;
+    var headRow=table.querySelector('thead tr');
+    if(!headRow){table.insertBefore(document.createElement('thead'),table.querySelector('tbody'));headRow=table.querySelector('thead tr');}
+    if(headRow.querySelectorAll('th').length!==13)headRow.innerHTML=HEAD.join('');
+    var built=buildRows();
+    var body=document.getElementById('deviceRows');
+    if(body&&body.innerHTML!==built.html)body.innerHTML=built.html;
+    lastHtml=built.html;
+    var pending=document.getElementById('pending');if(pending)pending.textContent=built.count;
+    var pendingLabel=document.getElementById('pendingLabel');if(pendingLabel)pendingLabel.textContent=built.count;
+    document.querySelectorAll('[data-head-total="home"]').forEach(function(b){b.textContent=built.count;});
+    if(typeof window.setOnlineActivationVisibility==='function')window.setOnlineActivationVisibility();
+  }
+  window.renderDevices=renderDevices;
+  /* 自愈：旧补丁若再次改写表格（内容与标准渲染不一致），按当前筛选条件重渲成标准 13 列 */
+  var healScheduled=false;
+  function scheduleHeal(){
+    if(healScheduled)return;healScheduled=true;
+    setTimeout(function(){
+      healScheduled=false;
+      var body=document.getElementById('deviceRows');
+      if(!body||body.innerHTML===lastHtml)return;
+      renderDevices();
+    },30);
+  }
+  var rowsEl=document.getElementById('deviceRows');
+  if(rowsEl&&window.MutationObserver)new MutationObserver(scheduleHeal).observe(rowsEl,{childList:true});
+  renderDevices();
+  window.addEventListener('load',renderDevices);
+})();
+</script>
+<style id="po-device-selection-style">
+#deviceSelectionBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+#deviceSelectionBar .sel-badge{font-size:14px}
+#deviceSelectionBar .sel-badge b{color:#4f46e5;font-size:15px;margin:0 2px}
+</style>
+<script id="po-device-selection-counter">
+(function(){
+  function ensureBar(){
+    var bar=document.getElementById('deviceSelectionBar');
+    if(!bar){
+      bar=document.createElement('div');
+      bar.id='deviceSelectionBar';
+      bar.innerHTML='<span class="sel-badge" hidden>已选择 <b class="sel-num">0</b> 台设备</span>';
+      var actionRow=document.getElementById('deviceActionBar');
+      if(actionRow&&actionRow.parentNode){actionRow.parentNode.insertBefore(bar,actionRow.nextSibling);}
+      else{
+        var toolbar=document.querySelector('#home .toolbar');
+        if(toolbar&&toolbar.parentNode)toolbar.parentNode.insertBefore(bar,toolbar.nextSibling);
+        else{
+          var body=document.getElementById('deviceRows');
+          if(body&&body.closest('.panelbody'))body.closest('.panelbody').insertBefore(bar,body.closest('.panelbody').querySelector('table'));
+        }
+      }
+    }
+    return bar;
+  }
+  function update(){
+    var boxes=[].slice.call(document.querySelectorAll('#deviceRows .deviceCheck'));
+    var checked=boxes.filter(function(c){return c.checked;}).length;
+    var bar=ensureBar();
+    var badge=bar.querySelector('.sel-badge');
+    badge.querySelector('.sel-num').textContent=checked;
+    badge.hidden=checked<2;
+    var all=document.getElementById('selectAll');
+    if(all){
+      all.checked=boxes.length>0&&checked===boxes.length;
+      all.indeterminate=checked>0&&checked<boxes.length;
+    }
+  }
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(!t)return;
+    if(t.id==='selectAll'){
+      var on=t.checked;
+      document.querySelectorAll('#deviceRows .deviceCheck').forEach(function(c){c.checked=on;});
+      update();
+    }else if(t.classList&&t.classList.contains('deviceCheck')){
+      update();
+    }
+  });
+  var rows=document.getElementById('deviceRows');
+  if(rows&&window.MutationObserver)new MutationObserver(update).observe(rows,{childList:true});
+  update();
+  window.addEventListener('load',update);
+})();
+</script>
+<script id="po-qa-sidebar-toggle-script">
+(function(){
+  setTimeout(function(){
+  document.querySelectorAll('.top-title .sidebar-toggle,.auth-sidebar-toggle').forEach(function(button){button.remove()});
+  const oldToggle=document.getElementById('sidebarToggle');
+  if(oldToggle)oldToggle.remove();
+  const toggle=document.createElement('button');
+  toggle.id='sidebarToggle';
+  toggle.className='sidebar-toggle';
+  toggle.type='button';
+  toggle.setAttribute('aria-label','折叠侧边栏');
+  toggle.title='折叠侧边栏';
+  toggle.onclick=window.toggleSidebar;
+  toggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4v16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  document.body.appendChild(toggle);
+  },0);
+})();
+</script>
+<style id="po-qa-sidebar-toggle-style">
+body{--side-w:218px}.sidebar-toggle{position:fixed;left:calc(var(--side-w) + 14px);bottom:40px;z-index:30;width:28px;height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#64748b;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px #1e293b1f;transition:color .2s ease,background .2s ease,left .2s ease}.sidebar-toggle:hover{color:var(--blue);background:var(--blue2)}.sidebar-toggle svg{width:15px;height:15px}body.side-collapsed .sidebar-toggle{left:14px}body.window-minimized .sidebar-toggle{display:none}
+</style>

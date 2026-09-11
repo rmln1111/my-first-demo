@@ -1,0 +1,6 @@
+*.log
+.chrome-*/
+.zcode/
+node_modules/
+dist/
+.__check.js

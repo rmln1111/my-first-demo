@@ -1,0 +1,724 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工程宝</title>
+<style>
+#newSrvM .new-srv-modal{width:min(760px,calc(100vw - 32px));background:#fff;border:1px solid #dfe3e8;border-radius:10px;box-shadow:0 18px 50px #1f293733}
+#newSrvM .new-srv-head{height:58px;padding:0 24px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;font-size:20px;font-weight:700}
+#newSrvM .new-srv-body{padding:0;max-height:68vh;overflow:auto;background:#fff}
+#newSrvM .new-srv-section{background:#fff;border:0;border-radius:0;overflow:hidden}
+#newSrvM .new-srv-row{min-height:76px;padding:16px 22px;display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;border-bottom:1px solid #eaecf0}
+#newSrvM .new-srv-row:last-child{border-bottom:0}
+#newSrvM .new-srv-row label{font-size:16px;font-weight:600;color:#1f2937}
+#newSrvM .new-srv-row small{display:block;margin-top:5px;color:#98a2b3;font-size:12px;font-weight:400}
+#newSrvM .new-srv-foot{height:68px;padding:0 24px;border-top:1px solid #e5e7eb;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+#newSrvM .new-srv-foot .btn{min-width:100px;background:#fff;color:#344054;border-color:#d0d5dd}
+#newSrvM .new-srv-foot .btn.primary{background:#20a464;border-color:#20a464;color:#fff}
+#newSrvM .new-srv-inline{display:flex;gap:12px}.new-srv-inline input:first-child{flex:1}.new-srv-inline input:last-child{max-width:120px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:#1f2937;font:14px "Microsoft YaHei","Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+.hidden{display:none!important}
+:root{--p:#1677ff;--line:#e5e7eb;--sub:#667085;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+
+/* 椤堕儴鏍囬鏍?/ 底部状态栏（与 OM、QA 等页面一致） */
+.bar{height:36px;flex:0 0 36px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#f5f7fb;border-bottom:1px solid #e5eaf2;color:#334155}
+.logo{width:28px;height:28px;border-radius:7px;font-size:12px;display:flex;align-items:center;justify-content:center;background:var(--p);color:#fff;font-weight:800;box-shadow:0 3px 8px #1677ff33}
+.app-title b{font-size:13px;font-weight:600}
+.window-controls{margin-left:auto;display:flex;align-items:center;height:100%}
+.window-control{width:42px;height:100%;border:0;background:transparent;color:#47758d;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center}
+.window-control:hover{background:#d9edf6;color:#0f4c6c}
+.window-control.close:hover{background:#ef4444;color:#fff}
+.app-footer{height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;background:#fff;border-top:1px solid #e5eaf2;color:#718096;font-size:12px}
+body.window-minimized .stage,body.window-minimized .app-footer{display:none}
+body.window-minimized{min-height:36px;height:36px}
+body.window-maximized{position:fixed;inset:0;min-height:100vh;z-index:25}
+
+/* 阶段切换：服务器选择 鈫?登录 鈫?涓诲簲鐢?*/
+.stage{flex:1;min-height:0;display:none;width:100%}
+.stage.active{display:flex}
+.selWrap{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);min-height:0;transition:grid-template-columns .2s}
+.selWrap.withLogin{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.stageMain{min-width:0;overflow:auto}
+.loginPanel{min-width:0;background:#fff;border-left:1px solid var(--line);padding:30px 36px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.loginPanel h2{font-size:24px;margin:0 0 8px;color:#1f2937}
+.loginPanel>p{color:var(--sub);margin:0 0 30px;font-size:13px}
+.loginPanel .field{margin-bottom:18px}
+.lpRemember{display:flex;align-items:center;gap:6px;font-size:13px;color:#475467;margin-bottom:22px;cursor:pointer;user-select:none}
+.lpRemember input{margin:0}
+.loginPanel .btn.primary{height:42px;font-size:15px;letter-spacing:6px;background:#1677ff;border-color:#1677ff}
+
+/* 服务器ㄩ€夋嫨鍗＄墖锛堝弬鑰冨浘椋庢牸锛?*/
+.srvCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.srvCard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.srvCard.picked{border-color:var(--p);box-shadow:0 0 0 3px #1677ff1a}
+.srvCard .nm{display:flex;align-items:center;gap:10px}
+.srvCard .nm b{font-size:16px}
+.srvCard .meta{color:var(--sub);font-size:13px;line-height:1.7}
+.srvCard .ops{display:flex;align-items:center;margin-top:8px}
+.srvCard .ops .btn{}
+
+/* 琛ㄥ崟涓庢寜閽?*/
+.field{margin-bottom:13px}
+.field label{display:block;margin-bottom:6px;color:#475467;font-size:13px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d8dde5;border-radius:7px;padding:9px 10px;outline:0}
+.field input,.field select{height:38px}
+.req:before{content:"*";color:var(--bad);margin-right:3px}
+.btn{height:36px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 14px;cursor:pointer}
+.btn.primary{background:var(--p);border-color:var(--p);color:#fff}
+.btn.sm{height:30px;padding:0 10px;font-size:12px}
+.btn.block{width:100%}
+
+/* 涓诲簲鐢ㄦ鏋?*/
+.app{flex:1;min-width:0;display:flex}
+.side{flex:0 0 auto;background:#fff;border-right:1px solid var(--line);padding:15px 14px;display:flex;flex-direction:column;gap:14px}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{height:40px;padding:0 16px;border:0;background:transparent;border-radius:9px;color:#667085;cursor:pointer;white-space:nowrap}
+.nav button.active{background:#eef6ff;color:var(--p);font-weight:700}
+.sidebar-account{position:relative;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.sidebar-account-main{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 6px;border-radius:9px}
+.sidebar-account-main:hover{background:#f8fafc}
+.sidebar-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#e8f1ff;color:var(--p);font-size:11px;font-weight:700}
+.sidebar-account-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.sidebar-account-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#344054;font-weight:600}
+.sidebar-account-menu{position:absolute;left:6px;right:6px;bottom:45px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #1f29371a}
+.sidebar-account-menu button{width:100%;height:34px;border:0;border-radius:6px;background:transparent;text-align:left;padding:0 10px;color:#344054;cursor:pointer}
+.sidebar-account-menu button:hover{background:#f2f4f7}
+/* 鏈嶅姟绠＄悊瀛愰〉绛?*/
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.subtab{height:38px;padding:0 16px;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;color:#667085;cursor:pointer;font-size:13px;margin-bottom:-1px}
+.subtab:hover{color:var(--p)}
+.subtab.active{color:var(--p);font-weight:700;border-bottom-color:var(--p)}
+.main{position:relative;flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px}
+.top h3{margin:0}
+.top small{display:block;color:#98a2b3;margin-top:3px}
+.topright{margin-left:auto;display:flex;align-items:center;gap:10px}
+.status{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+.content{padding:20px 22px 30px;overflow:auto}
+.side-toggle{position:absolute;left:22px;bottom:18px;z-index:5;width:34px;height:34px;padding:0;display:grid;place-items:center}
+.side-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.page{display:none}.page.active{display:block}
+.page .panelhead,.page .panelbody{padding-left:0;padding-right:0}
+.head{display:flex;align-items:flex-start;margin-bottom:15px}
+.page > .head{min-height:72px;align-items:flex-start;justify-content:flex-start;text-align:left;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.head h1{font-size:22px;margin:0 0 5px}
+.head p{margin:0;color:var(--sub);font-size:12px}
+.actions{margin-left:auto;display:flex;gap:8px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:13px}
+.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:10px}
+.metric{padding:14px 15px}
+.metric span{font-size:12px;color:var(--sub)}
+.metric b{display:block;font-size:22px;margin-top:6px}
+.panel{overflow:hidden}
+#svc-backup > .backup-panel{border:0;border-radius:0}
+#svc-backup .panelbody{padding-left:0;padding-right:0}
+#svc-backup .panelhead{border-bottom:0;gap:8px;padding:18px 0 6px}
+#pgDeploy > .panel{border:0;border-radius:0}
+#svc-backup .backup-return-row{display:flex;align-items:center;padding:12px 0 15px;margin:0;border-top:0}
+#backupReturnBtn{align-items:center;justify-content:center;text-align:center;border:1px solid #d0d5dd}
+.svc-pane#svc-upload > .panel{border:0;border-radius:0}
+.file-manager{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:520px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;color:#344054}.file-tree{border-right:1px solid #e5e7eb;background:#f8fafc;padding:14px 10px}.file-tree-title{font-weight:700;padding:8px 10px 14px;color:#1f2937}.tree-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:6px;font-size:13px;cursor:pointer}.tree-item:hover,.tree-item.active{background:#e8f1ff;color:#1677ff}.tree-item .folder{color:#eab308}.file-manager-main{min-width:0;background:#fff}.file-toolbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #e5e7eb}.file-path{flex:1;background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;color:#667085;font-size:13px}.file-toolbar .btn{height:32px}.file-upload-area{padding:22px 20px}.file-upload-area .upload-zone{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fbff;border:1px dashed #cbdff2}.file-upload-area .field{margin-bottom:14px}.file-list-empty{padding:30px;text-align:center;color:#98a2b3;font-size:13px}
+.folder-context-menu{position:fixed;z-index:10000;display:none;min-width:112px;padding:5px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,.14)}.folder-context-menu.show{display:block!important;visibility:visible!important}.folder-context-menu button{display:block!important;visibility:visible!important;width:100%;padding:8px 12px;border:0;border-radius:5px;background:transparent;text-align:left;color:#344054;font-size:13px;cursor:pointer}.folder-context-menu button:hover{background:#f2f6fc;color:var(--p)}.folder-context-menu button:last-child{color:var(--bad)}
+.panelhead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.panelhead b{font-size:14px}
+.panelbody{padding:15px}
+
+/* 琛ㄦ牸涓庢爣绛?*/
+table{width:100%;border-collapse:collapse}
+th{height:39px;background:#f8fafc;text-align:left;padding:0 10px;font-size:12px;color:#667085;border-bottom:1px solid var(--line)}
+td{height:47px;padding:7px 10px;border-bottom:1px solid #edf0f3;font-size:12px}
+.tag{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px}
+.ok{background:#f0fdf4;color:var(--ok)}.warn{background:#fff7ed;color:var(--warn)}
+.bad{background:#fef2f2;color:var(--bad)}.blue{background:#eef6ff;color:var(--p)}
+.gray{background:#f1f5f9;color:#64748b}
+.op{border:0;background:none;color:var(--p);padding:0;margin-right:9px;cursor:pointer}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:13px}
+.note{padding:11px 12px;background:#eef6ff;border-left:3px solid var(--p);font-size:12px;color:#48698f}
+.upgrade-upload-zone{display:flex!important;align-items:center;justify-content:center;gap:12px;min-height:94px;padding:16px 20px;border:1px dashed #b8c5d8;border-radius:10px;background:#fbfcfe;color:#1f2937;cursor:pointer;transition:border-color .2s,background .2s}.upgrade-upload-zone:hover,.upgrade-upload-zone.is-dragover{border-color:#7c8cff;background:#f7f8ff}.upgrade-upload-zone input{display:none}.upgrade-upload-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:#eef2ff;color:#5b6cff;flex:0 0 auto}.upgrade-upload-copy{text-align:left}.upgrade-upload-copy b{display:block;font-size:14px;line-height:20px}.upgrade-upload-copy small{display:block;margin-top:2px;color:#94a3b8;font-size:12px;line-height:18px}.upgrade-upload-file{display:block;margin-top:8px;color:#667085;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upload-zone{background:#f8fcff;padding:28px;text-align:center;color:#64748b}.upload-zone strong{display:block;color:#1677ff;font-size:16px;margin:8px 0}.upload-zone input{display:none}.upload-icon{font-size:30px;color:#1697c9}.progress{height:6px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#1697c9;width:0;transition:width .3s}.terminal{background:#101828;color:#d1d5db;border-radius:8px;padding:14px;font:13px/1.7 Consolas,monospace;height:310px;overflow:auto;white-space:pre-wrap}.terminal-form{margin-top:10px}.terminal-form input{box-sizing:border-box;width:100%;background:#101828;color:#fff;border:1px solid #344054;border-radius:6px;padding:9px}.terminal-hint{margin:6px 10px 0;color:#94a3b8;font-size:12px;line-height:1.5}.subpage-actions{margin-left:auto;display:flex;gap:8px}
+
+/* 椤靛ご涓庢祦绋嬭兌鍥婏紙鍙傝€冨浘椋庢牸锛?*/
+.head{display:flex;flex-direction:column;gap:12px;position:relative}
+.head h1{font-size:24px;margin:0}
+.head p{margin:0;color:var(--sub);font-size:13px;line-height:1.6}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.chip{padding:8px 13px;border:1px solid #cfe0ff;border-radius:8px;background:#fff;font-size:13px;color:#48698f}
+.flow>span{color:#98a2b3;font-size:13px}
+
+/* 娴佺▼鍥撅紙工程宝?鈫?部署系统/更新版本/下载日志/鏃ュ織鍒嗘瀽锛?*/
+.flowmap{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 20px;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:0;overflow:auto}
+.fnode{width:150px;height:52px;background:#eef2ff;border:2px solid #4a6cf7;color:#1f2a5e;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.fbranch{display:flex;flex-direction:column;gap:14px}
+.fbranch .fnode{clip-path:none;width:130px;height:40px;font-size:13px}
+.farrow{width:46px;height:2px;background:#adb5bd;flex:none;position:relative}
+.farrow:after{content:"";position:absolute;right:0;top:-4px;border:5px solid transparent;border-left-color:#adb5bd}
+
+/* 弹窗 / 提示 */
+.modalMask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:99}
+.modalMask.show{display:block}
+.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:650px;max-height:86vh;background:#fff;border-radius:11px;overflow:hidden}
+.modalHead,.modalFoot{padding:13px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.modalFoot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;gap:8px}
+.modalBody{padding:17px;max-height:65vh;overflow:auto}
+.deploy-modal{width:min(820px,calc(100vw - 32px))}.deploy-modal .modalBody{background:#f8fafc}.deploy-section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}.deploy-section h3{font-size:14px;margin:0 0 14px}.deploy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.deploy-grid .field{margin:0}.deploy-grid .wide{grid-column:1/-1}.deploy-switch{display:flex;align-items:center;justify-content:space-between;border:1px solid #e5e7eb;border-radius:8px;padding:11px 12px}.deploy-switch small{display:block;color:#98a2b3;margin-top:3px}.deploy-switch input{width:18px;height:18px;accent-color:var(--p)}.compose-editor{width:100%;min-height:190px;resize:vertical;background:#101828;color:#d1d5db;border:1px solid #344054;border-radius:8px;padding:12px;font:12px/1.6 Consolas,monospace}@media(max-width:640px){.deploy-grid{grid-template-columns:1fr}.deploy-grid .wide{grid-column:auto}}
+.close{margin-left:auto;border:0;background:none;font-size:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 17px}
+.full{grid-column:1/-1}
+.toast{display:none;position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:8px;z-index:999}
+.toast.show{display:block}
+.account-modal{width:min(1056px,calc(100vw - 32px));height:min(727px,calc(100vh - 32px));background:#fff;border:1px solid #dfe3e8;box-shadow:0 18px 50px #1f293733}
+.account-modal .modalHead{height:58px;padding:0 24px;background:#fff;border-bottom:1px solid #e5e7eb;font-size:21px;justify-content:center}
+.account-modal .modalHead .close{position:absolute;right:20px;color:#475467;font-size:30px;line-height:1}
+.account-modal .modalBody{height:calc(100% - 118px);max-height:none;padding:24px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;background:#fafafa}
+.account-nav{border-right:1px solid #e5e7eb;padding:8px 16px 8px 0}.account-nav button{width:100%;height:48px;border:0;background:transparent;color:#667085;border-radius:8px;text-align:left;padding:0 16px;font-weight:600;font-size:16px;cursor:pointer}.account-nav button.active,.account-nav button:hover{background:#eef6ff;color:#1677ff}
+.account-form{border:1px solid #e5e7eb;border-radius:12px;overflow:auto;background:#fff}.account-form .account-section{border-bottom:1px solid #eaecf0}.account-form .account-section:last-child{border-bottom:0}.account-row{min-height:78px;display:grid;grid-template-columns:220px minmax(220px,1fr);align-items:center;gap:24px;padding:16px 24px}.account-row label{font-size:16px;font-weight:600}.account-row small{display:block;color:#98a2b3;font-size:12px;font-weight:400;margin-top:6px}.account-modal .field{margin:0}.account-modal .field input,.account-modal .field select,.account-modal .field textarea{background:#fff;border-color:#d8dde5;color:#1f2937;border-radius:8px}.account-modal .modalFoot{height:60px;padding:0 24px;background:#fff;border-top:1px solid #e5e7eb}.account-modal .modalFoot .btn{background:#fff;color:#344054;border-color:#d0d5dd;min-width:112px}.account-modal .modalFoot .btn.primary{background:#20a464;border-color:#20a464;color:#fff}
+.account-inline{display:flex;gap:12px}.account-inline input:first-child{flex:1}
+@media(max-width:720px){.account-modal .modalBody{grid-template-columns:1fr}.account-nav{border-right:0;border-bottom:1px solid #3a3a3a;padding:0 0 12px;display:flex;gap:8px}.account-nav button{height:40px;font-size:13px}.account-row{grid-template-columns:1fr;gap:8px}}
+@media(max-width:1000px){.summary{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.selWrap.withLogin{grid-template-columns:1fr}.loginPanel{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<style>
+.nav-legacy{display:none}.nav-new{display:flex;flex-direction:column;gap:4px}
+.file-path{font-size:12px;color:#667085;display:block;margin-top:3px}
+.file-manager-divider{display:none;height:1px;background:var(--line);margin:-15px 0 14px}
+.file-explorer{height:clamp(440px,calc(100vh - 220px),680px);min-height:0;margin-bottom:20px}
+.file-explorer .file-tree{height:100%;min-height:0}
+.explorer-main,.file-view,.explorer-terminal{height:100%;min-height:0}
+.file-view{display:grid;grid-template-rows:minmax(0,1fr)}
+.explorer-terminal{height:100%;min-height:0;align-self:stretch}
+.explorer-terminal .panelbody{height:100%;min-height:0;display:flex;flex-direction:column}
+.explorer-terminal .terminal{height:100%;min-height:0}
+.explorer-terminal .terminal{flex:1;height:auto!important}
+.file-management-only .subtabs,.file-management-only #svc-accounts,.file-management-only #svc-backup,.file-management-only #svc-terminal,.file-management-only #svc-logs{display:none!important}.file-management-only #svc-upload{display:block!important}
+.file-explorer{position:relative;height:680px;min-height:320px;background:#fff;overflow:hidden}.file-explorer .file-tree{box-sizing:border-box;position:absolute;top:0;bottom:0;left:0;width:230px;height:100%;min-height:0;overflow-y:auto}.explorer-main{box-sizing:border-box;position:absolute;top:0;right:0;bottom:0;left:230px;width:auto;height:100%;min-width:0;min-height:0;padding:0 16px;background:#fff;overflow:hidden}.file-view{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}.file-view-head{display:none}.file-content{display:none;flex:0 0 120px;background:#f8fafc;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;padding:14px 0;overflow:auto;color:#334155;font:13px/1.7 Consolas,monospace;white-space:pre-wrap}.file-content.show{display:block}.explorer-terminal{min-height:0;height:100%;flex:1;border:0;border-radius:0;box-shadow:none}.explorer-terminal .panelhead{display:none}.explorer-terminal .panelbody{padding:0}.explorer-terminal .terminal{height:100%;min-height:0;border-radius:8px;padding:14px;outline:0}.explorer-terminal .terminal-form{display:block}.tree-item.file{padding-left:30px}.tree-item.file .file-icon{color:#64748b}.tree-icon{width:16px;height:16px;display:block;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.folder-icon{width:17px;height:17px;color:#eab308}.tree-item.file .tree-icon{color:#64748b}
+.tree-folder-toggle{width:16px;height:16px;padding:0;border:0;background:transparent;color:#667085;font-size:14px;line-height:16px;cursor:pointer}.tree-folder-toggle:focus-visible{outline:2px solid #1677ff;outline-offset:1px}.tree-folder-children.is-collapsed{display:none}
+.file-management-only #svc-upload .file-explorer{position:relative!important;height:680px!important;min-height:680px!important}.file-management-only #svc-upload .file-explorer>.file-tree{position:absolute!important;top:0!important;right:auto!important;bottom:0!important;left:0!important;width:230px!important;height:100%!important}.file-management-only #svc-upload .file-explorer>.explorer-main{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:230px!important;width:auto!important;height:100%!important;margin:0!important}
+#svcActions button[onclick*="startUpgrade"]{display:none}
+/* 缁堢杈撳叆鍖猴細鍙傝€?SSH 终端的深色提示符布局 */
+.terminal{background:#0d1117;color:#d1d5db}
+.terminal-form{display:flex;align-items:center;gap:7px;margin-top:8px;color:#d1d5db;font:13px/1.7 Consolas,monospace}
+.terminal-form:before{content:'$';color:#54d68b}
+.terminal-form input{box-sizing:border-box;flex:1;min-width:0;background:transparent;color:#f8fafc;border:0;border-radius:0;padding:0;outline:0;font:inherit}
+.terminal-hint{display:none}
+.explorer-terminal .terminal-form{display:none}
+.explorer-terminal .panelbody{position:relative;height:100%;min-height:220px}
+.explorer-terminal .terminal{height:100%;min-height:0;padding-bottom:42px}
+.explorer-terminal .terminal{cursor:text;caret-color:#54d68b}
+.file-explorer{display:grid;grid-template-columns:230px minmax(0,1fr);height:clamp(440px,calc(100vh - 220px),680px);min-height:320px;margin-bottom:20px;overflow:hidden}
+.file-explorer>.file-tree{position:relative;inset:auto;width:auto;height:100%;min-height:0;overflow-y:auto}
+.file-explorer>.explorer-main{position:relative;inset:auto;width:auto;height:100%;min-width:0;min-height:0;padding:0 16px;overflow:hidden}
+.file-explorer .tree-folder-children.is-collapsed{display:none}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="logo" aria-label="工程宝"><span>工</span></div><div class="app-title"><b>工程宝</b></div><div class="window-controls" aria-label="窗口控制"><button class="window-control" id="minimizeWindow" type="button" aria-label="缩小" title="缩小">−</button><button class="window-control" id="maximizeWindow" type="button" aria-label="扩大" title="扩大">□</button><button class="window-control close" id="closeWindow" type="button" aria-label="关闭" title="关闭">×</button></div></header>
+
+<!-- 闃舵涓€锛氭湇鍔″櫒閫夋嫨锛堟湭閫夋嫨鏃跺崰婊″叏灞忥紱閫夋嫨鏌愬彴鍚庡彸渚у嚭鐜?1/3 鐧诲綍闈㈡澘锛屾湇鍔″櫒鍖虹缉涓?2/3锛?-->
+<div id="stageSelect" class="stage active">
+  <div class="selWrap" id="selWrap">
+    <section class="stageMain">
+      <div class="content">
+<div class="head">
+	  <div>
+	    <h1>选择服务器</h1>
+	    <p>通过工程宝连接服务器后，安装或维护软件平台：部署系统、更新版本、下载日志、日志分析。</p>
+	  </div>
+	  <div style="display:flex;gap:8px;position:absolute;top:0;right:0">
+	    <button class="btn primary sm" onclick="openServerAccountM('server')">新增</button>
+	    <button class="btn primary sm" onclick="importData()">导入</button>
+    <button class="btn primary sm" onclick="exportData()">导出</button>
+	  </div>
+	  <div style="display:flex;align-items:center;gap:12px">
+	    <label style="color:#334155;font-size:13px;white-space:nowrap">服务名称:</label>
+	    <input type="text" placeholder="请输入服务名称" style="width:180px;height:36px;border:1px solid #d8dde5;border-radius:7px;padding:0 12px;background:#fff;font-size:13px;outline:0">
+	    <label style="color:#334155;font-size:13px;white-space:nowrap">服务地址:</label>
+	    <input type="text" placeholder="请输入服务地址" style="width:180px;height:36px;border:1px solid #d8dde5;border-radius:7px;padding:0 12px;background:#fff;font-size:13px;outline:0">
+	    <button class="btn primary sm" onclick="toast('鎼滅储涓?..')">搜索</button>
+	  </div>
+	</div>
+        <div class="srvCards" id="srvCards"></div>
+      </div>
+    </section>
+    <aside class="loginPanel hidden" id="loginPanel">
+      <h2>登录</h2>
+      <p id="lpNode">数据处理节点 · —</p>
+      <div class="field"><label class="req">用户名</label><input id="lgUser" value="admin123"></div>
+      <div class="field"><label class="req">密码</label><input type="password" id="lgPwd" placeholder="请输入密码"></div>
+      <label class="lpRemember"><input type="checkbox"> 记住账号</label>
+      <button class="btn primary block" onclick="doLogin()">登录</button>
+    </aside>
+  </div>
+</div>
+
+<!-- 闃舵浜岋細涓诲簲鐢?-->
+<div id="stageApp" class="stage">
+  <div class="app">
+    <aside class="side" id="side">
+      <div class="nav nav-new">
+        <button class="active" onclick="page('pgSvc',this);openFileManager()">文件管理</button>
+        <button onclick="page('pgDeploy',this)">部署系统</button>
+        <button onclick="page('pgLog',this)">日志中心</button>
+      </div>
+      <div class="nav nav-legacy">
+        <button class="active" onclick="page('pgDeploy',this)">部署系统</button>
+        <button onclick="page('pgVer',this)">版本更新</button>
+        <button onclick="page('pgSvc',this)">服务管理</button>
+        <button onclick="page('pgLog',this)">日志中心</button>
+      </div>
+      <div class="sidebar-account" id="sidebarAccount">
+        <div class="sidebar-account-main" role="button" tabindex="0" aria-label="打开账号菜单" aria-expanded="false" onclick="toggleUserMenu(event)" onkeydown="if(event.key==='Enter'||event.key===' ')toggleUserMenu(event)">
+          <div id="sidebarAvatarButton" class="sidebar-avatar" aria-hidden="true">AD</div>
+          <div class="sidebar-account-text">
+            <span id="userName" class="sidebar-account-name">admin123</span>
+          </div>
+        </div>
+        <div id="userMenu" class="sidebar-account-menu" role="menu" hidden>
+          <button type="button" role="menuitem" onclick="doLogout()">退出登录</button>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="content">
+        <button class="btn side-toggle" id="sideToggle" onclick="toggleSide()" title="收起菜单" aria-label="收起菜单">
+          <svg id="sideToggleIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7M8 12h11"/></svg>
+        </button>
+
+        <!-- 部署系统 -->
+        <section id="pgDeploy" class="page">
+          <div class="head"><div><h1>部署系统</h1><p>在目标服务器上安装软件平台。</p></div>
+            <div class="actions"></div></div>
+          <div class="panel"><div class="panelhead" style="border-bottom:0"><button class="btn primary" onclick="openM('depM')">新建部署</button></div><div class="panelbody">
+            <table><thead><tr><th>服务器</th><th>部署包</th><th>开始时间</th><th>结果</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td><b>上海智慧云-01</b></td><td>platform-4.8.6.tar.gz</td><td>2026-09-05 10:12</td><td><span class="tag ok">成功</span></td><td><button class="op" onclick="toast('已查看部署日志')">部署日志</button></td></tr>
+              <tr><td><b>深圳私有区-01</b></td><td>platform-4.8.6.tar.gz</td><td>2026-09-04 15:40</td><td><span class="tag bad">失败</span></td><td><button class="op" onclick="toast('已查看失败原因：磁盘空间不足')">失败原因</button><button class="op" onclick="toast('已重新发起部署')">重试</button></td></tr>
+            </tbody></table>
+          </div></div>
+        </section>
+
+        <!-- 版本更新 -->
+        <section id="pgVer" class="page">
+          <div class="head"><div><h1>版本更新</h1><p>更新软件平台版本，更新前自动备份，可一键回退。</p></div>
+            <div class="actions"><button class="btn primary" onclick="openM('upM')">上传新版本</button></div></div>
+          <div class="panel flat"><div class="panelbody">
+            <table><thead><tr><th>版本</th><th>程序包</th><th>发布时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>V4.8.6</td><td>platform-4.8.6.tar.gz</td><td>2026-08-18 10:20</td><td><span class="tag ok">当前版本</span></td><td><button class="op" onclick="toast('已查看版本说明')">版本说明</button></td></tr>
+              <tr><td>V4.8.5</td><td>platform-4.8.5.tar.gz</td><td>2026-08-04 09:10</td><td><span class="tag blue">备份版本</span></td><td><button class="op" onclick="toast('已执行回退，回退后请重启服务')">回退</button></td></tr>
+            </tbody></table>
+          </div></div>
+        </section>
+
+        <!-- 鏈嶅姟绠＄悊锛堝瓙椤电锛氳处鍙风鐞?| 文件上传 | 备份与回退 | 命令窗口 | 鏃ュ織涓嬭浇锛?-->
+        <section id="pgSvc" class="page active">
+          <div class="head"><div><h1>服务管理</h1><p>登录服务器后的运维工作台：账号管理、文件上传、备份与回退、命令窗口、日志下载；所有操作均针对当前已连接服务器。</p></div>
+            <div class="actions" id="svcActions"><button class="btn primary" onclick="openAccM()">新增账号</button></div></div>
+          <div id="fileManagerDivider" class="file-manager-divider" aria-hidden="true"></div>
+          <div class="svc-pane" id="svc-accounts"><div class="panel"><div class="panelhead"><b>账号列表</b></div><div class="panelbody">
+            <table><thead><tr><th>账号</th><th>备注</th><th>角色</th><th>状态</th><th>最后登录时间</th><th>操作</th></tr></thead>
+            <tbody id="accBody"></tbody></table>
+          </div></div></div>
+          <div class="svc-pane hidden" id="svc-upload"></div>
+          <div class="svc-pane hidden" id="svc-backup">
+            <div class="panel backup-panel">
+              <div class="panelhead"><button id="backupReturnBtn" class="btn sm" type="button" onclick="openServiceFeature('upload')">返回</button><button class="btn primary sm" onclick="createBackup()">立即备份</button></div>
+              <div class="panelbody"><table><thead><tr><th>备份名称</th><th>类型</th><th>大小</th><th>创建时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="backupBody"></tbody></table></div>
+            </div>
+          </div>
+          <div class="svc-pane hidden" id="svc-logs"><div class="panel"><div class="panelhead"><b>日志下载</b></div><div class="panelbody"><div class="grid"><div class="field"><label>日志类型</label><select id="logType"><option>运行日志</option><option>错误日志</option><option>审计日志</option></select></div><div class="field"><label>时间范围</label><select id="logRange"><option>最近 24 Сʱ</option><option>最近 7 天</option><option>最近 30 天</option></select></div></div><button class="btn primary" onclick="downloadServiceLog()">下载日志</button><p style="color:#94a3b8;font-size:12px">日志将按当前服务器与筛选条件打包下载。</p></div></div></div>
+        </section>
+
+        <!-- 日志中心 -->
+        <section id="pgLog" class="page log-page">
+          <div class="head"><div><h1>日志中心</h1><p>下载日志、在线日志分析。</p></div></div>
+          <div class="log-stack">
+            <div class="panel"><div class="log-toolbar"><button class="btn" onclick="downloadLog()">下载日志</button><button class="btn primary" onclick="analyzeLog()">日志分析</button></div><div class="panelbody">
+              <pre style="background:#101828;color:#d1d5db;padding:14px;border-radius:8px;height:260px;overflow:auto">[16:32:01] INFO  service started
+[16:32:03] INFO  database connection success
+[16:33:17] WARN  gateway response 1620ms
+[16:35:08] ERROR file-service temporary unavailable
+[16:35:15] INFO  file-service recovered</pre>
+            </div></div>
+            <div class="panel"><div class="panelhead"><b>分析结果</b></div><div class="panelbody" id="ana"><span class="tag blue">等待分析</span></div></div>
+          </div>
+        </section>
+
+        <!-- 弹窗：连接服务器 -->
+        <div id="accountManageM" class="modalMask"><div class="modal account-modal">
+          <div class="modalHead"><b>账号管理</b><button class="close" onclick="closeM('accountManageM')">×</button></div>
+          <div class="modalBody">
+            <nav class="account-nav" aria-label="账号管理导航">
+              <button class="active" type="button">基本信息</button>
+              <button type="button" onclick="toast('连接设置已切换')">连接设置</button>
+              <button type="button" onclick="toast('跳板机已切换')">跳板机</button>
+              <button type="button" onclick="toast('代理设置已切换')">代理设置</button>
+              <button type="button" onclick="toast('其他设置已切换')">其他设置</button>
+              <button type="button" onclick="toast('初始化已切换')">初始化</button>
+            </nav>
+            <div class="account-form">
+              <div class="account-section">
+                <div class="account-row"><label>账号名称<small>用于登录工程宝</small></label><div class="field"><input id="manageAccUser" value="admin123" placeholder="请输入账号名称"></div></div>
+                <div class="account-row"><label>显示名称</label><div class="field"><input id="manageAccName" value="系统管理员" placeholder="请输入显示名称"></div></div>
+                <div class="account-row"><label>角色</label><div class="field"><select id="manageAccRole"><option>管理员</option><option>操作员</option><option>审计员</option></select></div></div>
+                <div class="account-row"><label>地址<small>填写目标 SSH 地址和端口。</small></label><div class="field account-inline"><input value="192.168.10.12"><input value="22" style="max-width:120px"></div></div>
+              </div>
+              <div class="account-section">
+                <div class="account-row"><label>账号状态<small>禁用后将无法登录</small></label><div class="field"><select id="manageAccStatus"><option>启用</option><option>禁用</option></select></div></div>
+                <div class="account-row"><label>备注</label><div class="field"><textarea id="manageAccMemo" rows="3" placeholder="填写账号备注"></textarea></div></div>
+                <div class="account-row"><label>主机备注</label><div class="field"><textarea rows="3" placeholder="填写主机备注"></textarea></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="modalFoot"><button class="btn" onclick="closeM('accountManageM')">取消</button><button class="btn primary" onclick="saveAccountManage()">保存</button></div>
+        </div></div>
+
+        <!-- 寮圭獥锛氭柊寤洪儴缃?-->
+        <div id="depM" class="modalMask"><div class="modal deploy-modal">
+          <div class="modalHead"><b>新建部署</b><button class="close" onclick="closeM('depM')">×</button></div>
+          <div class="modalBody">
+            <div class="deploy-section"><h3>基础配置</h3><div class="deploy-grid"><div class="field"><label class="req">目标服务器</label><select><option>上海智慧云-01</option><option>深圳私有区-01</option><option>工厂本地-01</option></select></div><div class="field"><label class="req">部署包</label><select><option>platform-4.8.6.tar.gz</option></select></div><div class="field"><label class="req">系统名称</label><input id="deployName" value="gongcheng-platform"></div><div class="field"><label class="req">访问端口</label><input id="deployPort" type="number" value="8088" min="1" max="65535"></div></div><div class="note">首次部署将安装软件平台；已安装的服务器建议使用“版本更新”。</div></div>
+            <div class="deploy-section"><h3>数据库配置</h3><div class="deploy-grid"><div class="field"><label class="req">数据库类型</label><select><option>MySQL</option><option>PostgreSQL</option></select></div><div class="field"><label class="req">数据库地址</label><input id="dbHost" value="127.0.0.1"></div><div class="field"><label class="req">数据库端口</label><input id="dbPort" type="number" value="3306"></div><div class="field"><label class="req">数据库名称</label><input id="dbName" value="gongcheng"></div><div class="field"><label class="req">数据库账号</label><input id="dbUser" value="gongcheng"></div><div class="field"><label class="req">数据库密码</label><input id="dbPassword" type="password" placeholder="请输入数据库密码"></div></div></div>
+            <div class="deploy-section"><h3>高级设置</h3><div class="deploy-grid"><label class="deploy-switch"><span>暴露外部端口<small>允许外部访问平台服务</small></span><input id="exposePort" type="checkbox" checked></label><div class="field"><label>端口映射</label><input value="8088:8088"></div><div class="field"><label>CPU 限制</label><select><option>1 核</option><option>2 核</option><option>4 核</option><option>不限制</option></select></div><div class="field"><label>内存限制</label><select><option>512 MB</option><option>1 GB</option><option>2 GB</option><option>不限制</option></select></div><div class="field wide"><label>持久化目录</label><input value="/opt/gongcheng/data"></div></div></div>
+            <div class="deploy-section"><h3>Compose 文件</h3><textarea id="composeEditor" class="compose-editor" spellcheck="false">services:
+  gongcheng-platform:
+    image: gongcheng/platform:4.8.6
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: gongcheng
+      DB_USER: gongcheng
+    volumes:
+      - /opt/gongcheng/data:/app/data</textarea></div>
+          </div>
+          <div class="modalFoot"><button class="btn" onclick="closeM('depM')">取消</button><button class="btn primary" onclick="doDeploy()">开始部署</button></div>
+        </div></div>
+
+        <!-- 弹窗：上传新版本 -->
+        <div id="upM" class="modalMask"><div class="modal" style="width:460px">
+          <div class="modalHead"><b>上传新版本</b><button class="close" onclick="closeM('upM')">×</button></div>
+          <div class="modalBody">
+            <div class="field"><label class="req">新版本号</label><input placeholder="V4.8.7"></div>
+            <div class="field"><label>程序包</label><label class="upgrade-upload-zone" id="upgradeUploadZone" for="upgradeFileInput"><input id="upgradeFileInput" type="file" accept=".img" onchange="handleUpgradeFile(this.files)"><span class="upgrade-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M12 16V5m0 0L8.5 8.5M12 5l3.5 3.5M5 14.5v2A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="upgrade-upload-copy"><b>点击上传 / 拖拽到此区域</b><small>支持 .img 格式的系统升级包</small><span class="upgrade-upload-file" id="upgradeFileName">未选择文件</span></span></label></div>
+            <div class="note">上传后可在“版本更新”中执行更新，更新前自动备份当前版本。</div>
+          </div>
+          <div class="modalFoot"><button class="btn" onclick="closeM('upM')">取消</button><button class="btn primary" onclick="closeM('upM');toast('上传成功')">上传</button></div>
+        </div></div>
+
+        <!-- 寮圭獥锛氳处鍙蜂俊鎭?-->
+        <div id="accM" class="modalMask"><div class="modal" style="width:420px">
+          <div class="modalHead"><b>账号信息</b><button class="close" onclick="closeM('accM')">×</button></div>
+          <div class="modalBody">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <div class="avatar" style="width:44px;height:44px;font-size:18px" id="accAvatar">A</div>
+              <div><b id="accName" style="font-size:15px">admin123</b><div style="font-size:12px;color:#98a2b3;margin-top:2px">角色：管理员</div></div>
+            </div>
+            <div class="field"><label>账号</label><input id="accUser" readonly></div>
+            <div class="field" style="margin-bottom:0"><label>当前服务器</label><input id="accSrv" readonly></div>
+          </div>
+          <div class="modalFoot"><button class="btn primary" onclick="closeM('accM')">确定</button></div>
+        </div></div>
+
+        <!-- 寮圭獥锛氭柊澧?编辑账号 -->
+        <div id="accAddM" class="modalMask"><div class="modal" style="width:460px">
+          <div class="modalHead"><b id="accAddTitle">新增账号</b><button class="close" onclick="closeM('accAddM')">×</button></div>
+          <div class="modalBody">
+            <div class="field"><label class="req">账号</label><input id="accFormUser" placeholder="请输入账号"></div>
+            <div class="field" id="accFormPwdWrap"><label class="req">密码</label><input type="password" id="accFormPwd" placeholder="请输入密码"></div>
+            <div class="field"><label class="req">角色</label><select id="accFormRole"><option>管理员</option><option>操作员</option></select></div>
+            <div class="field" style="margin-bottom:0"><label>备注</label><input id="accFormMemo" placeholder="选填"></div>
+          </div>
+          <div class="modalFoot"><button class="btn" onclick="closeM('accAddM')">取消</button><button class="btn primary" onclick="saveAcc()">确定</button></div>
+        </div></div>
+
+        <!-- 寮圭獥锛氫慨鏀瑰瘑鐮?-->
+        <div id="pwdM" class="modalMask"><div class="modal" style="width:460px">
+          <div class="modalHead"><b>修改密码</b><button class="close" onclick="closeM('pwdM')">×</button></div>
+          <div class="modalBody">
+            <div class="field"><label class="req">新密码</label><input type="password" id="np1" placeholder="请输入新密码"></div>
+            <div class="field" style="margin-bottom:0"><label class="req">确认新密码</label><input type="password" id="np2" placeholder="请再次输入新密码"></div>
+          </div>
+          <div class="modalFoot"><button class="btn" onclick="closeM('pwdM')">取消</button><button class="btn primary" onclick="savePwd()">确定</button></div>
+        </div></div>
+
+        <!-- 寮圭獥锛氬垹闄よ处鍙蜂簩娆＄‘璁?-->
+        <div id="delAccM" class="modalMask"><div class="modal" style="width:420px">
+          <div class="modalHead"><b>删除账号</b><button class="close" onclick="closeM('delAccM')">×</button></div>
+          <div class="modalBody"><p id="delAccText" style="margin:0;line-height:1.7;color:#475467"></p></div>
+          <div class="modalFoot"><button class="btn" onclick="closeM('delAccM')">取消</button><button class="btn primary" style="background:var(--bad);border-color:var(--bad)" onclick="confirmDelAcc()">删除</button></div>
+        </div></div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<footer class="app-footer">版本号：v1.0.0</footer>
+<div id="toast" class="toast"></div>
+
+<script>
+let toastTimer;
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1800)}
+function page(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function openM(id){document.getElementById(id).classList.add('show')}
+function closeM(id){document.getElementById(id).classList.remove('show')}
+function toggleSide(){const hidden=side.classList.toggle('hidden');sideToggleIcon.innerHTML=hidden?'<path d="m9 5 7 7-7 7M16 12H5"/>':'<path d="M15 5 8 12l7 7M8 12h11"/>';sideToggle.title=hidden?'展开菜单':'收起菜单';sideToggle.setAttribute('aria-label',sideToggle.title)}
+
+/* 服务器选择 鈫?登录 鈫?涓诲簲鐢?*/
+let srvs=[['上海智慧云-01','cloud-sh-01.example.com','生产环境'],['深圳私有区-01','10.20.10.12','测试环境'],['工厂本地-01','192.168.10.8','本地调试'],['北京政务云-02','cloud-bj-02.example.com','生产环境'],['广州分行-03','172.16.3.50','生产环境'],['成都灾备-01','10.30.20.15','灾备节点']];
+let picked=-1;
+function renderCards(){srvCards.innerHTML=srvs.map((x,i)=>`<div class="srvCard${i===picked?' picked':''}">
+  <div class="nm"><b>${x[0]}</b><span class="tag ok">连接正常</span></div>
+  <div class="meta">地址：${x[1]}<br>备注：${x[2]}</div>
+  <div class="ops" style="justify-content:center;gap:8px"><button class="btn primary sm" onclick="pickSrv(${i})">连接</button><button class="btn sm" onclick="editServer(${i})">编辑</button><button class="btn sm" style="color:var(--bad);border-color:#fecaca" onclick="askDeleteServer(${i})">删除</button></div>
+</div>`).join('')}
+function pickSrv(i){picked=i;renderCards();lpNode.textContent='数据处理节点 · '+srvs[i][1];selWrap.classList.add('withLogin');loginPanel.classList.remove('hidden')}
+let serverEditIdx=-1,serverDeleteIdx=-1;
+function editServer(i){serverEditIdx=i;newSrvName.value=srvs[i][0];newSrvAddress.value=srvs[i][1];document.querySelector('#newSrvM .new-srv-head').firstChild.textContent='编辑服务器';document.querySelector('#newSrvM .new-srv-foot .btn.primary').textContent='保存';openM('newSrvM')}
+ function askDeleteServer(i){serverDeleteIdx=i;serverDeleteText.textContent='确认删除服务器“'+srvs[i][0]+'”吗？删除后不可恢复。';openM('deleteServerM')}
+ function confirmDeleteServer(){if(serverDeleteIdx<0)return;const name=srvs[serverDeleteIdx][0];if(picked===serverDeleteIdx)rePick();srvs.splice(serverDeleteIdx,1);serverDeleteIdx=-1;renderCards();closeM('deleteServerM');toast('服务器“'+name+'”已删除')}
+function rePick(){picked=-1;renderCards();selWrap.classList.remove('withLogin');loginPanel.classList.add('hidden')}
+function doLogin(){
+  if(!lgUser.value||!lgPwd.value)return toast('请填写账号与密码');
+  stageSelect.classList.remove('active');stageApp.classList.add('active');
+  setUser(lgUser.value);openFileManager();toast('登录成功');
+}
+function logout(){stageApp.classList.remove('active');stageSelect.classList.add('active');rePick()}
+function setUser(u){u=(u||'admin123').trim()||'admin123';userName.textContent=u;sidebarAvatarButton.textContent=u.slice(0,2).toUpperCase();accAvatar.textContent=u.slice(0,2).toUpperCase();accName.textContent=u;accUser.value=u}
+stageSelect.addEventListener('click',event=>{
+  const target=event.target;
+  if(target.closest('.stageMain')&&!target.closest('.srvCard,button,input,select,textarea,a'))rePick();
+});
+function toggleUserMenu(e){e.stopPropagation();const open=userMenu.hidden;userMenu.hidden=!open;document.querySelector('.sidebar-account-main').setAttribute('aria-expanded',String(open))}
+function closeUserMenu(){userMenu.hidden=true;document.querySelector('.sidebar-account-main').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{if(!sidebarAccount.contains(e.target))closeUserMenu()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUserMenu()})
+ function showAccInfo(){closeUserMenu();accSrv.value=picked>=0?srvs[picked][0]+'：'+srvs[picked][1]:'未连接服务器';openM('accM')}
+function doLogout(){closeUserMenu();logout()}
+function doDeploy(){closeM('depM');toast('部署成功，软件平台已安装')}
+function analyzeLog(){ana.innerHTML='<span class="tag warn">发现 2 项</span><p style="line-height:1.8;margin-top:8px">1. 网关响应偏慢（620ms）。<br>2. file-service 短暂异常后已恢复。<br><b>当前系统运行正常。</b></p>'}
+function downloadLog(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['demo log']));a.download='gongcheng-log.txt';a.click();toast('日志下载中')}
+function importData(){toast('导入功能开发中...')}
+function exportData(){toast('导出功能开发中...')}
+function openAccountManageM(){
+  const modal=document.getElementById('accountManageM');
+  // 弹窗同时供服务器选择页和主应用使用。
+  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+  document.getElementById('manageAccUser').value='admin123';
+  document.getElementById('manageAccName').value='系统管理员';
+  document.getElementById('manageAccRole').value='管理员';
+  document.getElementById('manageAccStatus').value='启用';
+  document.getElementById('manageAccMemo').value='系统管理员';
+  modal.classList.add('show');
+}
+function saveAccountManage(){
+  const user=document.getElementById('manageAccUser').value.trim();
+   if(!user)return toast('请输入账号名称');
+  const current=accs.find(a=>a.u===user);
+   if(current){current.role=document.getElementById('manageAccRole').value==='管理员'?'管理员':'操作员';current.st=document.getElementById('manageAccStatus').value==='启用';current.memo=document.getElementById('manageAccMemo').value.trim();}
+   closeM('accountManageM');renderAccs();toast('账号信息已保存');
+}
+
+/* 登录后的服务管理 */
+let selectedFiles=[],backups=[['backup-20260909-1830','版本','18.6 MB','2026-09-09 18:30','成功'],['backup-20260908-1405','配置','86 KB','2026-09-08 14:05','成功']];
+function switchSvcTab(id,btn){document.querySelectorAll('.svc-pane').forEach(x=>x.classList.add('hidden'));document.getElementById('svc-'+id).classList.remove('hidden');document.querySelectorAll('.subtab').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');svcActions.innerHTML=id==='accounts'?'<button class="btn primary" onclick="openAccM()">新增账号</button>':'';if(id==='backup')renderBackups();if(id==='terminal')initTerminal()}
+function openServiceFeature(id){const tab=document.querySelector(`#pgSvc .subtab[onclick*="'${id}'"]`);if(tab)tab.click();else switchSvcTab(id);if(id==='upload')renderFileExplorer()}
+function renderBackups(){backupBody.innerHTML=backups.map((b,i)=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td><span class="tag ${b[4]==='成功'?'ok':'warn'}">${b[4]}</span></td><td>${b[4]==='成功'?`<button class="op" onclick="rollbackBackup(${i})">回退</button><button class="op" style="color:#94a3b8" onclick="toast('备份下载中')">下载</button>`:'-'}</td></tr>`).join('')}
+ function createBackup(){const name='backup-'+new Date().toISOString().slice(0,16).replace(/[-T:]/g,'');backups.unshift([name,'版本','18.6 MB',new Date().toLocaleString('zh-CN'),'进行中']);renderBackups();setTimeout(()=>{backups[0][4]='成功';renderBackups();toast('备份成功')},800);toast('备份进行中')}
+ function rollbackBackup(i){if(!confirm('确认回滚？当前版本将被覆盖，服务将自动重启。'))return;toast('正在回滚');setTimeout(()=>toast('回滚成功，服务已重启'),700)}
+ function initTerminal(){terminalHint.textContent='可用命令：help / status / ls / restart / clear，输入后按回车执行';if(!terminalOutput.textContent)terminalOutput.textContent='[启动] 工程宝命令窗口已连接\n[提示] 输入 help 查看可用命令\n$ ';terminalOutput.contentEditable='true';terminalOutput.spellcheck=false;if(!terminalOutput.dataset.inputReady){terminalOutput.dataset.inputReady='1';terminalOutput.addEventListener('keydown',event=>{if(event.key!=='Enter')return;event.preventDefault();const lines=terminalOutput.innerText.split('\n');const command=(lines[lines.length-1]||'').replace(/^\$\s*/,'').trim();if(command){commandInput.value=command;runCommand();terminalOutput.contentEditable='true';terminalOutput.focus()}})}terminalOutput.onclick=()=>terminalOutput.focus();terminalOutput.focus()}
+function clearTerminal(){terminalOutput.textContent='';}
+function runCommand(){const input=commandInput.value.trim();if(!input)return;let out='';if(input==='help')out='可用命令：help、status、ls、restart、clear';else if(input==='status')out='gongcheng-service   running\nplatform            V4.8.6';else if(input==='ls')out='platform-4.8.6.tar.gz  gateway.conf  logs/';else if(input==='restart')out='服务重启成功';else if(input==='clear'){clearTerminal();commandInput.value='';return}else out=`未知命令：${input}，请输入 help 查看命令列表`;terminalOutput.textContent+=`\n$ ${input}\n${out}\n`;terminalOutput.scrollTop=terminalOutput.scrollHeight;commandInput.value=''}
+ function downloadServiceLog(){toast('日志下载中');setTimeout(()=>toast('日志下载完成'),700)}
+
+/* 账号管理 */
+let accs=[
+  {u:'admin123',memo:'系统管理员',role:'管理员',st:1,last:'2026-09-09 09:30'},
+  {u:'operator01',memo:'现场操作',role:'操作员',st:1,last:'2026-09-08 17:12'},
+  {u:'audit01',memo:'审计查询',role:'操作员',st:0,last:'2026-08-30 11:05'}
+];
+let accEditIdx=-1,pwdIdx=-1,delIdx=-1;
+function curUser(){return (userName.textContent||'').trim()}
+function viewAcc(i){const a=accs[i];if(!a)return;accAvatar.textContent=a.u.slice(0,2).toUpperCase();accName.textContent=a.u;accUser.value=a.u;accSrv.value=picked>=0?srvs[picked][0]+'：'+srvs[picked][1]:'未连接服务器';openM('accM')}
+function renderAccs(){accBody.innerHTML=accs.map((a,i)=>`<tr>
+  <td><b>${a.u}</b>${a.u===curUser()?' <span class="tag blue">当前登录</span>':''}</td>
+  <td>${a.memo||'-'}</td>
+  <td><span class="tag ${a.role==='管理员'?'blue':'gray'}">${a.role}</span></td>
+  <td><span class="tag ${a.st?'ok':'gray'}">${a.st?'启用':'禁用'}</span></td>
+  <td>${a.last}</td>
+  <td><button class="op" onclick="viewAcc(${i})">查看</button><button class="op" onclick="editAcc(${i})">编辑</button><button class="op" style="color:#f59e0b" onclick="openPwdM(${i})">修改密码</button><button class="op" style="color:var(--bad)" onclick="askDelAcc(${i})">删除</button></td>
+</tr>`).join('')}
+ function openAccM(){accEditIdx=-1;accAddTitle.textContent='新增账号';accFormUser.value='';accFormUser.readOnly=false;accFormPwd.value='';accFormPwdWrap.style.display='';accFormRole.value='操作员';accFormMemo.value='';openM('accAddM')}
+function editAcc(i){accEditIdx=i;const a=accs[i];accAddTitle.textContent='编辑账号';accFormUser.value=a.u;accFormUser.readOnly=true;accFormPwdWrap.style.display='none';accFormRole.value=a.role;accFormMemo.value=a.memo;openM('accAddM')}
+function saveAcc(){
+  const u=accFormUser.value.trim();
+  if(accEditIdx<0){
+     if(!u)return toast('请填写账号');
+     if(!accFormPwd.value)return toast('请填写密码');
+    if(accs.some(a=>a.u===u))return toast('该账号已存在');
+    accs.push({u,memo:accFormMemo.value.trim(),role:accFormRole.value,st:1,last:'-'});
+    toast('新增账号成功');
+  }else{
+    const a=accs[accEditIdx];a.role=accFormRole.value;a.memo=accFormMemo.value.trim();
+     toast('账号已更新');
+  }
+  renderAccs();closeM('accAddM');
+}
+function openPwdM(i){pwdIdx=i;np1.value='';np2.value='';openM('pwdM')}
+function savePwd(){
+  if(!np1.value)return toast('请填写新密码');
+  if(!np2.value)return toast('请再次输入新密码');
+   if(np1.value!==np2.value)return toast('两次输入的密码不一致');
+  closeM('pwdM');toast('密码修改成功');
+}
+function askDelAcc(i){
+   if(accs[i].u===curUser())return toast('不允许删除当前登录账号');
+  delIdx=i;delAccText.textContent='确认删除账号“'+accs[i].u+'”吗？删除后不可恢复。';openM('delAccM');
+}
+ function confirmDelAcc(){accs.splice(delIdx,1);renderAccs();closeM('delAccM');toast('账号已删除')}
+
+/* 窗口控制（与其他页面一致） */
+document.getElementById('minimizeWindow').addEventListener('click',()=>document.body.classList.toggle('window-minimized'));
+ document.getElementById('maximizeWindow').addEventListener('click',event=>{const maximized=document.body.classList.toggle('window-maximized');event.currentTarget.textContent=maximized?'❎':'□';event.currentTarget.setAttribute('aria-label',maximized?'还原':'最大化');event.currentTarget.title=maximized?'还原':'最大化'});
+document.getElementById('closeWindow').addEventListener('click',()=>toast('关闭当前窗口'));
+
+const accountManageButton=document.querySelector('[onclick="openAccountManageM()"]');
+if(accountManageButton)accountManageButton.addEventListener('click',event=>{event.preventDefault();openAccountManageM()});
+renderCards();
+renderAccs();
+renderBackups();
+</script>
+<style>
+.unified-modal{width:min(1056px,calc(100vw - 32px));height:min(727px,calc(100vh - 32px));background:#fff;border:1px solid #dfe3e8;box-shadow:0 18px 50px #1f293733}
+.unified-modal .modalHead{height:58px;padding:0 24px;background:#fff;border-bottom:1px solid #e5e7eb;font-size:21px;justify-content:center}
+.unified-modal .modalHead .close{position:absolute;right:20px;color:#475467;font-size:30px;line-height:1}
+.unified-modal .modalBody{height:calc(100% - 118px);max-height:none;padding:24px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;background:#fafafa}
+.unified-nav{border-right:1px solid #e5e7eb;padding:8px 16px 8px 0}.unified-nav button{width:100%;height:48px;border:0;background:transparent;color:#667085;border-radius:8px;text-align:left;padding:0 16px;font-weight:600;font-size:16px;cursor:pointer}.unified-nav button.active,.unified-nav button:hover{background:#eef6ff;color:#1677ff}
+.unified-pane{display:none}.unified-pane.active{display:block}.unified-form{border:1px solid #e5e7eb;border-radius:12px;overflow:auto;background:#fff}.unified-form .account-row{border-bottom:1px solid #eaecf0}.unified-form .account-row:last-child{border-bottom:0}.unified-modal .modalFoot{height:60px;padding:0 24px;background:#fff;border-top:1px solid #e5e7eb}.unified-modal .modalFoot .btn{background:#fff;color:#344054;border-color:#d0d5dd;min-width:112px}.unified-modal .modalFoot .btn.primary{background:#20a464;border-color:#20a464;color:#fff}
+</style>
+<div id="serverAccountM" class="modalMask"><div class="modal unified-modal">
+  <div class="modalHead"><b>服务器与账号管理</b><button class="close" onclick="closeM('serverAccountM')">×</button></div>
+  <div class="modalBody"><nav class="unified-nav"><button data-pane="account" class="active" onclick="switchUnifiedPane('account',this)">账号管理</button></nav>
+    <div>
+      <section id="unified-account" class="unified-pane unified-form"><div class="account-row"><label>账号名称<small>用于登录工程宝</small></label><div class="field"><input id="unifiedAccUser" value="admin123"></div></div><div class="account-row"><label>显示名称</label><div class="field"><input value="系统管理员"></div></div><div class="account-row"><label>角色</label><div class="field"><select><option>管理员</option><option>操作员</option><option>审计员</option></select></div></div><div class="account-row"><label>账号状态</label><div class="field"><select><option>启用</option><option>禁用</option></select></div></div><div class="account-row"><label>备注</label><div class="field"><textarea rows="4" placeholder="填写账号备注"></textarea></div></div></section>
+    </div>
+  </div><div class="modalFoot"><button class="btn" onclick="closeM('serverAccountM')">取消</button><button class="btn primary" onclick="saveUnifiedPage()">保存</button></div>
+</div></div>
+<script>
+function openServerAccountM(){document.getElementById('serverAccountM').classList.add('show');switchUnifiedPane('account',document.querySelector('#serverAccountM [data-pane="account"]'))}
+function switchUnifiedPane(id,btn){document.querySelectorAll('#serverAccountM .unified-pane').forEach(x=>x.classList.toggle('active',x.id==='unified-'+id));document.querySelectorAll('#serverAccountM .unified-nav button').forEach(x=>x.classList.toggle('active',x===btn))}
+ function saveUnifiedPage(){closeM('serverAccountM');toast('账号信息已保存')}
+const oldOpenAccountManageM=openAccountManageM;openAccountManageM=function(){openServerAccountM('account')};
+</script>
+<style>
+#pgLog .log-toolbar{display:flex;gap:8px;margin:0 0 10px}
+#pgLog .log-stack > .panel:first-child .panelbody{padding-top:0}
+#pgLog .log-stack{display:flex;flex-direction:column;gap:10px}
+#pgLog .log-stack > .panel{border:0;box-shadow:none}
+.unified-modal .modalBody{display:block;overflow:auto}
+.unified-modal{width:min(860px,calc(100vw - 32px));height:min(620px,calc(100vh - 32px))}
+.unified-modal .modalFoot{justify-content:flex-start}
+.unified-modal .modalFoot .btn:nth-child(1){order:2;margin-left:auto}
+.unified-modal .modalFoot .btn:nth-child(2){order:3}
+.unified-modal .unified-nav{display:none}
+.unified-modal .unified-pane{display:block;margin-bottom:0}
+.unified-modal .unified-pane:last-child{margin-bottom:0}
+.unified-modal #unified-server .account-row:nth-child(5) .account-inline{align-items:center}
+.unified-modal #unified-server .account-row:nth-child(5) .account-inline input:first-child{flex:0 0 22px;width:22px;padding:0 4px}
+.unified-modal #unified-server .account-row:nth-child(5) .account-inline input:last-child{flex:1}
+.unified-modal .unified-pane:before{display:block;padding:18px 24px 12px;font-size:18px;font-weight:700;color:#1f2937;background:#fff;border-bottom:1px solid #eaecf0}
+#unified-server:before{content:'服务器信息'}
+#unified-account:before{content:'账号管理'}
+</style>
+<style>
+#unified-server:before{display:none}
+.unified-modal #unified-server .account-row:nth-child(5) .field:first-of-type{border-bottom:1px solid #eaecf0;padding-bottom:16px;margin-bottom:0}
+</style>
+<script>
+switchUnifiedPane=function(){
+  document.querySelectorAll('#serverAccountM .unified-pane').forEach(x=>x.classList.add('active'));
+};
+const loginRow=document.querySelector('#unified-server .account-row:nth-child(5)');
+if(loginRow)loginRow.innerHTML='<label>登录用户</label><div class="field"><input value="root"></div><label>登录密码</label><div class="field"><input type="password" value="123456"></div>';
+const unifiedTitle=document.querySelector('#serverAccountM .modalHead b');
+ if(unifiedTitle)unifiedTitle.textContent='新增服务器连接';
+</script>
+<script>
+function openFileManager(){
+  page('pgSvc',document.querySelector('.nav-new button'));
+  const servicePage=document.getElementById('pgSvc');
+  if(servicePage)servicePage.classList.add('file-management-only');
+  switchSvcTab('upload');
+  renderFileExplorer();
+  const title=document.querySelector('#pgSvc h1'); if(title)title.textContent='文件管理';
+   const desc=document.querySelector('#pgSvc .head p'); if(desc)desc.textContent='选择指定目录上传文件，支持升级、备份和回退。';
+  const action=document.getElementById('svcActions'); if(action)action.innerHTML='<button class="btn primary" onclick="startUpgrade()">执行升级</button>';
+  const divider=document.getElementById('fileManagerDivider'); if(divider)divider.style.display='block';
+}
+const demoFiles={
+  'install.sh':`#!/bin/bash\nset -e\necho "Installing gongcheng service..."\nsystemctl restart gongcheng-service`,
+  'config.yaml':`service:\n  name: gongcheng-service\n  port: 8088\n  log_level: info`,
+  'package.json':`{\n  "name": "gongcheng-platform",\n  "version": "4.8.6",\n  "scripts": { "start": "node server.js" }\n}`,
+  'README.md':`# 工程宝服务平台\n\n用于演示服务器软件包部署、升级与回滚。\n\n当前版本：4.8.6`,
+  'gateway.conf':`server {\n  listen 8088;\n  location /health { return 200 "ok"; }\n}`
+};
+function renderFileExplorer(){
+  const host=document.getElementById('svc-upload');
+  if(!host||host.dataset.explorerReady)return;
+  host.dataset.explorerReady='1';
+  const folderIcon='<svg class="tree-icon folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2h9v9.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-9.5a2 2 0 0 1 2-2Z"/><path d="M1.5 10.5h20"/></svg>';
+  const fileIcon='<svg class="tree-icon file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z"/><path d="M14 2.5v5h4M8 12h8M8 16h6"/></svg>';
+  host.innerHTML=`<div class="file-explorer"><aside class="file-tree"><div class="file-tree-title">服务器文件</div><div class="tree-item active tree-folder" data-tree-folder="root"><button class="tree-folder-toggle" type="button" aria-label="收起根目录" aria-expanded="true">⌄</button><span class="folder">${folderIcon}</span><span>/</span></div><div class="tree-folder-children" data-tree-children="root"><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 afs" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>afs</span></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 bin" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>bin</span></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 etc" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>etc</span></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 home" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>home</span></div><div class="tree-item tree-folder" data-tree-folder="opt"><button class="tree-folder-toggle" type="button" aria-label="收起 opt" aria-expanded="true">⌄</button><span class="folder">${folderIcon}</span><span>opt</span></div><div class="tree-folder-children" data-tree-children="opt"><div class="tree-item file" data-file="install.sh"><span>${fileIcon}</span><span>install.sh</span></div><div class="tree-item file" data-file="config.yaml"><span>${fileIcon}</span><span>config.yaml</span></div><div class="tree-item file" data-file="package.json"><span>${fileIcon}</span><span>package.json</span></div><div class="tree-item file" data-file="README.md"><span>${fileIcon}</span><span>README.md</span></div><div class="tree-item file" data-file="gateway.conf"><span>${fileIcon}</span><span>gateway.conf</span></div></div></div><div class="tree-item"><button class="tree-folder-toggle" type="button" aria-label="展开 root" aria-expanded="false">›</button><span class="folder">${folderIcon}</span><span>root</span></div></div></aside><section class="explorer-main"><div class="file-view"><div class="file-view-head"><b id="fileViewTitle">命令窗口</b><span id="fileViewPath">/opt/gongcheng</span></div><pre id="fileContent" class="file-content"></pre><div class="panel explorer-terminal"><div class="panelhead"><b>命令窗口</b><button class="btn sm" style="margin-left:auto" onclick="clearTerminal()">清屏</button></div><div class="panelbody"><div class="terminal" id="terminalOutput"></div><div class="terminal-form"><input id="commandInput" placeholder="输入命令" onkeydown="if(event.key==='Enter')runCommand()"><div class="terminal-hint" id="terminalHint">可用命令：help / status / ls / restart / clear，输入后按回车执行</div></div></div></div></div></section></div>`;
+  host.querySelectorAll('.tree-folder-toggle').forEach(toggle=>toggle.addEventListener('click',event=>{event.stopPropagation();toggleTreeFolder(toggle)}));
+  host.querySelectorAll('[data-file]').forEach(item=>item.addEventListener('click',()=>selectDemoFile(item.dataset.file,item)));
+  initTerminal();
+}
+function toggleTreeFolder(toggle){const row=toggle.closest('.tree-folder');if(!row)return;const children=document.querySelector(`[data-tree-children="${row.dataset.treeFolder}"]`);if(!children)return;const expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));toggle.setAttribute('aria-label',`${expanded?'展开':'收起'} ${row.querySelector('span:last-child')?.textContent||'文件夹'}`);toggle.textContent=expanded?'›':'⌄';children.classList.toggle('is-collapsed',expanded)}
+function selectDemoFile(name,item){document.querySelectorAll('#svc-upload .tree-item').forEach(x=>x.classList.remove('active'));item.classList.add('active');fileViewTitle.textContent=name;fileViewPath.textContent='/opt/gongcheng/'+name;fileContent.textContent=demoFiles[name]||'暂无文件内容';fileContent.classList.add('show')}
+function openCommandWindow(){const tabs=document.querySelectorAll('#pgSvc .subtab');if(tabs[1])tabs[1].click();renderFileExplorer();const title=document.querySelector('#pgSvc h1');if(title)title.textContent='文件上传';const action=document.getElementById('svcActions');if(action)action.innerHTML='';const divider=document.getElementById('fileManagerDivider');if(divider)divider.style.display='none';}
+ function startUpgrade(){if(!selectedFiles.length)return toast('请先上传升级文件');if(!confirm('确认使用当前文件执行升级？升级前会自动创建备份。'))return;createBackup();toast('正在校验文件并执行升级');setTimeout(()=>toast('升级成功，服务已重启'),1000)}
+ function handleUpgradeFile(files){const file=files&&files[0];if(!file)return;if(!/\.img$/i.test(file.name))return toast('仅支持 .img 格式的系统升级包');selectedFiles=[file];const name=document.getElementById('upgradeFileName');if(name)name.textContent=file.name}
+document.addEventListener('DOMContentLoaded',()=>{const zone=document.getElementById('upgradeUploadZone');if(!zone)return;['dragenter','dragover'].forEach(type=>zone.addEventListener(type,event=>{event.preventDefault();zone.classList.add('is-dragover')}));['dragleave','drop'].forEach(type=>zone.addEventListener(type,event=>{event.preventDefault();zone.classList.remove('is-dragover')}));zone.addEventListener('drop',event=>handleUpgradeFile(event.dataTransfer.files))})
+function closeFolderContextMenu(){const menu=document.getElementById('folderContextMenu');if(menu)menu.classList.remove('show')}
+ function runFolderContextAction(action){closeFolderContextMenu();const servicePage=document.getElementById('pgSvc');if(action==='upload'){const input=document.createElement('input');input.type='file';input.multiple=true;input.onchange=()=>{const files=Array.from(input.files||[]);if(files.length)toast(`已选择 ${files.length} 个文件上传`)};input.click()}else if(action==='upgrade'){openM('upM')}else if(action==='backup'||action==='rollback'){if(servicePage)servicePage.classList.remove('file-management-only');openServiceFeature('backup');const backBtn=document.getElementById('backupReturnBtn');if(backBtn)backBtn.style.display='inline-flex';if(action==='backup')setTimeout(()=>createBackup(),0);else setTimeout(()=>rollbackBackup(0),0)}else if(action==='delete'&&confirm('确认删除此文件夹？删除后不可恢复。'))toast('文件夹已删除')}
+function bindFolderContextMenu(){document.addEventListener('contextmenu',event=>{const item=event.target.closest('#svc-upload .tree-item');const menu=document.getElementById('folderContextMenu');if(!item||!menu)return;event.preventDefault();menu.classList.add('show');const gap=8;const maxLeft=Math.max(gap,window.innerWidth-menu.offsetWidth-gap);const maxTop=Math.max(gap,window.innerHeight-menu.offsetHeight-gap);menu.style.left=Math.min(event.clientX,maxLeft)+'px';menu.style.top=Math.min(event.clientY,maxTop)+'px'});document.addEventListener('click',closeFolderContextMenu);window.addEventListener('resize',closeFolderContextMenu)}
+document.addEventListener('DOMContentLoaded',()=>{page('pgSvc',document.querySelector('.nav-new button'));openCommandWindow()});
+const originalOpenCommandWindow=openCommandWindow;
+openCommandWindow=function(){const tab=document.querySelector('#pgSvc .subtab[onclick*="terminal"]');if(tab)tab.click();const title=document.querySelector('#pgSvc h1');if(title)title.textContent='命令窗口';const action=document.getElementById('svcActions');if(action)action.innerHTML='';const divider=document.getElementById('fileManagerDivider');if(divider)divider.style.display='none';};
+document.addEventListener('DOMContentLoaded',bindFolderContextMenu);
+document.addEventListener('DOMContentLoaded',()=>{const pageRoot=document.getElementById('pgSvc');pageRoot.classList.add('file-management-only');const tab=document.querySelector('#pgSvc .subtab[onclick*="upload"]');if(tab)tab.click();renderFileExplorer();const title=document.querySelector('#pgSvc h1');if(title)title.textContent='文件管理';const action=document.getElementById('svcActions');if(action)action.innerHTML='';});
+</script>
+<div id="newSrvM" class="modalMask"><div class="modal new-srv-modal">
+  <div class="new-srv-head">新增服务器连接<button class="close" onclick="closeM('newSrvM')">×</button></div>
+  <div class="new-srv-body"><div class="new-srv-section">
+    <div class="new-srv-row"><label>名称</label><div class="field"><input id="newSrvName" placeholder="我的服务器"></div></div>
+    <div class="new-srv-row"><label>分组</label><div class="field"><select><option>请选择分组</option><option>生产环境</option><option>测试环境</option></select></div></div>
+    <div class="new-srv-row"><label>地址<small>填写目标 SSH 地址和端口。</small></label><div class="new-srv-inline"><input id="newSrvAddress" placeholder="112.221.141.33"><input value="22"></div></div>
+    <div class="new-srv-row"><label>验证方式<small>使用登录用户和密码完成认证。</small></label><div class="field"><select><option>密码</option><option>SSH 密钥</option></select></div></div>
+    <div class="new-srv-row"><label>登录用户</label><div class="field"><input value="root"></div></div>
+    <div class="new-srv-row"><label>登录密码</label><div class="field"><input type="password" value="123456"></div></div>
+    <div class="new-srv-row"><label>主机备注</label><div class="field"><textarea rows="3" placeholder="填写主机备注"></textarea></div></div>
+  </div></div>
+  <div class="new-srv-foot"><button class="btn" onclick="testNewSrv()">测试连接</button><span style="flex:1"></span><button class="btn" onclick="closeM('newSrvM')">取消</button><button class="btn primary" onclick="saveServerForm()">确定</button></div>
+</div></div>
+<script>
+openServerAccountM=function(){serverEditIdx=-1;newSrvName.value='';newSrvAddress.value='';document.querySelector('#newSrvM .new-srv-head').firstChild.textContent='新增服务器连接';document.querySelector('#newSrvM .new-srv-foot .btn.primary').textContent='确定';document.getElementById('newSrvM').classList.add('show')};
+function testNewSrv(){if(!newSrvName.value.trim()||!newSrvAddress.value.trim())return toast('请填写服务器名称与地址');toast('连接测试成功')}
+ function saveNewSrv(){if(!newSrvName.value.trim()||!newSrvAddress.value.trim())return toast('请填写服务器名称与地址');srvs.push([newSrvName.value.trim(),newSrvAddress.value.trim(),'新建服务器']);renderCards();closeM('newSrvM');toast('服务器已保存')}
+function saveServerForm(){if(!newSrvName.value.trim()||!newSrvAddress.value.trim())return toast('请填写服务器名称与地址');if(serverEditIdx<0)return saveNewSrv();srvs[serverEditIdx][0]=newSrvName.value.trim();srvs[serverEditIdx][1]=newSrvAddress.value.trim();serverEditIdx=-1;renderCards();closeM('newSrvM');toast('服务器信息已保存')}
+</script>
+<div id="deleteServerM" class="modalMask"><div class="modal" style="width:420px"><div class="modalHead"><b>删除服务器</b><button class="close" onclick="closeM('deleteServerM')">×</button></div><div class="modalBody"><p id="serverDeleteText" style="margin:0;line-height:1.7;color:#475467"></p></div><div class="modalFoot"><button class="btn" onclick="closeM('deleteServerM')">取消</button><button class="btn" style="background:var(--bad);border-color:var(--bad);color:#fff" onclick="confirmDeleteServer()">确认删除</button></div></div></div>
+<div id="folderContextMenu" class="folder-context-menu" role="menu"><button type="button" onclick="runFolderContextAction('upgrade')">升级</button><button type="button" onclick="runFolderContextAction('backup')">备份</button><button type="button" onclick="runFolderContextAction('rollback')">回退</button><button type="button" onclick="runFolderContextAction('delete')">删除</button></div>
+<script>
+function initTerminal(){if(!terminalOutput.textContent)terminalOutput.textContent='[启动] 工程宝命令窗口已连接\n$ ';terminalOutput.contentEditable='true';terminalOutput.spellcheck=false;terminalOutput.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const a=terminalOutput.innerText.split('\n'),c=(a[a.length-1]||'').replace(/^\$\s*/,'').trim();if(c)runCommand(c)}};terminalOutput.focus()}
+function runCommand(c){const i=(c||'').trim();if(!i)return;let o=i==='help'?'可用命令：help、status、ls、restart、clear':i==='status'?'gongcheng-service   running\nplatform            V4.8.6':i==='ls'?'platform-4.8.6.tar.gz  gateway.conf  logs/':i==='restart'?'服务重启成功':i==='clear'?'':`未知命令：${i}，请输入 help 查看命令列表`;terminalOutput.textContent+=i==='clear'?'\n$ ':`\n$ ${i}\n${o}\n$ `;terminalOutput.focus()}
+</script>
+</body>
+</html>
+

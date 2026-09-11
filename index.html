@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>终端原型 · 页面导航</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#334155;background:linear-gradient(180deg,#f8fbfd 0%,#eef4f8 100%);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+.wrap{width:520px}
+h1{font-size:22px;font-weight:600;color:#1e293b;text-align:center;margin-bottom:28px}
+.card{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:14px;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(15,40,70,.06);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,151,201,.15)}
+.dot{width:10px;height:10px;border-radius:50%;background:#1697c9;flex:none}
+.name{font-size:16px;font-weight:600;color:#1e293b}
+.file{font-size:13px;color:#94a3b8;margin-left:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+	<h1>终端原型页面</h1>
+	<a class="card" href="OM.html"><span class="dot"></span><span class="name">OM 运维管理</span><span class="file">OM.html</span></a>
+	<a class="card" href="PO_Product.html"><span class="dot"></span><span class="name">PO 生产 · V4 终端授权</span><span class="file">PO_Product.html</span></a>
+	<a class="card" href="SADP.html"><span class="dot"></span><span class="name">SADP 设备发现</span><span class="file">SADP.html</span></a>
+</div>
+</body>
+</html>

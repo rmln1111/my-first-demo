@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PO network scope runtime test</title>
+<iframe id="fixture" src="../PO_Product.html"></iframe>
+<output id="result">WAIT</output>
+<script>
+const fixture=document.getElementById('fixture');
+fixture.addEventListener('load',function(){
+  setTimeout(function(){
+    const doc=fixture.contentDocument;
+    const other=doc.getElementById('otherNetworkSearch');
+    const otherSubmit=doc.getElementById('networkSearchButton');
+    const current=doc.getElementById('currentNetworkSearch');
+    other.click();
+    otherSubmit.click();
+    const otherCount=doc.querySelectorAll('#deviceRows tr .deviceCheck').length;
+    current.click();
+    const currentCount=doc.querySelectorAll('#deviceRows tr .deviceCheck').length;
+    const result=document.getElementById('result');
+    result.textContent=otherCount===0&&currentCount===6?'PASS':'FAIL other='+otherCount+' current='+currentCount;
+    result.dataset.otherCount=otherCount;
+    result.dataset.currentCount=currentCount;
+  },500);
+});
+</script>
